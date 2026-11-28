@@ -20419,6 +20419,1456 @@ const VizLibrary = (function () {
     registry['prophecy-vs-context'] = prophecyVsContext;
 
 
+    // ============================================================
+    //  OPEN PATHOLOGY ECOSYSTEM — 13th Digital Pathology & AI Congress:
+    //  Europe, London, 9 December 2026 (/lecture/open_pathology_ecosystem).
+    //  Config-driven, cream Tufte palette; every word and number arrives
+    //  through vizConfig; builds are Reveal fragments via infraStepper.
+    // ============================================================
+
+    // A padlock, drawn: shackle, body, keyhole. No emoji.
+    function ecoLock(g, x, y, color, s) {
+        s = s || 1;
+        var w = 12 * s, h = 9 * s;
+        g.append('path')
+            .attr('d', 'M ' + (x - 3.5 * s) + ' ' + (y - h / 2) + ' v ' + (-4 * s) +
+                  ' a ' + (3.5 * s) + ' ' + (3.5 * s) + ' 0 0 1 ' + (7 * s) + ' 0 v ' + (4 * s))
+            .attr('fill', 'none').attr('stroke', color).attr('stroke-width', 1.2);
+        g.append('rect').attr('x', x - w / 2).attr('y', y - h / 2).attr('width', w).attr('height', h).attr('rx', 1.5)
+            .attr('fill', TUFTE.bg).attr('stroke', color).attr('stroke-width', 1.2);
+        g.append('circle').attr('cx', x).attr('cy', y + 0.5).attr('r', 1.4 * s).attr('fill', color);
+    }
+
+    // A part with a tab on the right and a notch on the left: the output of
+    // one is the input of the next.
+    function ecoPiece(g, x, y, w, h, label, color) {
+        var t = 7, hh = h / 2 - t;
+        var d = 'M ' + x + ' ' + y + ' h ' + w + ' v ' + hh + ' l ' + t + ' 0 l 0 ' + (2 * t) + ' l ' + (-t) + ' 0 v ' + hh +
+                ' h ' + (-w) + ' v ' + (-hh) + ' l ' + t + ' 0 l 0 ' + (-2 * t) + ' l ' + (-t) + ' 0 Z';
+        g.append('path').attr('d', d).attr('fill', TUFTE.bg).attr('stroke', color).attr('stroke-width', 1.1);
+        g.append('text').attr('x', x + w / 2 + 2).attr('y', y + h / 2 + 4).attr('text-anchor', 'middle')
+            .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', TUFTE.ink).text(label);
+    }
+
+    // Geometric glyphs for the six modular operators; ink for what stays,
+    // copper for what moves.
+    function ecoOperatorGlyph(g, x, y, kind, P) {
+        var k = String(kind || '').toLowerCase();
+        function box(bx, by, w, h, color, dash) {
+            g.append('rect').attr('x', bx).attr('y', by).attr('width', w).attr('height', h).attr('rx', 2)
+                .attr('fill', 'none').attr('stroke', color || P.ink).attr('stroke-width', 1.2)
+                .attr('stroke-dasharray', dash || null);
+        }
+        function sign(sx, sy, s) {
+            g.append('text').attr('x', sx).attr('y', sy).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '14px').attr('font-weight', '700')
+                .attr('fill', P.copper).text(s);
+        }
+        if (k.indexOf('split') === 0) {
+            box(x, y + 10, 26, 36); box(x + 36, y + 10, 26, 16, P.copper); box(x + 36, y + 30, 26, 16, P.copper);
+        } else if (k.indexOf('subst') === 0) {
+            box(x, y + 6, 26, 20); box(x, y + 30, 26, 20, P.rule, '3,2'); box(x + 36, y + 30, 26, 20, P.copper);
+            g.append('line').attr('x1', x + 26).attr('y1', y + 40).attr('x2', x + 35).attr('y2', y + 40)
+                .attr('stroke', P.copper).attr('stroke-width', 1.2);
+        } else if (k.indexOf('augment') === 0) {
+            box(x, y + 6, 26, 20); box(x, y + 30, 26, 20); box(x + 36, y + 30, 26, 20, P.copper); sign(x + 49, y + 22, '+');
+        } else if (k.indexOf('exclu') === 0) {
+            box(x, y + 6, 26, 20); box(x, y + 30, 26, 20); box(x + 36, y + 30, 26, 20, P.copper, '3,2'); sign(x + 49, y + 22, '−');
+        } else if (k.indexOf('inver') === 0) {
+            box(x, y + 4, 26, 18); box(x + 36, y + 4, 26, 18); box(x, y + 32, 62, 18, P.copper);
+        } else {
+            box(x, y + 10, 26, 36); box(x + 40, y + 4, 26, 48, P.rule, '3,2'); box(x + 44, y + 16, 18, 24, P.copper);
+            g.append('line').attr('x1', x + 27).attr('y1', y + 28).attr('x2', x + 42).attr('y2', y + 28)
+                .attr('stroke', P.copper).attr('stroke-width', 1.2);
+        }
+    }
+
+    // Fade a list of groups in or out with a small stagger, honouring
+    // reduced motion and the stepper's `immediate` flag.
+    function ecoShowAll(groups, on, immediate, base, step) {
+        groups.forEach(function (g, i) {
+            if (immediate || REDUCED_MOTION) { g.style('opacity', on ? 1 : 0); return; }
+            g.transition().delay(on ? (base || 80) + i * (step || 110) : 0).duration(400).style('opacity', on ? 1 : 0);
+        });
+    }
+
+    // ─── E1. delivery-ledger ─────────────────────────────────────
+    //  Built as we spoke: what one department put into clinical use,
+    //  how long each took, and what each stood on.
+    //    config.rows[] = { what, result, weeks, more, approx, weeksLabel,
+    //        moreLabel, noBar, stoodOn[] }
+    //    config.columns = { what, how, stood }, config.pxPerWeek, config.rowH
+    //    config.closing, config.source, config.hint, config.step
+    //  Steps: 0 the ledger · 1 the closing line.
+    function deliveryLedger(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var rows = c.rows || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Built as we spoke.', c.subtitle || '');
+        if (!rows.length) { aiosNote(svg, 80, 160, 900, 'No rows supplied in vizConfig.rows.', P.crimson, 14); return; }
+        var col = c.columns || {};
+        var X1 = 80, X2 = 470, X3 = 830, XR = W - 80, hy = 150;
+        tufteSmallCaps(svg, X1, hy, String(col.what || 'WHAT WENT INTO CLINICAL USE').toUpperCase(), P.muted);
+        tufteSmallCaps(svg, X2, hy, String(col.how || 'HOW LONG IT TOOK').toUpperCase(), P.muted);
+        tufteSmallCaps(svg, X3, hy, String(col.stood || 'WHAT IT STOOD ON').toUpperCase(), P.muted);
+        tufteRule(svg, X1, hy + 10, XR, hy + 10, 0.8);
+        var pxPerWeek = c.pxPerWeek || 6, barMax = X3 - X2 - 60;
+        var y = hy + 42, rowH = c.rowH || 62;
+        rows.forEach(function (r, i) {
+            var g = svg.append('g');
+            g.append('text').attr('x', X1).attr('y', y)
+                .attr('font-family', SERIF).attr('font-size', '15px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(r.what || '');
+            if (r.result) infraPara(g, X1, y + 18, X2 - X1 - 30, r.result, { size: 12, italic: true, color: P.muted, lh: 15 });
+            var by = y - 9;
+            if (r.noBar) {
+                infraPara(g, X2, y, X3 - X2 - 30, r.noBar, { size: 12, italic: true, color: P.muted, lh: 15 });
+            } else {
+                var w1 = Math.min(barMax, (+r.weeks || 0) * pxPerWeek);
+                if (r.approx) {
+                    g.append('rect').attr('x', X2).attr('y', by).attr('width', w1).attr('height', 12).attr('rx', 1.5)
+                        .attr('fill', 'none').attr('stroke', P.copper).attr('stroke-width', 1).attr('stroke-dasharray', '3,3');
+                } else {
+                    g.append('rect').attr('x', X2).attr('y', by).attr('width', w1).attr('height', 12).attr('rx', 1.5)
+                        .attr('fill', P.copper).attr('fill-opacity', 0.85);
+                }
+                var w2 = 0;
+                if (r.more) {
+                    w2 = Math.min(barMax - w1, (+r.more) * pxPerWeek);
+                    g.append('rect').attr('x', X2 + w1).attr('y', by).attr('width', w2).attr('height', 12).attr('rx', 1.5)
+                        .attr('fill', P.copper).attr('fill-opacity', 0.3);
+                }
+                if (r.weeksLabel) {
+                    var wl = g.append('text').attr('x', X2 + w1 + w2 + 8).attr('y', y)
+                        .attr('font-family', SANS).attr('font-size', '11px').attr('font-weight', '700')
+                        .attr('fill', P.ink).text(r.weeksLabel);
+                    var lw = 80;
+                    try { lw = wl.node().getComputedTextLength(); } catch (e) {}
+                    // A label that would run into the next column goes under the bar.
+                    if (X2 + w1 + w2 + 8 + lw > X3 - 24) wl.attr('x', X2).attr('y', y + 20);
+                }
+                if (r.moreLabel) {
+                    infraPara(g, X2, y + (r.weeksLabel ? 34 : 20), X3 - X2 - 40, r.moreLabel,
+                        { size: 10.5, color: P.muted, lh: 12.5, font: SANS });
+                }
+            }
+            var cx = X3, cy = y - 2;
+            (r.stoodOn || []).forEach(function (s) {
+                var t = g.append('text').attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.ink).text(s);
+                var tw = 60;
+                try { tw = t.node().getComputedTextLength(); } catch (e) {}
+                var cw = tw + 14;
+                if (cx + cw > XR && cx > X3) { cx = X3; cy += 22; }
+                t.attr('x', cx + 7).attr('y', cy + 4);
+                g.insert('rect', ':first-child').attr('x', cx).attr('y', cy - 10).attr('width', cw).attr('height', 19).attr('rx', 9.5)
+                    .attr('fill', 'none').attr('stroke', P.rule).attr('stroke-width', 0.9);
+                cx += cw + 6;
+            });
+            tufteRule(g, X1, y + rowH - 22, XR, y + rowH - 22, 0.5);
+            aiosReveal(g, i, 400, 160);
+            y += rowH;
+        });
+        var closing = svg.append('g').style('opacity', 0);
+        if (c.closing) infraPara(closing, X1, y + 6, W - 160, c.closing, { size: 15, italic: true, color: P.ink, lh: 20 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 2, function (step, immediate) {
+            infraShow(closing, step >= 1, immediate);
+        }, c);
+    }
+
+    // ─── E2. coupled-clocks ──────────────────────────────────────
+    //  The fur coat, drawn: five concerns inside one envelope, each
+    //  changing on its own clock; click, and they come apart into five
+    //  modules with their own standard and their own owner.
+    //    config.envelope, config.envelopeAfter
+    //    config.layers[] = { name, inside, clock, rate (0..1), standard, owner }
+    //    config.decoupled, config.interface, config.caption, config.source, config.hint
+    //  Steps: 0 the envelope · 1 the five modules.
+    function coupledClocks(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var layers = c.layers || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'One envelope, five clocks.', c.subtitle || '');
+        if (!layers.length) { aiosNote(svg, 80, 160, 900, 'No layers supplied in vizConfig.layers.', P.crimson, 14); return; }
+        var EX = 80, EW = 500, ETop = 150, bandH = 60, gap = 8;
+        var EH = layers.length * (bandH + gap) - gap + 56;
+        var env = svg.append('g');
+        var envRect = env.append('rect').attr('x', EX).attr('y', ETop).attr('width', EW).attr('height', EH).attr('rx', 6)
+            .attr('fill', 'none').attr('stroke', P.ink).attr('stroke-width', 1.6);
+        var flap = env.append('path')
+            .attr('d', 'M ' + EX + ' ' + ETop + ' L ' + (EX + EW / 2) + ' ' + (ETop + 24) + ' L ' + (EX + EW) + ' ' + ETop)
+            .attr('fill', 'none').attr('stroke', P.ink).attr('stroke-width', 1);
+        var envLabel = env.append('text').attr('x', EX + EW / 2).attr('y', ETop + 44).attr('text-anchor', 'middle')
+            .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
+            .attr('letter-spacing', '1.8px').attr('fill', P.ink)
+            .text(String(c.envelope || 'ONE DICOM ENVELOPE').toUpperCase());
+        var RX = 700, RW = 500;
+        var cards = [];
+        layers.forEach(function (L, i) {
+            var y = ETop + 56 + i * (bandH + gap);
+            var b = svg.append('g');
+            b.append('rect').attr('x', EX + 14).attr('y', y).attr('width', EW - 28).attr('height', bandH).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 0.9);
+            tufteSmallCaps(b, EX + 28, y + 20, String(L.name || '').toUpperCase(), P.ink);
+            infraPara(b, EX + 28, y + 38, EW - 160, L.inside || '', { size: 12, italic: true, color: P.muted, lh: 14.5 });
+            var cx = EX + EW - 56, cy = y + bandH / 2 - 3, r = 15;
+            b.append('circle').attr('cx', cx).attr('cy', cy).attr('r', r).attr('fill', 'none').attr('stroke', P.ink).attr('stroke-width', 1);
+            var rate = Math.max(0, Math.min(1, +L.rate || 0));
+            if (rate > 0) {
+                var a = rate * Math.PI * 2 - Math.PI / 2;
+                var x2 = cx + Math.cos(a) * r, y2 = cy + Math.sin(a) * r;
+                var large = rate > 0.5 ? 1 : 0;
+                b.append('path')
+                    .attr('d', 'M ' + cx + ' ' + cy + ' L ' + cx + ' ' + (cy - r) + ' A ' + r + ' ' + r + ' 0 ' + large + ' 1 ' + x2 + ' ' + y2 + ' Z')
+                    .attr('fill', P.copper).attr('fill-opacity', 0.55);
+            }
+            b.append('line').attr('x1', cx).attr('y1', cy).attr('x2', cx).attr('y2', cy - r + 3)
+                .attr('stroke', P.ink).attr('stroke-width', 1.4);
+            b.append('text').attr('x', cx).attr('y', cy + r + 13).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '9.5px').attr('fill', P.muted).text(L.clock || '');
+            aiosReveal(b, i, 400, 140);
+            var k = svg.append('g').style('opacity', 0);
+            k.append('rect').attr('x', RX).attr('y', y).attr('width', RW).attr('height', bandH).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1.1);
+            k.append('text').attr('x', RX + 16).attr('y', y + 23)
+                .attr('font-family', SERIF).attr('font-size', '14px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(L.standard || '');
+            infraPara(k, RX + 16, y + 42, RW - 32, L.owner || '', { size: 11.5, color: P.muted, lh: 13.5, font: SANS });
+            k.append('line').attr('x1', EX + EW).attr('y1', y + bandH / 2).attr('x2', RX - 8).attr('y2', y + bandH / 2)
+                .attr('stroke', P.copper).attr('stroke-width', 1).attr('stroke-dasharray', '2,3');
+            k.append('circle').attr('cx', RX - 8).attr('cy', y + bandH / 2).attr('r', 3).attr('fill', P.copper);
+            cards.push(k);
+        });
+        var rh = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(rh, RX, ETop + 44, String(c.decoupled || 'FIVE MODULES, FIVE CLOCKS, FIVE OWNERS').toUpperCase(), P.copper);
+        if (c.interface) {
+            rh.append('text').attr('x', RX - 8).attr('y', ETop + EH + 20).attr('text-anchor', 'end')
+                .attr('font-family', SANS).attr('font-size', '10px').attr('letter-spacing', '1px')
+                .attr('fill', P.copper).text(String(c.interface).toUpperCase());
+        }
+        if (c.caption) infraPara(svg, 80, ETop + EH + 42, W - 160, c.caption, { size: 14, italic: true, lh: 19 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 2, function (step, immediate) {
+            var on = step >= 1;
+            ecoShowAll(cards, on, immediate, 80, 120);
+            infraShow(rh, on, immediate);
+            envRect.attr('stroke-dasharray', on ? '6,5' : null);
+            flap.attr('stroke-dasharray', on ? '6,5' : null);
+            envLabel.text(String(on ? (c.envelopeAfter || c.envelope || '') : (c.envelope || 'ONE DICOM ENVELOPE')).toUpperCase());
+        }, c);
+    }
+
+    // ─── E3. standard-sprawl ────────────────────────────────────
+    //  Pages as a measure of scope: the current DICOM standard as a
+    //  stack of paper beside the narrow standards a laboratory actually
+    //  composes with; click, what the sprawl implies.
+    //    config.stacks[] = { name, sub, pages, parts[] = { name, pages } }
+    //    config.pagesPerLine, config.factsLabel, config.facts[] = { lead, text }
+    //    config.caption, config.source, config.hint
+    //  Steps: 0 the stacks · 1 the facts.
+    function standardSprawl(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var stacks = c.stacks || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'A standard, measured in pages.', c.subtitle || '');
+        if (!stacks.length) { aiosNote(svg, 80, 160, 900, 'No stacks supplied in vizConfig.stacks.', P.crimson, 14); return; }
+        var maxPages = d3.max(stacks, function (s) { return +s.pages || 0; }) || 1;
+        var base = 500, top = 196, scale = (base - top) / maxPages;
+        var fmt = d3.format(',');
+        var x = 100;
+        stacks.forEach(function (s, i) {
+            var w = i === 0 ? 150 : 70;
+            var h = Math.max(2, (+s.pages || 0) * scale);
+            var g = svg.append('g');
+            var per = c.pagesPerLine || 40;
+            if (s.parts && s.parts.length) {
+                var yy = base;
+                s.parts.forEach(function (p, j) {
+                    var ph = (+p.pages || 0) * scale;
+                    yy -= ph;
+                    g.append('rect').attr('x', x).attr('y', yy).attr('width', w).attr('height', ph)
+                        .attr('fill', j % 2 ? P.bg : P.fine).attr('fill-opacity', j % 2 ? 1 : 0.6)
+                        .attr('stroke', P.rule).attr('stroke-width', 0.6);
+                    if (ph >= 20) {
+                        g.append('text').attr('x', x + w + 8).attr('y', yy + ph / 2 + 3.5)
+                            .attr('font-family', SANS).attr('font-size', '10px').attr('fill', P.muted)
+                            .text(p.name + ' · ' + fmt(+p.pages));
+                    }
+                });
+            } else {
+                g.append('rect').attr('x', x).attr('y', base - h).attr('width', w).attr('height', h)
+                    .attr('fill', P.fine).attr('fill-opacity', 0.6).attr('stroke', P.rule).attr('stroke-width', 0.6);
+            }
+            var lines = Math.round((+s.pages || 0) / per);
+            for (var k = 1; k < lines && k < 400; k++) {
+                var ly = base - k * per * scale;
+                if (ly < base - h + 1) break;
+                g.append('line').attr('x1', x + 1).attr('y1', ly).attr('x2', x + w - 1).attr('y2', ly)
+                    .attr('stroke', P.rule).attr('stroke-width', 0.4).attr('opacity', 0.7);
+            }
+            g.append('text').attr('x', x + w / 2).attr('y', base - h - 10).attr('text-anchor', 'middle')
+                .attr('font-family', SERIF).attr('font-size', i === 0 ? '22px' : '15px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(fmt(+s.pages || 0));
+            g.append('text').attr('x', x + w / 2).attr('y', base - h - (i === 0 ? 34 : 28)).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '9.5px').attr('letter-spacing', '1px')
+                .attr('fill', P.muted).text('PAGES');
+            var nm = g.append('text').attr('x', x + w / 2).attr('y', base + 20).attr('text-anchor', 'middle')
+                .attr('font-family', SERIF).attr('font-size', '13px').attr('font-weight', '700').attr('fill', P.ink);
+            wsiWrap(nm, s.name || '', w + 36, 15);
+            if (s.sub) {
+                var sb = g.append('text').attr('x', x + w / 2)
+                    .attr('y', base + 20 + 15 * (nm.selectAll('tspan').size() || 1)).attr('text-anchor', 'middle')
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('fill', P.muted);
+                wsiWrap(sb, s.sub, w + 36, 12);
+            }
+            aiosReveal(g, i, 300, 180);
+            x += (i === 0 ? w + 170 : w + 40);
+        });
+        tufteRule(svg, 90, base, x - 24, base, 0.9);
+        var fx = 850, fw = W - 80 - fx;
+        var facts = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(facts, fx, 160, String(c.factsLabel || 'WHAT THE SPRAWL IMPLIES').toUpperCase(), P.copper);
+        var fy = 192;
+        (c.facts || []).forEach(function (f) {
+            var g = facts.append('g');
+            g.append('text').attr('x', fx).attr('y', fy)
+                .attr('font-family', SERIF).attr('font-size', '20px').attr('font-weight', '700')
+                .attr('fill', P.copper).text(f.lead || '');
+            var p = infraPara(g, fx, fy + 22, fw, f.text || '', { size: 12.5, lh: 16 });
+            tufteRule(g, fx, p.bottom + 14, W - 80, p.bottom + 14, 0.6);
+            fy = p.bottom + 42;
+        });
+        if (c.caption) infraPara(svg, 80, 578, W - 160, c.caption, { size: 13.5, italic: true, lh: 17 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 2, function (step, immediate) {
+            infraShow(facts, step >= 1, immediate);
+        }, c);
+    }
+
+    // ─── E4. debate-ledger ───────────────────────────────────────
+    //  The 2025–26 exchange in the Journal of Pathology Informatics,
+    //  given a fair hearing: what the standard's editors say, what the
+    //  critique asks, and what both sides already concede.
+    //    config.timeline[] = { date, t (0..1), what, above, ours }
+    //    config.left, config.right, config.rows[] = { theirs, ours }
+    //    config.agree = { label, text }, config.source, config.hint
+    //  Steps: 0 the timeline · 1 the rows · 2 the agreement.
+    function debateLedger(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'A fair hearing.', c.subtitle || '');
+        var tl = c.timeline || [];
+        var tx0 = 120, tx1 = W - 120, ty = 180;
+        var tg = svg.append('g');
+        tufteRule(tg, tx0 - 20, ty, tx1 + 20, ty, 1);
+        tl.forEach(function (e, i) {
+            var x = tx0 + (+e.t || 0) * (tx1 - tx0);
+            var g = tg.append('g');
+            g.append('circle').attr('cx', x).attr('cy', ty).attr('r', 4.5).attr('fill', e.ours ? P.copper : P.ink);
+            var up = !!e.above;
+            var yy = up ? ty - 34 : ty + 24;
+            g.append('text').attr('x', x).attr('y', yy).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                .attr('letter-spacing', '0.6px').attr('fill', e.ours ? P.copper : P.ink).text(e.date || '');
+            var p = infraPara(g, x, yy + (up ? -14 : 14), 170, e.what || '', { size: 10.5, color: P.muted, anchor: 'middle', lh: 12, font: SANS });
+            if (up && p.lines > 1) p.sel.attr('y', yy - 14 - (p.lines - 1) * 12).selectAll('tspan').attr('y', null);
+            aiosReveal(g, i, 300, 140);
+        });
+        var LX = 80, RXc = 680, CW = 520;
+        var hdr = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(hdr, LX, 256, String(c.left || 'THE STANDARD’S EDITORS SAY').toUpperCase(), P.ink);
+        tufteSmallCaps(hdr, RXc, 256, String(c.right || 'THE CRITIQUE ASKS').toUpperCase(), P.copper);
+        tufteRule(hdr, LX, 266, W - 80, 266, 0.8);
+        var rows = c.rows || [], rowGs = [];
+        var y = 288;
+        rows.forEach(function (r) {
+            var g = svg.append('g').style('opacity', 0);
+            var a = infraPara(g, LX, y, CW, r.theirs || '', { size: 12.5, lh: 15.5, color: P.ink });
+            var b = infraPara(g, RXc, y, CW, r.ours || '', { size: 12.5, lh: 15.5, color: P.ink });
+            var bottom = Math.max(a.bottom, b.bottom);
+            tufteRule(g, LX, bottom + 12, W - 80, bottom + 12, 0.5);
+            rowGs.push(g);
+            y = bottom + 30;
+        });
+        var ag = svg.append('g').style('opacity', 0);
+        var AG = c.agree || {};
+        var agY = Math.min(Math.max(y + 2, 530), 548);
+        ag.append('rect').attr('x', LX).attr('y', agY).attr('width', W - 160).attr('height', 64).attr('rx', 3)
+            .attr('fill', 'none').attr('stroke', P.copper).attr('stroke-width', 1.2);
+        tufteSmallCaps(ag, LX + 16, agY + 21, String(AG.label || 'WHERE BOTH SIDES ALREADY AGREE').toUpperCase(), P.copper);
+        infraPara(ag, LX + 16, agY + 41, W - 192, AG.text || '', { size: 12.5, lh: 15 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 3, function (step, immediate) {
+            infraShow(hdr, step >= 1, immediate);
+            ecoShowAll(rowGs, step >= 1, immediate, 120, 140);
+            infraShow(ag, step >= 2, immediate);
+        }, c);
+    }
+
+    // ─── E5. interop-levels ──────────────────────────────────────
+    //  Two ladders of interoperability (HIMSS; the LCIM), a line marking
+    //  what a container standard can certify, and the levels a laboratory
+    //  lives on, which are behavioral.
+    //    config.ladders[] = { name, source, certify, partial, rungs[] = { label, gloss } }
+    //    config.line, config.above = { label, text, items[] = { lead, text } }
+    //    config.quote = { text, who }, config.source, config.hint
+    //  Steps: 0 the ladders · 1 the line and the band · 2 the quote.
+    function interopLevels(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var ladders = c.ladders || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Interoperability has levels.', c.subtitle || '');
+        if (!ladders.length) { aiosNote(svg, 80, 160, 900, 'No ladders supplied in vizConfig.ladders.', P.crimson, 14); return; }
+        var base = 560, rungH = 50, rungGap = 8, LW = 330;
+        var xs = [100, 500];
+        var lineYs = [];
+        var lineG = svg.append('g').style('opacity', 0);
+        ladders.forEach(function (L, li) {
+            var x = xs[li] != null ? xs[li] : 100 + li * 400;
+            var g = svg.append('g');
+            tufteSmallCaps(g, x, 150, String(L.name || '').toUpperCase(), P.ink);
+            if (L.source) {
+                g.append('text').attr('x', x).attr('y', 166).attr('font-family', SANS).attr('font-size', '10px')
+                    .attr('fill', P.muted).text(L.source);
+            }
+            var rungs = L.rungs || [];
+            var rh = Math.min(rungH, (base - 180) / Math.max(rungs.length, 1) - rungGap);
+            var cert = +L.certify || 0;
+            rungs.forEach(function (r, i) {
+                var y = base - (i + 1) * (rh + rungGap);
+                var rg = g.append('g');
+                var below = i < cert, part = i === cert && L.partial;
+                rg.append('rect').attr('x', x).attr('y', y).attr('width', LW).attr('height', rh).attr('rx', 3)
+                    .attr('fill', P.bg).attr('stroke', below ? P.ink : P.copper).attr('stroke-width', below ? 0.9 : 1.2)
+                    .attr('stroke-dasharray', part ? '4,3' : null);
+                rg.append('text').attr('x', x + 14).attr('y', y + 20)
+                    .attr('font-family', SERIF).attr('font-size', '13.5px').attr('font-weight', '700')
+                    .attr('fill', P.ink).text((i + 1) + ' · ' + (r.label || ''));
+                var gl = rg.append('text').attr('x', x + 14).attr('y', y + 36)
+                    .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.muted);
+                wsiWrap(gl, r.gloss || '', LW - 28, 12);
+                aiosReveal(rg, i, 300 + li * 200, 110);
+            });
+            var ly = base - cert * (rh + rungGap) + rungGap / 2;
+            lineYs.push(ly);
+            lineG.append('line').attr('x1', x - 10).attr('y1', ly).attr('x2', x + LW + 10).attr('y2', ly)
+                .attr('stroke', P.crimson).attr('stroke-width', 1.4).attr('stroke-dasharray', '7,5');
+        });
+        var lineY = d3.min(lineYs) || 440;
+        var ab = c.above || {};
+        var bx = 900, bw = W - 80 - bx;
+        lineG.append('line').attr('x1', bx).attr('y1', lineY).attr('x2', W - 80).attr('y2', lineY)
+            .attr('stroke', P.crimson).attr('stroke-width', 1.4).attr('stroke-dasharray', '7,5');
+        var ll = lineG.append('text').attr('x', bx).attr('y', lineY + 18)
+            .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
+            .attr('letter-spacing', '1.2px').attr('fill', P.crimson);
+        wsiWrap(ll, String(c.line || 'A CONTAINER STANDARD CAN CERTIFY UP TO HERE').toUpperCase(), bw, 13);
+        var band = lineG.append('g');
+        var bTop = 180, bH = lineY - 16 - bTop;
+        band.append('rect').attr('x', bx).attr('y', bTop).attr('width', bw).attr('height', bH).attr('rx', 3)
+            .attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1.2);
+        tufteSmallCaps(band, bx + 14, bTop + 22, String(ab.label || 'ABOVE THE LINE: BEHAVIOR').toUpperCase(), P.copper);
+        var ap = infraPara(band, bx + 14, bTop + 44, bw - 28, ab.text || '', { size: 12.5, lh: 16 });
+        var iy = ap.bottom + 30;
+        (ab.items || []).forEach(function (it) {
+            band.append('text').attr('x', bx + 14).attr('y', iy)
+                .attr('font-family', SERIF).attr('font-size', '13px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(it.lead || '');
+            var q = band.append('text').attr('x', bx + 14).attr('y', iy + 15)
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.muted);
+            wsiWrap(q, it.text || '', bw - 28, 12);
+            iy += 22 + 12 * (q.selectAll('tspan').size() || 1) + 10;
+        });
+        var qg = svg.append('g').style('opacity', 0);
+        var Qt = c.quote || {};
+        if (Qt.text) {
+            var qp = infraPara(qg, 80, 582, W - 160, '“' + Qt.text + '”', { size: 15, italic: true, lh: 19 });
+            if (Qt.who) {
+                qg.append('text').attr('x', W - 80).attr('y', Math.min(qp.bottom + 18, 618)).attr('text-anchor', 'end')
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('letter-spacing', '0.8px')
+                    .attr('fill', P.muted).text(Qt.who);
+            }
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 3, function (step, immediate) {
+            infraShow(lineG, step >= 1, immediate);
+            infraShow(qg, step >= 2, immediate);
+        }, c);
+    }
+
+    // ─── E6. compose-vs-orchestrate ─────────────────────────────
+    //  Exchange, orchestrate, compose: three ways systems can relate;
+    //  then the same parts arranged four ways, the last one unplanned.
+    //    config.modes[] = { kind: 'exchange'|'orchestrate'|'compose', name, text,
+    //        conductor, services[], pieces[] }
+    //    config.shelfLabel, config.parts[] (short labels)
+    //    config.arrangements[] = { name, chain[] (indices into parts), tag, unplanned }
+    //    config.source, config.hint
+    //  Steps: 0 the three modes and the shelf · 1..n one arrangement each.
+    function composeVsOrchestrate(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var modes = c.modes || [], parts = c.parts || [], arrs = c.arrangements || [];
+        var svg = aiosStage(container, W, H);
+        var arrow = aiosArrowDef(svg, 'eco-arrow-cvo', P.ink);
+        var arrowC = aiosArrowDef(svg, 'eco-arrow-cvo-c', P.copper);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Exchange, orchestrate, compose.', c.subtitle || '');
+        var colW = 360, colX = [80, 460, 840], top = 150;
+        modes.forEach(function (m, i) {
+            var x = colX[i] != null ? colX[i] : 80 + i * 380, g = svg.append('g');
+            tufteSmallCaps(g, x, top, String(m.name || m.kind || '').toUpperCase(), m.kind === 'compose' ? P.copper : P.ink);
+            var dy = top + 20, dh = 130;
+            if (m.kind === 'exchange') {
+                var hx = x + colW / 2, hy = dy + dh / 2;
+                for (var k = 0; k < 5; k++) {
+                    var ang = -Math.PI / 2 + k * Math.PI * 2 / 5;
+                    g.append('line').attr('x1', hx + Math.cos(ang) * 18).attr('y1', hy + Math.sin(ang) * 18)
+                        .attr('x2', hx + Math.cos(ang) * 42).attr('y2', hy + Math.sin(ang) * 42)
+                        .attr('stroke', P.ink).attr('stroke-width', 0.9).attr('marker-end', arrow);
+                    g.append('circle').attr('cx', hx + Math.cos(ang) * 54).attr('cy', hy + Math.sin(ang) * 54).attr('r', 10)
+                        .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 0.9);
+                }
+                g.append('circle').attr('cx', hx).attr('cy', hy).attr('r', 16).attr('fill', P.bg).attr('stroke', P.ink).attr('stroke-width', 1.3);
+            } else if (m.kind === 'orchestrate') {
+                var cx0 = x + colW / 2;
+                infraBox(g, cx0 - 76, dy + 4, 152, 30, m.conductor || 'workflow service', { size: 10.5, stroke: P.ink });
+                for (var j = 0; j < 3; j++) {
+                    var sx = x + 32 + j * 108;
+                    infraBox(g, sx, dy + 88, 88, 30, (m.services && m.services[j]) || ('service ' + (j + 1)), { size: 10.5, stroke: P.rule });
+                    g.append('line').attr('x1', cx0 + (j - 1) * 34).attr('y1', dy + 34).attr('x2', sx + 44).attr('y2', dy + 84)
+                        .attr('stroke', P.ink).attr('stroke-width', 0.9).attr('marker-end', arrow);
+                    g.append('text').attr('x', (cx0 + (j - 1) * 34 + sx + 44) / 2 + 9).attr('y', dy + 62)
+                        .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                        .attr('fill', P.ink).text(String(j + 1));
+                }
+            } else {
+                var pts = m.pieces || ['a', 'b', 'c', 'd', 'e'];
+                var pos = [[x + 16, dy + 8], [x + 150, dy + 0], [x + 254, dy + 44], [x + 56, dy + 82], [x + 190, dy + 90]];
+                pts.forEach(function (pl, k) {
+                    var pp = pos[k % pos.length];
+                    ecoPiece(g, pp[0], pp[1], 84, 32, pl, P.copper);
+                });
+            }
+            if (m.text) infraPara(g, x, dy + dh + 30, colW - 20, m.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+            aiosReveal(g, i, 300, 220);
+        });
+        var sy = 376;
+        var shelf = svg.append('g');
+        tufteSmallCaps(shelf, 80, sy, String(c.shelfLabel || 'THE SAME PARTS').toUpperCase(), P.copper);
+        var cx = 80, cy = sy + 12;
+        parts.forEach(function (p) {
+            var t = shelf.append('text').attr('font-family', SANS).attr('font-size', '11px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(p);
+            var tw = 70;
+            try { tw = t.node().getComputedTextLength(); } catch (e) {}
+            var w = tw + 18;
+            t.attr('x', cx + 9).attr('y', cy + 15);
+            shelf.insert('rect', ':first-child').attr('x', cx).attr('y', cy).attr('width', w).attr('height', 22).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1);
+            cx += w + 10;
+        });
+        var ay = sy + 56, arrGs = [];
+        arrs.forEach(function (a, i) {
+            var g = svg.append('g').style('opacity', 0);
+            var yy = ay + i * 44;
+            g.append('text').attr('x', 80).attr('y', yy + 15)
+                .attr('font-family', SERIF).attr('font-size', '13px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(a.name || '');
+            var x0 = 300;
+            (a.chain || []).forEach(function (pi, k) {
+                var label = parts[pi] != null ? parts[pi] : String(pi);
+                var t = g.append('text').attr('font-family', SANS).attr('font-size', '11px').attr('fill', P.ink).text(label);
+                var tw = 70;
+                try { tw = t.node().getComputedTextLength(); } catch (e) {}
+                var w = tw + 16;
+                t.attr('x', x0 + 8).attr('y', yy + 15);
+                g.insert('rect', ':first-child').attr('x', x0).attr('y', yy).attr('width', w).attr('height', 22).attr('rx', 3)
+                    .attr('fill', P.bg).attr('stroke', a.unplanned ? P.copper : P.rule).attr('stroke-width', 0.9);
+                if (k > 0) {
+                    g.append('line').attr('x1', x0 - 22).attr('y1', yy + 11).attr('x2', x0 - 3).attr('y2', yy + 11)
+                        .attr('stroke', a.unplanned ? P.copper : P.ink).attr('stroke-width', 0.9)
+                        .attr('marker-end', a.unplanned ? arrowC : arrow);
+                }
+                x0 += w + 26;
+            });
+            if (a.tag) {
+                g.append('text').attr('x', W - 80).attr('y', yy + 15).attr('text-anchor', 'end')
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                    .attr('letter-spacing', '1.2px').attr('fill', a.unplanned ? P.copper : P.muted)
+                    .text(String(a.tag).toUpperCase());
+            }
+            arrGs.push(g);
+        });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, arrs.length + 1, function (step, immediate) {
+            arrGs.forEach(function (g, i) { infraShow(g, step >= i + 1, immediate); });
+        }, c);
+    }
+
+    // ─── E7. modular-operators ──────────────────────────────────
+    //  Baldwin and Clark's six modular operators as six moves a
+    //  laboratory makes, with a pathology example for each and what the
+    //  move costs in a bundle against a composable stack.
+    //    config.operators[] = { name, glyph, example, bundle, composable }
+    //    config.bundleLabel, config.composableLabel, config.caption, config.source
+    function modularOperators(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var ops = c.operators || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Six moves a laboratory makes.', c.subtitle || '');
+        if (!ops.length) { aiosNote(svg, 80, 160, 900, 'No operators supplied in vizConfig.operators.', P.crimson, 14); return; }
+        var cw = 360, ch = 205, gx = 20, gy = 18, x0 = 80, y0 = 150;
+        var green = textInk(P.green, P.bg, 4.6), crimson = textInk(P.crimson, P.bg, 4.6);
+        ops.forEach(function (o, i) {
+            var col = i % 3, row = Math.floor(i / 3);
+            var x = x0 + col * (cw + gx), y = y0 + row * (ch + gy);
+            var g = svg.append('g');
+            infraCard(g, x, y, cw, ch, P.rule);
+            ecoOperatorGlyph(g, x + 16, y + 16, o.glyph || o.name, P);
+            tufteSmallCaps(g, x + 92, y + 30, String(o.name || '').toUpperCase(), P.copper);
+            var ex = infraPara(g, x + 92, y + 52, cw - 108, o.example || '', { size: 12.5, lh: 15.5 });
+            var yy = Math.max(ex.bottom, y + 70) + 26;
+            g.append('text').attr('x', x + 16).attr('y', yy)
+                .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                .attr('letter-spacing', '1px').attr('fill', crimson).text(String(c.bundleLabel || 'IN A BUNDLE').toUpperCase());
+            var b = infraPara(g, x + 16, yy + 15, cw - 32, o.bundle || '', { size: 11.5, lh: 14, color: P.muted });
+            var y2 = b.bottom + 24;
+            g.append('text').attr('x', x + 16).attr('y', y2)
+                .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                .attr('letter-spacing', '1px').attr('fill', green).text(String(c.composableLabel || 'COMPOSABLE').toUpperCase());
+            infraPara(g, x + 16, y2 + 15, cw - 32, o.composable || '', { size: 11.5, lh: 14, color: P.ink });
+            aiosReveal(g, i, 300, 140);
+        });
+        if (c.caption) infraPara(svg, 80, 600, W - 160, c.caption, { size: 13, italic: true, lh: 16 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+    }
+
+    // ─── E8. ecosystem-map ───────────────────────────────────────
+    //  An open pathology ecosystem as built: modules under one browser
+    //  origin, a core service for identity, workflow state and audit, the
+    //  system of record outside on the left, a bought model outside on
+    //  the right, and a lock on every boundary.
+    //    config.frame = { label, sub }, config.core = { name, holds[] }
+    //    config.modules[] = { name, role, iface, hover }
+    //    config.lis = { name, role, link, both }, config.vendor = { name, role, link, both }
+    //    config.locks = { label, text }, config.adopt, config.source, config.hint
+    //  Steps: 0 frame and core · 1 modules · 2 locks · 3 the outsiders and the sentence.
+    function ecosystemMap(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var mods = c.modules || [];
+        var svg = aiosStage(container, W, H);
+        var arrow = aiosArrowDef(svg, 'eco-arrow-map', P.slate);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'An ecosystem, as built.', c.subtitle || '');
+        var tip = _createTooltip(container);
+        var FX = 290, FW = 700, FY = 150, FH = 370;
+        var frame = svg.append('g');
+        frame.append('rect').attr('x', FX).attr('y', FY).attr('width', FW).attr('height', FH).attr('rx', 6)
+            .attr('fill', 'none').attr('stroke', P.ink).attr('stroke-width', 1.4);
+        var FR = c.frame || {};
+        tufteSmallCaps(frame, FX + 16, FY + 22, String(FR.label || 'ONE BROWSER ORIGIN').toUpperCase(), P.ink);
+        if (FR.sub) {
+            frame.append('text').attr('x', FX + FW - 16).attr('y', FY + 22).attr('text-anchor', 'end')
+                .attr('font-family', SANS).attr('font-size', '10px').attr('fill', P.muted).text(FR.sub);
+        }
+        var CB = c.core || {};
+        var cbY = FY + FH - 84, cbH = 64;
+        var core = svg.append('g');
+        core.append('rect').attr('x', FX + 16).attr('y', cbY).attr('width', FW - 32).attr('height', cbH).attr('rx', 3)
+            .attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1.4);
+        tufteSmallCaps(core, FX + 32, cbY + 22, String(CB.name || 'CORE SERVICE').toUpperCase(), P.copper);
+        var hx = FX + 32, holds = CB.holds || [];
+        holds.forEach(function (h, i) {
+            var t = core.append('text').attr('x', hx).attr('y', cbY + 46)
+                .attr('font-family', SERIF).attr('font-size', '13px').attr('fill', P.ink).text(h);
+            var tw = 100;
+            try { tw = t.node().getComputedTextLength(); } catch (e) {}
+            hx += tw + 26;
+            if (i < holds.length - 1) core.append('circle').attr('cx', hx - 13).attr('cy', cbY + 42).attr('r', 1.6).attr('fill', P.copper);
+        });
+        var n = Math.max(mods.length, 1), mw = 100, mh = 112, mgap = (FW - 32 - n * mw) / (n + 1), my = FY + 46;
+        var modG = svg.append('g').style('opacity', 0), lockG = svg.append('g').style('opacity', 0);
+        mods.forEach(function (m, i) {
+            var x = FX + 16 + mgap + i * (mw + mgap);
+            var g = modG.append('g');
+            g.append('rect').attr('x', x).attr('y', my).attr('width', mw).attr('height', mh).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.ink).attr('stroke-width', 1);
+            g.append('text').attr('x', x + mw / 2).attr('y', my + 22).attr('text-anchor', 'middle')
+                .attr('font-family', SERIF).attr('font-size', '13.5px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(m.name || '');
+            infraPara(g, x + mw / 2, my + 40, mw - 12, m.role || '', { size: 10.5, color: P.muted, anchor: 'middle', lh: 12.5, font: SANS });
+            if (m.iface) {
+                var ifc = g.append('text').attr('x', x + mw / 2).attr('y', my + mh - 12).attr('text-anchor', 'middle')
+                    .attr('font-family', SANS).attr('font-size', '9.5px').attr('font-weight', '700')
+                    .attr('letter-spacing', '0.6px').attr('fill', P.copper);
+                wsiWrap(ifc, String(m.iface).toUpperCase(), mw - 10, 11);
+                var nl = ifc.selectAll('tspan').size() || 1;
+                if (nl > 1) ifc.attr('y', my + mh - 12 - (nl - 1) * 11).selectAll('tspan').attr('y', null);
+            }
+            var cx = x + mw / 2;
+            g.append('line').attr('x1', cx).attr('y1', my + mh).attr('x2', cx).attr('y2', cbY - 2)
+                .attr('stroke', P.ink).attr('stroke-width', 0.8);
+            ecoLock(lockG, cx, (my + mh + cbY) / 2, P.copper, 1);
+            if (m.hover) {
+                var html = '<strong>' + (m.name || '') + '</strong><br>' + m.hover;
+                g.style('cursor', 'help')
+                    .on('mousemove', function (event) {
+                        var pt = _vizPointer(event, container);
+                        _showTooltip(tip, html, pt[0] + 16, pt[1] - 10, pt);
+                    })
+                    .on('mouseleave', function () { _hideTooltip(tip); });
+            }
+            aiosReveal(g, i, 100, 110);
+        });
+        var outG = svg.append('g').style('opacity', 0);
+        function outsider(o, x, w, align) {
+            var g = outG.append('g');
+            var oy = FY + 100, oh = 150;
+            g.append('rect').attr('x', x).attr('y', oy).attr('width', w).attr('height', oh).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.slate).attr('stroke-width', 1.2).attr('stroke-dasharray', '5,4');
+            g.append('text').attr('x', x + 14).attr('y', oy + 26)
+                .attr('font-family', SERIF).attr('font-size', '14px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(o.name || '');
+            infraPara(g, x + 14, oy + 46, w - 28, o.role || '', { size: 11, color: P.muted, lh: 13.5, font: SANS });
+            var ly = oy + oh / 2;
+            var x1 = align === 'left' ? x + w : FX + FW, x2 = align === 'left' ? FX : x;
+            g.append('line').attr('x1', x1).attr('y1', ly).attr('x2', x2).attr('y2', ly)
+                .attr('stroke', P.slate).attr('stroke-width', 1).attr('marker-end', arrow)
+                .attr('marker-start', o.both ? arrow : null);
+            ecoLock(g, (x1 + x2) / 2, ly - 14, P.copper, 1);
+            if (o.link) {
+                var lt = g.append('text').attr('x', (x1 + x2) / 2).attr('y', ly + 18).attr('text-anchor', 'middle')
+                    .attr('font-family', SANS).attr('font-size', '9.5px').attr('font-weight', '700')
+                    .attr('letter-spacing', '0.8px').attr('fill', P.slate);
+                wsiWrap(lt, String(o.link).toUpperCase(), Math.abs(x2 - x1) + 100, 11);
+            }
+            return g;
+        }
+        if (c.lis) outsider(c.lis, 80, 150, 'left');
+        if (c.vendor) outsider(c.vendor, W - 80 - 150, 150, 'right');
+        var lk = c.locks || {};
+        lockG.append('text').attr('x', FX + FW / 2).attr('y', FY + FH + 22).attr('text-anchor', 'middle')
+            .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
+            .attr('letter-spacing', '1.4px').attr('fill', P.copper)
+            .text(String(lk.label || 'A LOCK ON EVERY BOUNDARY').toUpperCase());
+        if (lk.text) infraPara(lockG, FX + FW / 2, FY + FH + 40, FW - 40, lk.text, { size: 11.5, italic: true, color: P.muted, anchor: 'middle', lh: 14 });
+        var adopt = svg.append('g').style('opacity', 0);
+        if (c.adopt) infraPara(adopt, 80, 596, W - 160, c.adopt, { size: 14.5, italic: true, lh: 18 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            infraShow(modG, step >= 1, immediate);
+            infraShow(lockG, step >= 2, immediate);
+            infraShow(outG, step >= 3, immediate);
+            infraShow(adopt, step >= 3, immediate);
+        }, c);
+    }
+
+    // ─── E9. interop-contract ───────────────────────────────────
+    //  What true interoperability requires, as six lines of a contract:
+    //  what a container standard gives, what to require instead, and how
+    //  to check it on a Monday.
+    //    config.lines[] = { name, container, require, check }
+    //    config.columns = { name, container, require }, config.checkLabel
+    //    config.rowH, config.caption, config.source, config.hint
+    //  Steps: 0 the six clauses · 1 what a container gives · 2 what to require, with the check.
+    function interopContract(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var lines = c.lines || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Ask for the interface, not the container.', c.subtitle || '');
+        if (!lines.length) { aiosNote(svg, 80, 160, 900, 'No lines supplied in vizConfig.lines.', P.crimson, 14); return; }
+        var col = c.columns || {};
+        var X1 = 80, X2 = 300, X3 = 690, XR = W - 80, hy = 150;
+        var h2 = svg.append('g').style('opacity', 0), h3 = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(svg, X1, hy, String(col.name || 'THE CLAUSE').toUpperCase(), P.muted);
+        tufteSmallCaps(h2, X2, hy, String(col.container || 'WHAT A CONTAINER GIVES YOU').toUpperCase(), P.muted);
+        tufteSmallCaps(h3, X3, hy, String(col.require || 'WHAT TO REQUIRE').toUpperCase(), P.copper);
+        tufteRule(svg, X1, hy + 10, XR, hy + 10, 0.8);
+        var y = hy + 40, rowH = c.rowH || 66;
+        var contG = [], reqG = [];
+        lines.forEach(function (L, i) {
+            var g = svg.append('g');
+            g.append('text').attr('x', X1).attr('y', y)
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
+                .attr('letter-spacing', '1.4px').attr('fill', P.copper).text(String(i + 1).padStart(2, '0'));
+            var nm = g.append('text').attr('x', X1 + 30).attr('y', y)
+                .attr('font-family', SERIF).attr('font-size', '15px').attr('font-weight', '700').attr('fill', P.ink);
+            wsiWrap(nm, L.name || '', X2 - X1 - 50, 18);
+            aiosReveal(g, i, 300, 110);
+            var cg = svg.append('g').style('opacity', 0);
+            infraPara(cg, X2, y, X3 - X2 - 30, L.container || '', { size: 12.5, italic: true, color: P.muted, lh: 15 });
+            contG.push(cg);
+            var rg = svg.append('g').style('opacity', 0);
+            var rp = infraPara(rg, X3, y, XR - X3, L.require || '', { size: 12.5, lh: 15, color: P.ink });
+            if (L.check) {
+                var ck = rg.append('text').attr('x', X3).attr('y', rp.bottom + 17)
+                    .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.copper);
+                wsiWrap(ck, (c.checkLabel || 'Check: ') + L.check, XR - X3, 12.5);
+            }
+            reqG.push(rg);
+            tufteRule(svg, X1, y + rowH - 20, XR, y + rowH - 20, 0.5);
+            y += rowH;
+        });
+        if (c.caption) infraPara(svg, 80, Math.min(y + 2, 596), W - 160, c.caption, { size: 13.5, italic: true, lh: 17 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 3, function (step, immediate) {
+            infraShow(h2, step >= 1, immediate);
+            ecoShowAll(contG, step >= 1, immediate, 60, 90);
+            infraShow(h3, step >= 2, immediate);
+            ecoShowAll(reqG, step >= 2, immediate, 60, 90);
+        }, c);
+    }
+
+    // ─── E10. publish-meanings ──────────────────────────────────
+    //  "Publish or perish" in three meanings: Davis's (1904), the measure
+    //  that became a target (1927–1942, Goodhart), and publishing code
+    //  others can run and attribute; then the same law applied to code.
+    //    config.eras[] = { years, name, quote, who, rows[] = { label, text }, tone }
+    //    config.rowLabels[] (shared row labels), config.law = { label, text, who }
+    //    config.caveat = { label, text }, config.source, config.hint, config.step
+    //    config.lawStep (default 1); config.law.plain and eras[].plain drop the quotation marks.
+    //  Steps: 0 Davis · 1 the turn and the law · 2 the new meaning · 3 the caveat.
+    //  Also used as a general three-column layout (small-standards, foundation).
+    function publishMeanings(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var eras = c.eras || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Publish or perish, three times.', c.subtitle || '');
+        if (!eras.length) { aiosNote(svg, 80, 160, 900, 'No eras supplied in vizConfig.eras.', P.crimson, 14); return; }
+        var arrow = aiosArrowDef(svg, 'eco-arrow-pub', P.rule);
+        var n = eras.length, gap = 34, cw = (W - 160 - gap * (n - 1)) / n, top = 150;
+        var labels = c.rowLabels || [];
+        var groups = [];
+        eras.forEach(function (e, i) {
+            var x = 80 + i * (cw + gap);
+            var tone = e.tone === 'bad' ? P.crimson : (e.tone === 'new' ? P.copper : P.green);
+            var g = svg.append('g').style('opacity', i === 0 ? 1 : 0);
+            g.append('rect').attr('x', x).attr('y', top).attr('width', cw).attr('height', 4).attr('fill', tone);
+            g.append('text').attr('x', x).attr('y', top + 30)
+                .attr('font-family', SANS).attr('font-size', '11px').attr('font-weight', '700')
+                .attr('letter-spacing', '1.6px').attr('fill', textInk(tone, P.bg, 4.6)).text(String(e.years || '').toUpperCase());
+            g.append('text').attr('x', x).attr('y', top + 56)
+                .attr('font-family', SERIF).attr('font-size', '18px').attr('font-weight', '700')
+                .attr('fill', P.ink).text(e.name || '');
+            var q = infraPara(g, x, top + 86, cw, e.quote ? (e.plain ? e.quote : '“' + e.quote + '”') : '', { size: 13.5, italic: true, lh: 17.5 });
+            var yy = q.bottom;
+            if (e.who) {
+                var wp = infraPara(g, x, yy + 18, cw, e.who, { size: 10.5, color: P.muted, lh: 13, font: SANS });
+                yy = wp.bottom;
+            }
+            yy = Math.max(yy + 26, top + 186);
+            (e.rows || []).forEach(function (r, k) {
+                var lab = r.label || labels[k] || '';
+                g.append('text').attr('x', x).attr('y', yy)
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                    .attr('letter-spacing', '1.2px').attr('fill', P.muted).text(String(lab).toUpperCase());
+                var rp = infraPara(g, x, yy + 16, cw, r.text || '', { size: 12.5, lh: 15.5 });
+                yy = rp.bottom + 24;
+            });
+            if (i > 0) {
+                g.append('line').attr('x1', x - gap + 6).attr('y1', top + 52).attr('x2', x - 8).attr('y2', top + 52)
+                    .attr('stroke', P.rule).attr('stroke-width', 1.2).attr('marker-end', arrow);
+            }
+            groups.push(g);
+        });
+        var L = c.law || {};
+        var lawG = svg.append('g').style('opacity', 0);
+        var ly = 520;
+        if (L.text) {
+            lawG.append('rect').attr('x', 80).attr('y', ly).attr('width', 3).attr('height', 40).attr('fill', P.crimson);
+            tufteSmallCaps(lawG, 94, ly + 12, String(L.label || 'GOODHART’S LAW').toUpperCase(), textInk(P.crimson, P.bg, 4.6));
+            var lt = infraPara(lawG, 94, ly + 32, 560, L.plain ? L.text : '“' + L.text + '”', { size: 13.5, italic: true, lh: 17 });
+            if (L.who) infraPara(lawG, 94, lt.bottom + 16, 560, L.who, { size: 10, color: P.muted, lh: 12, font: SANS });
+        }
+        var C = c.caveat || {};
+        var cavG = svg.append('g').style('opacity', 0);
+        if (C.text) {
+            var cx = 690;
+            cavG.append('rect').attr('x', cx).attr('y', ly).attr('width', 3).attr('height', 40).attr('fill', P.copper);
+            tufteSmallCaps(cavG, cx + 14, ly + 12, String(C.label || 'THE CONDITION').toUpperCase(), P.copper);
+            infraPara(cavG, cx + 14, ly + 32, W - 80 - cx - 14, C.text, { size: 12.5, lh: 16 });
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            groups.forEach(function (g, i) { if (i > 0) infraShow(g, step >= i, immediate); });
+            infraShow(lawG, step >= (c.lawStep != null ? c.lawStep : 1), immediate);
+            infraShow(cavG, step >= 3, immediate);
+        }, c);
+    }
+
+    // ─── E11. tuned-orchestra ────────────────────────────────────
+    //  Orchestration is only possible when the instruments share a
+    //  reference pitch. A conductor over untuned parts, then over composable
+    //  ones; the dependency (behavior, then composition, then
+    //  orchestration); how modern systems tune the parts (one set of
+    //  functions behind a UI, an OpenAPI contract and a CLI); and the
+    //  verdict on what makes a standard good.
+    //    config.untuned = { label, conductor, parts[], text }
+    //    config.tuned   = { label, conductor, parts[], text }
+    //    config.stack   = { label, levels[] = { name, text, tone } }  top first
+    //    config.parity  = { label, doors[] = { name, who }, core, line }
+    //    config.verdict = { label, text }, config.aside = { label, text },
+    //    config.source
+    function tunedOrchestra(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var svg = aiosStage(container, W, H);
+        var arrow = aiosArrowDef(svg, 'eco-arrow-tun', P.ink);
+        var arrowC = aiosArrowDef(svg, 'eco-arrow-tun-c', P.copper);
+        var arrowR = aiosArrowDef(svg, 'eco-arrow-tun-r', P.rule);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Tuned to a common pitch.', c.subtitle || '');
+        var top = 150, pw = 520;
+        var crimsonInk = textInk(P.crimson, P.bg, 4.6);
+
+        function conductor(g, cx, y, label, stroke) {
+            infraBox(g, cx - 80, y, 160, 30, label || 'conductor', { size: 10.5, stroke: stroke });
+        }
+
+        // Untuned: three parts of three shapes; the conductor reaches each
+        // but they do not fit one another.
+        var U = c.untuned || {};
+        var uG = svg.append('g');
+        tufteSmallCaps(uG, 80, top, String(U.label || 'A conductor over untuned parts').toUpperCase(), crimsonInk);
+        var ucx = 80 + pw / 2;
+        conductor(uG, ucx, top + 16, U.conductor, P.ink);
+        var up = U.parts || ['scanner', 'LIS', 'viewer'], uw = 130, ugap = 50, uy = top + 86;
+        up.slice(0, 3).forEach(function (lab, k) {
+            var x = 95 + k * (uw + ugap), h = 32;
+            if (k % 3 === 0) {
+                uG.append('rect').attr('x', x).attr('y', uy).attr('width', uw).attr('height', h)
+                    .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 1.1);
+            } else if (k % 3 === 1) {
+                uG.append('rect').attr('x', x).attr('y', uy).attr('width', uw).attr('height', h).attr('rx', h / 2)
+                    .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 1.1);
+            } else {
+                uG.append('path').attr('d', 'M ' + (x + 12) + ' ' + uy + ' h ' + uw + ' l -24 ' + h + ' h ' + (-uw) + ' Z')
+                    .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 1.1);
+            }
+            uG.append('text').attr('x', x + uw / 2).attr('y', uy + h / 2 + 4).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.ink).text(lab);
+            uG.append('line').attr('x1', ucx + (k - 1) * 40).attr('y1', top + 46).attr('x2', x + uw / 2).attr('y2', uy - 4)
+                .attr('stroke', P.ink).attr('stroke-width', 0.9).attr('marker-end', arrow);
+            if (k > 0) {
+                uG.append('text').attr('x', x - ugap / 2).attr('y', uy + h / 2 + 6).attr('text-anchor', 'middle')
+                    .attr('font-family', SANS).attr('font-size', '17px').attr('font-weight', '700')
+                    .attr('fill', crimsonInk).text('≠');
+            }
+        });
+        if (U.text) infraPara(uG, 80, uy + 62, pw, U.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+
+        // Tuned: the same conductor over parts whose outputs fit the next
+        // part's input.
+        var T = c.tuned || {};
+        var tG = svg.append('g').style('opacity', 0);
+        var tx0 = 680;
+        tufteSmallCaps(tG, tx0, top, String(T.label || 'A conductor over composable parts').toUpperCase(), P.copper);
+        var tcx = tx0 + pw / 2;
+        conductor(tG, tcx, top + 16, T.conductor, P.copper);
+        var tp = T.parts || ['scanner', 'LIS', 'viewer'], tw = 130, tstart = tcx - (tw * tp.length) / 2;
+        tp.forEach(function (lab, k) {
+            var x = tstart + k * tw;
+            ecoPiece(tG, x, uy, tw, 32, lab, P.copper);
+            tG.append('line').attr('x1', tcx + (k - (tp.length - 1) / 2) * 40).attr('y1', top + 46)
+                .attr('x2', x + tw / 2).attr('y2', uy - 4)
+                .attr('stroke', P.copper).attr('stroke-width', 0.9).attr('marker-end', arrowC);
+        });
+        if (T.text) infraPara(tG, tx0, uy + 62, pw, T.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+
+        // What enables what: behavior at the bottom, orchestration on top.
+        var S = c.stack || {};
+        var sG = svg.append('g').style('opacity', 0);
+        var by = 346, bh = 40, bgap = 18;
+        tufteSmallCaps(sG, 80, by, String(S.label || 'What enables what').toUpperCase(), P.ink);
+        var levels = S.levels || [];
+        levels.forEach(function (l, k) {
+            var y = by + 14 + k * (bh + bgap);
+            var tone = l.tone === 'copper' ? P.copper : (l.tone === 'green' ? P.green : P.ink);
+            sG.append('rect').attr('x', 80).attr('y', y).attr('width', pw).attr('height', bh)
+                .attr('fill', P.bg).attr('stroke', P.fine).attr('stroke-width', 1);
+            sG.append('rect').attr('x', 80).attr('y', y).attr('width', 3).attr('height', bh).attr('fill', tone);
+            sG.append('text').attr('x', 94).attr('y', y + 16)
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
+                .attr('letter-spacing', '1.2px').attr('fill', textInk(tone, P.bg, 4.6)).text(String(l.name || '').toUpperCase());
+            sG.append('text').attr('x', 94).attr('y', y + 32)
+                .attr('font-family', SERIF).attr('font-size', '12px').attr('fill', P.ink).text(l.text || '');
+            if (k < levels.length - 1) {
+                var ax = 80 + pw - 60;
+                sG.append('line').attr('x1', ax).attr('y1', y + bh + bgap - 1).attr('x2', ax).attr('y2', y + bh + 3)
+                    .attr('stroke', P.rule).attr('stroke-width', 1.2).attr('marker-end', arrowR);
+                sG.append('text').attr('x', ax + 8).attr('y', y + bh + bgap / 2 + 4)
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('font-style', 'italic')
+                    .attr('fill', P.muted).text('enables');
+            }
+        });
+
+        // How modern systems tune the parts: every door reaches the same
+        // functions.
+        var R = c.parity || {};
+        var rG = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(rG, tx0, by, String(R.label || 'How modern systems open the parts').toUpperCase(), P.copper);
+        var doors = R.doors || [], dw = 200, dh = 32, dgap = 14, dy0 = by + 14;
+        var coreX = tx0 + dw + 70, coreW = tx0 + pw - coreX, coreH = doors.length * dh + (doors.length - 1) * dgap;
+        doors.forEach(function (d, k) {
+            var y = dy0 + k * (dh + dgap);
+            rG.append('rect').attr('x', tx0).attr('y', y).attr('width', dw).attr('height', dh).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 1);
+            rG.append('text').attr('x', tx0 + 10).attr('y', y + 20)
+                .attr('font-family', SANS).attr('font-size', '11px').attr('font-weight', '700').attr('fill', P.ink).text(d.name || '');
+            rG.append('text').attr('x', tx0 + dw - 10).attr('y', y + 20).attr('text-anchor', 'end')
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.muted).text(d.who || '');
+            rG.append('line').attr('x1', tx0 + dw + 4).attr('y1', y + dh / 2).attr('x2', coreX - 4).attr('y2', dy0 + coreH / 2)
+                .attr('stroke', P.copper).attr('stroke-width', 0.9).attr('marker-end', arrowC);
+        });
+        if (doors.length) {
+            infraBox(rG, coreX, dy0, coreW, coreH, R.core || 'one set of functions', { size: 11.5, stroke: P.copper, weight: 700 });
+        }
+        if (R.line) infraPara(rG, tx0, dy0 + coreH + 26, pw, R.line, { size: 13.5, italic: true, lh: 17 });
+
+        // The verdict on standards.
+        var V = c.verdict || {};
+        var vG = svg.append('g').style('opacity', 0);
+        if (V.text) {
+            var vy = 540;
+            vG.append('rect').attr('x', 80).attr('y', vy).attr('width', 3).attr('height', 38).attr('fill', P.copper);
+            tufteSmallCaps(vG, 94, vy + 12, String(V.label || 'A good standard').toUpperCase(), P.copper);
+            var A = c.aside || {};
+            infraPara(vG, 94, vy + 31, A.text ? 506 : W - 174, V.text, { size: A.text ? 12.5 : 13.5, italic: true, lh: 16 });
+            if (A.text) {
+                vG.append('rect').attr('x', 680).attr('y', vy).attr('width', 3).attr('height', 38).attr('fill', P.copper);
+                tufteSmallCaps(vG, 694, vy + 12, String(A.label || 'It need not be global').toUpperCase(), P.copper);
+                infraPara(vG, 694, vy + 31, W - 80 - 694, A.text, { size: 12.5, italic: true, lh: 16 });
+            }
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 5, function (step, immediate) {
+            infraShow(tG, step >= 1, immediate);
+            infraShow(sG, step >= 2, immediate);
+            infraShow(rG, step >= 3, immediate);
+            infraShow(vG, step >= 4, immediate);
+        }, c);
+    }
+
+    // ─── E12. krylov-quartet ─────────────────────────────────────
+    //  Krylov's «Квартет» (1811): four animals with the notes and the
+    //  instruments keep changing seats and still cannot play. The
+    //  illustration is an image with our own hotspots over it. A click on
+    //  an animal zooms to it and plays the opening of a familiar piece with
+    //  four voices, each tuned to a different historical A; a click on the
+    //  nightingale plays the same phrase with all four on one shared A.
+    //  Any click on the zoomed picture zooms back out.
+    //  Sound starts only from a click and stops when the slide changes.
+    //    config.image   = { href, width, height }
+    //    config.players[] = { id, name, view[x,y,w,h], hotspot (path d),
+    //        pitch, pitchLabel, nightingale }
+    //    config.shared  = { pitch, label }
+    //    config.melody[] = [semitones from A4 or null for a rest, eighths]
+    //    config.eighth (seconds), config.untunedBars (eighths to play)
+    //    config.fable[] = { kind: label|text|quote|ru, text }, config.source
+    var quartetAudio = { ctx: null, nodes: [], hooked: false };
+    function quartetStop() {
+        quartetAudio.nodes.forEach(function (n) { try { n.stop(); } catch (e) {} });
+        quartetAudio.nodes = [];
+    }
+    function quartetPlay(refs, melody, eighth, limit, lead, sloppy) {
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC) return;
+        if (!quartetAudio.ctx) quartetAudio.ctx = new AC();
+        var ctx = quartetAudio.ctx;
+        if (ctx.state === 'suspended') ctx.resume();
+        quartetStop();
+        var octaves = [12, 0, -12, -24], offsets = sloppy ? [0, 0.035, -0.02, 0.05] : [0, 0, 0, 0];
+        var out = ctx.createGain();
+        out.gain.value = 0.9;
+        out.connect(ctx.destination);
+        var t0 = ctx.currentTime + 0.08;
+        refs.forEach(function (ref, v) {
+            var lp = ctx.createBiquadFilter();
+            lp.type = 'lowpass'; lp.frequency.value = 2000;
+            lp.connect(out);
+            var level = v === lead ? 0.09 : 0.05, t = t0 + Math.max(0, offsets[v] + 0.02), used = 0;
+            melody.forEach(function (nt) {
+                if (limit && used >= limit) return;
+                var dur = nt[1] * eighth;
+                used += nt[1];
+                if (nt[0] != null) {
+                    var o = ctx.createOscillator(), g = ctx.createGain();
+                    o.type = 'sawtooth';
+                    o.frequency.value = ref * Math.pow(2, (nt[0] + octaves[v]) / 12);
+                    g.gain.setValueAtTime(0, t);
+                    g.gain.linearRampToValueAtTime(level, t + 0.012);
+                    g.gain.linearRampToValueAtTime(level * 0.6, t + dur * 0.5);
+                    g.gain.linearRampToValueAtTime(0, t + dur * 0.95);
+                    o.connect(g); g.connect(lp);
+                    o.start(t); o.stop(t + dur);
+                    quartetAudio.nodes.push(o);
+                }
+                t += dur;
+            });
+        });
+        if (!quartetAudio.hooked && typeof Reveal !== 'undefined' && Reveal.on) {
+            quartetAudio.hooked = true;
+            Reveal.on('slidechanged', quartetStop);
+        }
+    }
+
+    function krylovQuartet(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var img = c.image || {}, players = c.players || [];
+        var IW = img.width || 1536, IH = img.height || 1024;
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'However you sit.', c.subtitle || '');
+        var fx = 80, fy = 140, fw = 600, fh = fw * IH / IW;
+        var full = [0, 0, IW, IH];
+        svg.append('rect').attr('x', fx - 0.5).attr('y', fy - 0.5).attr('width', fw + 1).attr('height', fh + 1)
+            .attr('fill', 'none').attr('stroke', P.rule).attr('stroke-width', 1);
+        var pic = svg.append('svg').attr('x', fx).attr('y', fy).attr('width', fw).attr('height', fh)
+            .attr('viewBox', full.join(' ')).attr('preserveAspectRatio', 'xMidYMid slice');
+        if (img.href) pic.append('image').attr('href', img.href).attr('width', IW).attr('height', IH)
+            .attr('aria-label', img.alt || '').attr('role', 'img');
+        var current = null, viewNow = full.slice();
+        function zoomTo(v, immediate) {
+            var from = viewNow.slice();
+            viewNow = v.slice();
+            if (immediate || REDUCED_MOTION) { pic.attr('viewBox', v.join(' ')); return; }
+            pic.transition().duration(700).attrTween('viewBox', function () {
+                var it = d3.interpolateArray(from, v);
+                return function (k) { return it(k).join(' '); };
+            });
+        }
+        // Pitch tags under the picture, one per animal.
+        var animals = players.filter(function (p) { return !p.nightingale; });
+        var tagY = fy + fh + 22, tagW = fw / Math.max(1, animals.length), tags = {};
+        animals.forEach(function (p, i) {
+            var tx = fx + i * tagW;
+            var g = svg.append('g');
+            g.append('text').attr('x', tx).attr('y', tagY)
+                .attr('font-family', SANS).attr('font-size', '10px').attr('font-weight', '700')
+                .attr('letter-spacing', '1.2px').attr('fill', P.muted).text(String(p.name || '').toUpperCase());
+            var hz = g.append('text').attr('x', tx).attr('y', tagY + 18)
+                .attr('font-family', SERIF).attr('font-size', '15px').attr('font-weight', '700')
+                .attr('fill', P.ink).text('A = ' + p.pitch + ' Hz');
+            var note = g.append('text').attr('x', tx).attr('y', tagY + 32)
+                .attr('font-family', SANS).attr('font-size', '10px').attr('font-style', 'italic')
+                .attr('fill', P.muted).text(p.pitchLabel || '');
+            tags[p.id] = { g: g, hz: hz, note: note, p: p };
+        });
+        var S = c.shared || { pitch: 440, label: 'one shared A' };
+        function setTags(mode, leadId) {
+            Object.keys(tags).forEach(function (id) {
+                var t = tags[id], tuned = mode === 'tuned';
+                t.hz.text('A = ' + (tuned ? S.pitch : t.p.pitch) + ' Hz')
+                    .attr('fill', tuned ? textInk(P.green, P.bg, 4.6) : (id === leadId ? textInk(P.crimson, P.bg, 4.6) : P.ink));
+                t.note.text(tuned ? (S.label || '') : (t.p.pitchLabel || ''));
+            });
+        }
+        var refsUntuned = animals.map(function (p) { return p.pitch; });
+        var refsTuned = animals.map(function () { return S.pitch; });
+        var melody = c.melody || [], eighth = c.eighth || 0.19;
+        function back() { current = null; quartetStop(); zoomTo(full); setTags('untuned'); }
+        function play(p) {
+            // While zoomed in, neighbouring animals' hotspots are in view;
+            // any click steps back out rather than jumping to one of them.
+            if (current) { back(); return; }
+            current = p.id;
+            zoomTo(p.view || full);
+            if (p.nightingale) {
+                setTags('tuned');
+                quartetPlay(refsTuned, melody, eighth, 0, -1, false);
+            } else {
+                setTags('untuned', p.id);
+                quartetPlay(refsUntuned, melody, eighth, c.untunedBars || 16, animals.indexOf(p), true);
+            }
+        }
+        pic.append('style').text('.kq-hot:focus{outline:none}.kq-hot:focus-visible{stroke:' + P.copper + ';stroke-width:4}');
+        var hot = pic.append('g');
+        players.forEach(function (p) {
+            if (!p.hotspot) return;
+            hot.append('path').attr('class', 'kq-hot').attr('d', p.hotspot).attr('fill', 'transparent')
+                .attr('stroke', 'none').style('cursor', 'pointer')
+                .attr('role', 'button').attr('tabindex', 0).attr('aria-label', p.name || p.id)
+                .on('click', function (ev) {
+                    if (ev && ev.stopPropagation) ev.stopPropagation();
+                    play(p);
+                })
+                .on('keydown', function (ev) {
+                    if (ev && (ev.key === 'Enter' || ev.key === ' ')) { ev.preventDefault(); ev.stopPropagation(); play(p); }
+                })
+                .append('title').text(p.name || p.id);
+        });
+        pic.on('click', function () { if (current) back(); });
+
+        // The fable, right of the picture.
+        var rx = 730, rw = W - 80 - rx, y = 156;
+        (c.fable || []).forEach(function (f) {
+            if (f.kind === 'label') {
+                tufteSmallCaps(svg, rx, y + 4, String(f.text || '').toUpperCase(), f.color === 'copper' ? P.copper : P.ink);
+                y += 22;
+            } else if (f.kind === 'quote') {
+                var q = infraPara(svg, rx, y + 12, rw, '“' + f.text + '”', { size: 14, italic: true, lh: 18 });
+                y = q.bottom + 18;
+            } else if (f.kind === 'ru') {
+                var r = infraPara(svg, rx, y + 8, rw, f.text, { size: 11, italic: true, color: P.muted, lh: 14 });
+                y = r.bottom + 22;
+            } else {
+                var t = infraPara(svg, rx, y + 10, rw, f.text, { size: 12.5, lh: 16 });
+                y = t.bottom + 20;
+            }
+        });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+    }
+
+    // ─── E13. trajectory-ledger ──────────────────────────────────
+    //  What changed and what did not: a row of dated ideas (equal spacing,
+    //  not to scale), then two lists and a closing band.
+    //    config.events[] = { year, name, text, tone: new|old, step }
+    //    config.changed = { label, rows[] }, config.unchanged = { label, rows[] }
+    //    config.band = { label, text }, config.source
+    //  Steps: events by their `step` (0..2) · 3 the two lists · 4 the band.
+    function trajectoryLedger(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var ev = c.events || [];
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'What changed, and what did not.', c.subtitle || '');
+        var n = Math.max(1, ev.length), sp = (W - 160) / n, ay = 206;
+        svg.append('line').attr('x1', 80).attr('y1', ay).attr('x2', W - 80).attr('y2', ay)
+            .attr('stroke', P.rule).attr('stroke-width', 1);
+        var evG = [];
+        ev.forEach(function (e, i) {
+            var x = 80 + i * sp + 4, tone = e.tone === 'new' ? P.copper : P.ink;
+            var g = svg.append('g').style('opacity', (e.step || 0) === 0 ? 1 : 0);
+            g.append('text').attr('x', x).attr('y', ay - 12)
+                .attr('font-family', SERIF).attr('font-size', '17px').attr('font-weight', '700')
+                .attr('fill', e.tone === 'new' ? P.copper : P.ink).text(e.year || '');
+            g.append('circle').attr('cx', x + 3).attr('cy', ay).attr('r', 3.5).attr('fill', tone);
+            var nm = infraPara(g, x, ay + 26, sp - 14, e.name || '', { size: 10.5, weight: 700, font: SANS, lh: 13 });
+            infraPara(g, x, nm.bottom + 18, sp - 14, e.text || '', { size: 11.5, italic: true, color: P.muted, lh: 14 });
+            evG.push({ g: g, step: e.step || 0 });
+        });
+        function list(L, x, color) {
+            var g = svg.append('g').style('opacity', 0);
+            if (!L) return g;
+            var y = 400;
+            g.append('rect').attr('x', x).attr('y', y - 10).attr('width', 520).attr('height', 3).attr('fill', color);
+            tufteSmallCaps(g, x, y + 14, String(L.label || '').toUpperCase(), textInk(color, P.bg, 4.6));
+            y += 40;
+            (L.rows || []).forEach(function (r) {
+                var t = infraPara(g, x, y, 520, r, { size: 13, lh: 17 });
+                y = t.bottom + 24;
+            });
+            return g;
+        }
+        var chG = list(c.changed, 80, P.copper), unG = list(c.unchanged, 680, P.green);
+        var B = c.band || {}, bG = svg.append('g').style('opacity', 0);
+        if (B.text) {
+            var by = 560;
+            bG.append('rect').attr('x', 80).attr('y', by).attr('width', 3).attr('height', 36).attr('fill', P.copper);
+            tufteSmallCaps(bG, 94, by + 12, String(B.label || '').toUpperCase(), P.copper);
+            infraPara(bG, 94, by + 31, W - 174, B.text, { size: 13.5, italic: true, lh: 17 });
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 5, function (step, immediate) {
+            evG.forEach(function (o) { if (o.step > 0) infraShow(o.g, step >= o.step, immediate); });
+            infraShow(chG, step >= 3, immediate);
+            infraShow(unG, step >= 3, immediate);
+            infraShow(bG, step >= 4, immediate);
+        }, c);
+    }
+
+    // ─── E14. city-of-systems ────────────────────────────────────
+    //  Nobody runs a city on one program; medicine is the same. Two grids
+    //  of systems, one new part composed into the second, its measured
+    //  effect, and the consequence: we orchestrate.
+    //    config.city = { label, systems[], text }
+    //    config.hospital = { label, systems[] (string or { name, isNew, note }), text }
+    //    config.evidence = { label, text, from, to, measure, caveat }
+    //    config.band = { label, text }, config.source
+    //  Steps: 0 city · 1 hospital · 2 the new part and its evidence · 3 the band.
+    function cityOfSystems(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Nobody runs a city on one program.', c.subtitle || '');
+        var top = 150, bw = 116, bh = 40, gx = 18, gy = 30;
+        function grid(D, x0, highlight) {
+            var g = svg.append('g');
+            if (!D) return g;
+            tufteSmallCaps(g, x0, top, String(D.label || '').toUpperCase(), highlight ? P.copper : P.ink);
+            var y0 = top + 18;
+            g.append('line').attr('x1', x0).attr('y1', y0 + bh + gy / 2).attr('x2', x0 + 4 * bw + 3 * gx).attr('y2', y0 + bh + gy / 2)
+                .attr('stroke', P.fine).attr('stroke-width', 3);
+            for (var k = 1; k < 4; k++) {
+                var vx = x0 + k * (bw + gx) - gx / 2;
+                g.append('line').attr('x1', vx).attr('y1', y0 - 4).attr('x2', vx).attr('y2', y0 + 2 * bh + gy + 4)
+                    .attr('stroke', P.fine).attr('stroke-width', 3);
+            }
+            (D.systems || []).slice(0, 8).forEach(function (sy, i) {
+                var o = typeof sy === 'string' ? { name: sy } : sy;
+                var x = x0 + (i % 4) * (bw + gx), y = y0 + Math.floor(i / 4) * (bh + gy);
+                var bg = g.append('g');
+                if (o.isNew) bg.attr('class', 'city-new');
+                infraBox(bg, x, y, bw, bh, o.name || '', { size: 10.5, stroke: o.isNew ? P.copper : P.rule, weight: o.isNew ? 700 : 400 });
+                if (o.note) bg.append('text').attr('x', x + bw / 2).attr('y', y + bh + 13).attr('text-anchor', 'middle')
+                    .attr('font-family', SANS).attr('font-size', '10px').attr('font-style', 'italic')
+                    .attr('fill', P.copper).text(o.note);
+            });
+            if (D.text) infraPara(g, x0, y0 + 2 * bh + gy + 34, 4 * bw + 3 * gx, D.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+            return g;
+        }
+        var cityG = grid(c.city, 80, false);
+        var hospG = grid(c.hospital, 680, true).style('opacity', 0);
+        var newBoxes = hospG.selectAll('.city-new').style('opacity', 0);
+        var E = c.evidence || {}, eG = svg.append('g').style('opacity', 0);
+        if (E.text) {
+            var ey = 404;
+            eG.append('rect').attr('x', 80).attr('y', ey).attr('width', 3).attr('height', 110).attr('fill', P.copper);
+            tufteSmallCaps(eG, 94, ey + 12, String(E.label || '').toUpperCase(), P.copper);
+            infraPara(eG, 94, ey + 34, 560, E.text, { size: 13.5, lh: 18 });
+            if (E.from != null) {
+                var nx = 700;
+                eG.append('text').attr('x', nx).attr('y', ey + 44)
+                    .attr('font-family', SERIF).attr('font-size', '34px').attr('font-weight', '700')
+                    .attr('fill', P.ink).text(E.from + ' → ' + E.to);
+                infraPara(eG, nx, ey + 68, W - 80 - nx, E.measure || '', { size: 12, lh: 15 });
+                if (E.caveat) infraPara(eG, nx, ey + 104, W - 80 - nx, E.caveat, { size: 10.5, italic: true, color: P.muted, lh: 13, font: SANS });
+            }
+        }
+        var B = c.band || {}, bG = svg.append('g').style('opacity', 0);
+        if (B.text) {
+            var by = 560;
+            bG.append('rect').attr('x', 80).attr('y', by).attr('width', 3).attr('height', 36).attr('fill', P.ink);
+            tufteSmallCaps(bG, 94, by + 12, String(B.label || '').toUpperCase(), P.ink);
+            infraPara(bG, 94, by + 31, W - 174, B.text, { size: 13.5, italic: true, lh: 17 });
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            infraShow(hospG, step >= 1, immediate);
+            infraShow(newBoxes, step >= 2, immediate);
+            infraShow(eG, step >= 2, immediate);
+            infraShow(bG, step >= 3, immediate);
+        }, c);
+    }
+
+    // ─── E15. pixels-not-pictures ────────────────────────────────
+    //  The viewer is one client of the tiles. Research today moves the
+    //  slide; with a tile server the pyramid stays put and is read in
+    //  place. Then what region-level access needs, and what moving costs.
+    //    config.today = { label, steps[], text }
+    //    config.served = { label, server, clients[] = { name, who }, text }
+    //    config.needs = { label, rows[] = { name, text }, note }
+    //    config.cost = { label, bars[] = { name, value, unit }, text, note }
+    //    config.source
+    //  Steps: 0 today · 1 the tile server · 2 the needs · 3 the cost.
+    function pixelsNotPictures(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var svg = aiosStage(container, W, H);
+        var arrow = aiosArrowDef(svg, 'eco-arrow-pix', P.ink);
+        var arrowC = aiosArrowDef(svg, 'eco-arrow-pix-c', P.copper);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'The viewer is one client of the tiles.', c.subtitle || '');
+        var top = 150, crimsonInk = textInk(P.crimson, P.bg, 4.6);
+
+        var T = c.today || {}, tG = svg.append('g');
+        tufteSmallCaps(tG, 80, top, String(T.label || 'Today: move the slide').toUpperCase(), crimsonInk);
+        var st = T.steps || [], sw = 150, sh = 32, sgx = 35;
+        st.slice(0, 6).forEach(function (lab, i) {
+            var r = Math.floor(i / 3), k = i % 3;
+            var x = 80 + k * (sw + sgx), y = top + 16 + r * 54;
+            infraBox(tG, x, y, sw, sh, (i + 1) + '  ' + lab, { size: 10.5, stroke: P.rule });
+            if (k > 0) tG.append('line').attr('x1', x - sgx + 3).attr('y1', y + sh / 2).attr('x2', x - 4).attr('y2', y + sh / 2)
+                .attr('stroke', P.crimson).attr('stroke-width', 0.9).attr('marker-end', arrow);
+        });
+        if (st.length > 3) {
+            var ex = 80 + 2 * (sw + sgx) + sw / 2, y1 = top + 16 + sh, y2 = top + 16 + 54;
+            tG.append('path').attr('d', 'M ' + ex + ' ' + (y1 + 2) + ' V ' + (y1 + 11) + ' H ' + (80 + sw / 2) + ' V ' + (y2 - 4))
+                .attr('fill', 'none').attr('stroke', P.crimson).attr('stroke-width', 0.9).attr('marker-end', arrow);
+        }
+        if (T.text) infraPara(tG, 80, top + 158, 520, T.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+
+        var S = c.served || {}, sG = svg.append('g').style('opacity', 0);
+        var sx = 680;
+        tufteSmallCaps(sG, sx, top, String(S.label || 'With a tile server').toUpperCase(), P.copper);
+        var py = top + 22;
+        [[0, 0, 150], [22, 30, 106], [41, 56, 68], [56, 78, 38]].forEach(function (lv, i) {
+            sG.append('rect').attr('x', sx + lv[0]).attr('y', py + 90 - lv[1] - 18).attr('width', lv[2]).attr('height', 18)
+                .attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1);
+        });
+        sG.append('text').attr('x', sx).attr('y', py + 108).attr('font-family', SANS).attr('font-size', '10.5px')
+            .attr('font-weight', '700').attr('fill', P.ink).text(S.server || 'tile server · the pyramid stays put');
+        var cl = S.clients || [];
+        cl.forEach(function (o, i) {
+            var cy = top + 18 + i * 38, cx = sx + 230;
+            sG.append('rect').attr('x', cx).attr('y', cy).attr('width', W - 80 - cx).attr('height', 28).attr('rx', 3)
+                .attr('fill', P.bg).attr('stroke', P.rule).attr('stroke-width', 1);
+            sG.append('text').attr('x', cx + 10).attr('y', cy + 18).attr('font-family', SANS).attr('font-size', '11px')
+                .attr('font-weight', '700').attr('fill', P.ink).text(o.name || '');
+            sG.append('text').attr('x', W - 90).attr('y', cy + 18).attr('text-anchor', 'end').attr('font-family', SANS)
+                .attr('font-size', '10.5px').attr('fill', P.muted).text(o.who || '');
+            sG.append('line').attr('x1', sx + 156).attr('y1', py + 50).attr('x2', cx - 4).attr('y2', cy + 14)
+                .attr('stroke', P.copper).attr('stroke-width', 0.9).attr('marker-end', arrowC);
+        });
+        if (S.text) infraPara(sG, sx, top + 158, 520, S.text, { size: 12, italic: true, color: P.muted, lh: 15 });
+
+        var N = c.needs || {}, nG = svg.append('g').style('opacity', 0);
+        var ny = 350;
+        tufteSmallCaps(nG, 80, ny, String(N.label || 'What region-level access needs').toUpperCase(), P.ink);
+        (N.rows || []).forEach(function (r, i) {
+            var y = ny + 26 + i * 25;
+            nG.append('text').attr('x', 80).attr('y', y).attr('font-family', SANS).attr('font-size', '11px')
+                .attr('font-weight', '700').attr('fill', P.ink).text(r.name || '');
+            nG.append('text').attr('x', 190).attr('y', y).attr('font-family', SERIF).attr('font-size', '12.5px')
+                .attr('fill', P.ink).text(r.text || '');
+        });
+        if (N.note) infraPara(nG, 80, ny + 26 + (N.rows || []).length * 25 + 8, 520, N.note, { size: 12, italic: true, color: P.muted, lh: 15 });
+
+        var C = c.cost || {}, cG = svg.append('g').style('opacity', 0);
+        tufteSmallCaps(cG, sx, ny, String(C.label || 'Moving costs; reading does not').toUpperCase(), P.copper);
+        var bars = C.bars || [], vmax = d3.max(bars, function (b) { return b.value; }) || 1, bx = sx + 100, bmax = 230;
+        bars.forEach(function (b, i) {
+            var y = ny + 18 + i * 32, w = Math.max(3, bmax * b.value / vmax);
+            cG.append('text').attr('x', sx).attr('y', y + 15).attr('font-family', SANS).attr('font-size', '11px')
+                .attr('font-weight', '700').attr('fill', P.ink).text(b.name || '');
+            cG.append('rect').attr('x', bx).attr('y', y).attr('width', w).attr('height', 20)
+                .attr('fill', i === bars.length - 1 ? P.copper : P.rule);
+            cG.append('text').attr('x', bx + w + 8).attr('y', y + 15).attr('font-family', SANS).attr('font-size', '11px')
+                .attr('fill', P.ink).text(b.unit || '');
+        });
+        var ty = ny + 18 + bars.length * 32 + 18;
+        if (C.text) { var cp = infraPara(cG, sx, ty, 520, C.text, { size: 12.5, lh: 16 }); ty = cp.bottom + 18; }
+        if (C.note) infraPara(cG, sx, ty, 520, C.note, { size: 12, italic: true, color: P.muted, lh: 15 });
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            infraShow(sG, step >= 1, immediate);
+            infraShow(nG, step >= 2, immediate);
+            infraShow(cG, step >= 3, immediate);
+        }, c);
+    }
+
+    registry['trajectory-ledger']      = trajectoryLedger;
+    registry['city-of-systems']        = cityOfSystems;
+    registry['pixels-not-pictures']    = pixelsNotPictures;
+    registry['krylov-quartet']         = krylovQuartet;
+    registry['tuned-orchestra']        = tunedOrchestra;
+    registry['publish-meanings']       = publishMeanings;
+    registry['delivery-ledger']        = deliveryLedger;
+    registry['coupled-clocks']         = coupledClocks;
+    registry['standard-sprawl']        = standardSprawl;
+    registry['debate-ledger']          = debateLedger;
+    registry['interop-levels']         = interopLevels;
+    registry['compose-vs-orchestrate'] = composeVsOrchestrate;
+    registry['modular-operators']      = modularOperators;
+    registry['ecosystem-map']          = ecosystemMap;
+    registry['interop-contract']       = interopContract;
+
     function render(name, container, config) {
         var fn = registry[name];
         if (fn) fn(container, config || {});
