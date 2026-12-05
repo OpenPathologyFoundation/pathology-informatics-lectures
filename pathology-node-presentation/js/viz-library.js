@@ -21142,16 +21142,42 @@ const VizLibrary = (function () {
                 .attr('stroke', P.slate).attr('stroke-width', 1).attr('marker-end', arrow)
                 .attr('marker-start', o.both ? arrow : null);
             ecoLock(g, (x1 + x2) / 2, ly - 14, P.copper, 1);
+            // The link label sits inside the box, at its foot: the gap between
+            // the box and the frame is narrower than the label.
             if (o.link) {
-                var lt = g.append('text').attr('x', (x1 + x2) / 2).attr('y', ly + 18).attr('text-anchor', 'middle')
+                var lt = g.append('text').attr('x', x + 14).attr('y', oy + oh - 14)
                     .attr('font-family', SANS).attr('font-size', '9.5px').attr('font-weight', '700')
                     .attr('letter-spacing', '0.8px').attr('fill', P.slate);
-                wsiWrap(lt, String(o.link).toUpperCase(), Math.abs(x2 - x1) + 100, 11);
+                wsiWrap(lt, String(o.link).toUpperCase(), w - 28, 11);
+                var ll = lt.selectAll('tspan').size() || 1;
+                if (ll > 1) lt.attr('y', oy + oh - 14 - (ll - 1) * 11).selectAll('tspan').attr('y', null);
             }
             return g;
         }
         if (c.lis) outsider(c.lis, 80, 150, 'left');
-        if (c.vendor) outsider(c.vendor, W - 80 - 150, 150, 'right');
+        // config.slots = { label, items[] = { name, role, filled } }: a column
+        // of places where bought products plug in, drawn instead of the single
+        // vendor box. A filled slot is one that is in use; the rest are open.
+        var SL = c.slots;
+        if (SL && (SL.items || []).length) {
+            var sx0 = W - 80 - 170, sw0 = 170, sh0 = 64, sg0 = 12, sy0 = FY + 26;
+            tufteSmallCaps(outG, sx0, FY + 12, String(SL.label || 'Products plug in here').toUpperCase(), P.copper);
+            SL.items.slice(0, 4).forEach(function (o, i) {
+                var y = sy0 + i * (sh0 + sg0), g = outG.append('g'), col = o.filled ? P.slate : P.rule;
+                g.append('rect').attr('x', sx0).attr('y', y).attr('width', sw0).attr('height', sh0).attr('rx', 3)
+                    .attr('fill', P.bg).attr('stroke', col).attr('stroke-width', o.filled ? 1.4 : 1.1)
+                    .attr('stroke-dasharray', o.filled ? null : '5,4');
+                g.append('text').attr('x', sx0 + 12).attr('y', y + 21)
+                    .attr('font-family', SERIF).attr('font-size', '13px').attr('font-weight', '700')
+                    .attr('fill', P.ink).text(o.name || '');
+                infraPara(g, sx0 + 12, y + 38, sw0 - 24, o.role || '', { size: 10.5, color: P.muted, lh: 12.5, font: SANS });
+                var my2 = y + sh0 / 2;
+                g.append('line').attr('x1', FX + FW).attr('y1', my2).attr('x2', sx0).attr('y2', my2)
+                    .attr('stroke', col).attr('stroke-width', 1).attr('stroke-dasharray', o.filled ? null : '3,3')
+                    .attr('marker-end', o.filled ? arrow : null).attr('marker-start', o.filled ? arrow : null);
+                ecoLock(g, (FX + FW + sx0) / 2, my2 - 13, o.filled ? P.copper : P.rule, 0.9);
+            });
+        } else if (c.vendor) outsider(c.vendor, W - 80 - 150, 150, 'right');
         var lk = c.locks || {};
         lockG.append('text').attr('x', FX + FW / 2).attr('y', FY + FH + 22).attr('text-anchor', 'middle')
             .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-weight', '700')
@@ -21185,10 +21211,14 @@ const VizLibrary = (function () {
         tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Ask for the interface, not the container.', c.subtitle || '');
         if (!lines.length) { aiosNote(svg, 80, 160, 900, 'No lines supplied in vizConfig.lines.', P.crimson, 14); return; }
         var col = c.columns || {};
-        var X1 = 80, X2 = 300, X3 = 690, XR = W - 80, hy = 150;
+        // config.compact drops the middle column: the clause, what to require
+        // and the check, in larger type and two steps instead of three.
+        var compact = !!c.compact;
+        var X1 = 80, X2 = 300, X3 = compact ? 330 : 690, XR = W - 80, hy = 150;
+        var reqSize = compact ? 14 : 12.5, reqLh = compact ? 17.5 : 15, ckSize = compact ? 12.5 : 10.5;
         var h2 = svg.append('g').style('opacity', 0), h3 = svg.append('g').style('opacity', 0);
         tufteSmallCaps(svg, X1, hy, String(col.name || 'THE CLAUSE').toUpperCase(), P.muted);
-        tufteSmallCaps(h2, X2, hy, String(col.container || 'WHAT A CONTAINER GIVES YOU').toUpperCase(), P.muted);
+        if (!compact) tufteSmallCaps(h2, X2, hy, String(col.container || 'WHAT A CONTAINER GIVES YOU').toUpperCase(), P.muted);
         tufteSmallCaps(h3, X3, hy, String(col.require || 'WHAT TO REQUIRE').toUpperCase(), P.copper);
         tufteRule(svg, X1, hy + 10, XR, hy + 10, 0.8);
         var y = hy + 40, rowH = c.rowH || 66;
@@ -21203,14 +21233,14 @@ const VizLibrary = (function () {
             wsiWrap(nm, L.name || '', X2 - X1 - 50, 18);
             aiosReveal(g, i, 300, 110);
             var cg = svg.append('g').style('opacity', 0);
-            infraPara(cg, X2, y, X3 - X2 - 30, L.container || '', { size: 12.5, italic: true, color: P.muted, lh: 15 });
+            if (!compact) infraPara(cg, X2, y, X3 - X2 - 30, L.container || '', { size: 12.5, italic: true, color: P.muted, lh: 15 });
             contG.push(cg);
             var rg = svg.append('g').style('opacity', 0);
-            var rp = infraPara(rg, X3, y, XR - X3, L.require || '', { size: 12.5, lh: 15, color: P.ink });
+            var rp = infraPara(rg, X3, y, XR - X3, L.require || '', { size: reqSize, lh: reqLh, color: P.ink });
             if (L.check) {
-                var ck = rg.append('text').attr('x', X3).attr('y', rp.bottom + 17)
-                    .attr('font-family', SANS).attr('font-size', '10.5px').attr('fill', P.copper);
-                wsiWrap(ck, (c.checkLabel || 'Check: ') + L.check, XR - X3, 12.5);
+                var ck = rg.append('text').attr('x', X3).attr('y', rp.bottom + ckSize + 6.5)
+                    .attr('font-family', SANS).attr('font-size', ckSize + 'px').attr('fill', P.copper);
+                wsiWrap(ck, (c.checkLabel || 'Check: ') + L.check, XR - X3, ckSize + 2);
             }
             reqG.push(rg);
             tufteRule(svg, X1, y + rowH - 20, XR, y + rowH - 20, 0.5);
@@ -21218,11 +21248,12 @@ const VizLibrary = (function () {
         });
         if (c.caption) infraPara(svg, 80, Math.min(y + 2, 596), W - 160, c.caption, { size: 13.5, italic: true, lh: 17 });
         if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
-        infraStepper(container, svg, W, H, 3, function (step, immediate) {
+        var reqStep = compact ? 1 : 2;
+        infraStepper(container, svg, W, H, compact ? 2 : 3, function (step, immediate) {
             infraShow(h2, step >= 1, immediate);
             ecoShowAll(contG, step >= 1, immediate, 60, 90);
-            infraShow(h3, step >= 2, immediate);
-            ecoShowAll(reqG, step >= 2, immediate, 60, 90);
+            infraShow(h3, step >= reqStep, immediate);
+            ecoShowAll(reqG, step >= reqStep, immediate, 60, 90);
         }, c);
     }
 
@@ -21853,6 +21884,267 @@ const VizLibrary = (function () {
         }, c);
     }
 
+    // ─── E16. slide-life ─────────────────────────────────────────
+    //  Grant the image standard everything: what changes on Monday? The
+    //  life of one slide as a strip of stations, the few of them an imaging
+    //  standard speaks to, what a file written at scan time cannot know,
+    //  who came to the standard's own test, and Leskov's flea: the feat is
+    //  not the benefit.
+    //    config.stations[] = { name, image } (or a string)
+    //    config.lifeLabel, config.imageLabel, config.opsLabel
+    //    config.loop = { from, to, label }   station indexes
+    //    config.unknown = { label, lead, rows[] }
+    //    config.evidence = { label, figure, text, note }
+    //    config.fable = { label, text, point }, config.source
+    //  Steps: 0 the strip · 1 the image stations · 2 what the file cannot
+    //  know, and the evidence · 3 the fable.
+    function slideLife(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var st = (c.stations || []).map(function (s) { return typeof s === 'string' ? { name: s } : s; });
+        var svg = aiosStage(container, W, H);
+        var arrow = aiosArrowDef(svg, 'eco-arrow-life', P.rule);
+        var arrowL = aiosArrowDef(svg, 'eco-arrow-life-loop', P.muted);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'Grant the image standard everything.', c.subtitle || '');
+        if (!st.length) { aiosNote(svg, 80, 160, 900, 'No stations supplied in vizConfig.stations.', P.crimson, 14); return; }
+        var n = st.length, gap = 12, bw = (W - 160 - gap * (n - 1)) / n, bh = 40, sy = 176;
+        tufteSmallCaps(svg, 80, 150, String(c.lifeLabel || 'The life of one slide').toUpperCase(), P.ink);
+        var hi = svg.append('g').style('opacity', 0);
+        var first = -1, last = -1;
+        st.forEach(function (s, i) {
+            var x = 80 + i * (bw + gap);
+            var g = svg.append('g');
+            infraBox(g, x, sy, bw, bh, s.name || '', { size: 11.5, stroke: P.rule });
+            if (i > 0) g.append('line').attr('x1', x - gap + 1).attr('y1', sy + bh / 2).attr('x2', x - 2).attr('y2', sy + bh / 2)
+                .attr('stroke', P.rule).attr('stroke-width', 1).attr('marker-end', arrow);
+            aiosReveal(g, i, 150, 60);
+            if (s.image) {
+                if (first < 0) first = i;
+                last = i;
+                hi.append('rect').attr('x', x).attr('y', sy).attr('width', bw).attr('height', bh).attr('rx', 3)
+                    .attr('fill', 'none').attr('stroke', P.copper).attr('stroke-width', 2.2);
+            }
+        });
+        if (first >= 0) {
+            var hx1 = 80 + first * (bw + gap), hx2 = 80 + last * (bw + gap) + bw;
+            hi.append('path').attr('d', 'M ' + hx1 + ' ' + (sy - 6) + ' v -6 H ' + hx2 + ' v 6')
+                .attr('fill', 'none').attr('stroke', P.copper).attr('stroke-width', 1.2);
+            tufteSmallCaps(hi, hx1, 150, String(c.imageLabel || 'What an imaging standard speaks to').toUpperCase(), P.copper);
+            if (c.opsLabel) infraPara(hi, 80, sy + bh + 62, W - 160, c.opsLabel, { size: 13.5, italic: true, lh: 17 });
+        }
+        var L = c.loop;
+        if (L && L.from != null && L.to != null) {
+            var lx1 = 80 + L.from * (bw + gap) + bw / 2, lx2 = 80 + L.to * (bw + gap) + bw / 2, ly = sy + bh + 20;
+            var lg = svg.append('g');
+            lg.append('path').attr('d', 'M ' + lx1 + ' ' + (sy + bh + 3) + ' V ' + ly + ' H ' + lx2 + ' V ' + (sy + bh + 5))
+                .attr('fill', 'none').attr('stroke', P.muted).attr('stroke-width', 1).attr('stroke-dasharray', '4,3')
+                .attr('marker-end', arrowL);
+            lg.append('text').attr('x', (lx1 + lx2) / 2).attr('y', ly + 15).attr('text-anchor', 'middle')
+                .attr('font-family', SANS).attr('font-size', '10.5px').attr('font-style', 'italic')
+                .attr('fill', P.muted).text(L.label || '');
+            aiosReveal(lg, n, 150, 60);
+        }
+        var U = c.unknown || {}, uG = svg.append('g').style('opacity', 0), uy = 326;
+        tufteSmallCaps(uG, 80, uy, String(U.label || 'What the file cannot know').toUpperCase(), P.ink);
+        var ub = uy;
+        if (U.lead) ub = infraPara(uG, 80, uy + 24, 540, U.lead, { size: 13.5, italic: true, lh: 17 }).bottom;
+        (U.rows || []).forEach(function (r) {
+            ub += 23;
+            uG.append('line').attr('x1', 80).attr('y1', ub - 4).attr('x2', 90).attr('y2', ub - 4)
+                .attr('stroke', P.copper).attr('stroke-width', 1.4);
+            ub = infraPara(uG, 100, ub, 520, r, { size: 13, lh: 16 }).bottom;
+        });
+        var E = c.evidence || {}, ex = 690;
+        tufteSmallCaps(uG, ex, uy, String(E.label || 'Who came to the test').toUpperCase(), P.copper);
+        uG.append('text').attr('x', ex).attr('y', uy + 50)
+            .attr('font-family', SERIF).attr('font-size', '38px').attr('font-weight', '700')
+            .attr('fill', P.ink).text(E.figure || '');
+        var eb = infraPara(uG, ex, uy + 78, W - 80 - ex, E.text || '', { size: 13, lh: 16.5 }).bottom;
+        if (E.note) eb = infraPara(uG, ex, eb + 22, W - 80 - ex, E.note, { size: 12, italic: true, color: P.muted, lh: 15 }).bottom;
+        if (E.also) infraPara(uG, ex, eb + 20, W - 80 - ex, E.also, { size: 12, lh: 15 });
+        var F = c.fable || {}, fG = svg.append('g').style('opacity', 0), fy = 520;
+        if (F.text) {
+            fG.append('rect').attr('x', 80).attr('y', fy).attr('width', 3).attr('height', 62).attr('fill', P.copper);
+            tufteSmallCaps(fG, 94, fy + 12, String(F.label || '').toUpperCase(), P.copper);
+            var fp = infraPara(fG, 94, fy + 32, W - 174, F.text, { size: 13.5, italic: true, lh: 17 });
+            if (F.point) infraPara(fG, 94, fp.bottom + 22, W - 174, F.point, { size: 14.5, weight: 700, lh: 18 });
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            infraShow(hi, step >= 1, immediate);
+            infraShow(uG, step >= 2, immediate);
+            infraShow(fG, step >= 3, immediate);
+        }, c);
+    }
+
+    // ─── E17. open-market ────────────────────────────────────────
+    //  There is no marketplace yet. A laboratory is paid by the case and
+    //  sold to by the slide; every sale is its own integration project; a
+    //  shared base turns the mesh into a market, with the base shared and
+    //  the products sold on it. Then the ask, to each half of the room.
+    //    config.fees = { label, slides, fee, currency, paid, priced, text, note }
+    //    config.mesh = { label, vendors, labs, vendorLabel, labLabel, contract,
+    //                    before, after, text }
+    //    config.base = { label, shared = { label, items[] }, sold = { label, items[] }, text }
+    //    config.ask  = { label, lines[] = { who, text } }, config.source
+    //  Steps: 0 the fees · 1 the mesh · 2 the base · 3 the ask.
+    function openMarket(container, config) {
+        var W = 1280, H = 700, P = TUFTE;
+        var c = config || {};
+        var svg = aiosStage(container, W, H);
+        tufteTitleBlock(svg, 80, 70, W - 160, c.title || 'There is no marketplace yet.', c.subtitle || '');
+        var cw = 350, gapx = 35, top = 150, crimsonInk = textInk(P.crimson, P.bg, 4.6);
+        function colX(i) { return 80 + i * (cw + gapx); }
+
+        // 1. One payment, many fees.
+        var F = c.fees || {}, fG = svg.append('g'), x1 = colX(0);
+        tufteSmallCaps(fG, x1, top, String(F.label || 'One payment, many fees').toUpperCase(), crimsonInk);
+        fG.append('rect').attr('x', x1).attr('y', top + 18).attr('width', cw).attr('height', 14).attr('fill', P.green);
+        fG.append('text').attr('x', x1).attr('y', top + 50).attr('font-family', SANS).attr('font-size', '11px')
+            .attr('font-weight', '700').attr('fill', P.ink).text(F.paid || 'paid once: by the case');
+        // One case (F.slides) or two compared (F.cases): the same payment bar above, a grid of slides for each.
+        var cur = F.currency || '$', fee = +F.fee || 0, pay = +F.payment || 0;
+        var cases = (F.cases && F.cases.length) ? F.cases.slice(0, 2) : [{ slides: F.slides || 1 }];
+        var two = cases.length > 1, cgap = 30, sw = (cw - (cases.length - 1) * cgap) / cases.length;
+        var per = two ? 9 : 16, rw = two ? 13 : 16, rh = two ? 8 : 9, rp = rh + (two ? 4 : 6);
+        var rg = (sw - per * rw) / (per - 1), gy0 = top + (two ? 88 : 66), rowsMax = 0;
+        cases.forEach(function (k) { rowsMax = Math.max(rowsMax, Math.ceil(Math.max(1, k.slides || 1) / per)); });
+        var gyb = gy0 + rowsMax * rp, fb = gyb;
+        cases.forEach(function (k, ci) {
+            var cx = x1 + ci * (sw + cgap), n = Math.max(1, k.slides || 1), total = n * fee;
+            if (two) {
+                fG.append('text').attr('x', cx).attr('y', gy0 - 10).attr('font-family', SANS).attr('font-size', '10px')
+                    .attr('font-weight', '700').attr('letter-spacing', '0.08em').attr('fill', P.muted)
+                    .text(String((k.name ? k.name + ' · ' : '') + n + ' slides').toUpperCase());
+            }
+            for (var i = 0; i < n; i++) {
+                fG.append('rect').attr('x', cx + (i % per) * (rw + rg)).attr('y', gy0 + Math.floor(i / per) * rp)
+                    .attr('width', rw).attr('height', rh).attr('fill', P.bg).attr('stroke', P.copper).attr('stroke-width', 1);
+            }
+            if (two) {
+                fG.append('text').attr('x', cx).attr('y', gyb + 26).attr('font-family', SERIF).attr('font-size', '24px')
+                    .attr('font-weight', '700').attr('fill', P.ink).text(cur + total.toFixed(2));
+                fG.append('text').attr('x', cx).attr('y', gyb + 44).attr('font-family', SANS).attr('font-size', '11px')
+                    .attr('fill', P.ink).text(n + ' slides × ' + cur + fee.toFixed(2));
+                fb = gyb + 44;
+                if (pay) {
+                    fG.append('text').attr('x', cx).attr('y', gyb + 59).attr('font-family', SANS).attr('font-size', '11px')
+                        .attr('font-weight', '700').attr('fill', crimsonInk)
+                        .text((total / pay * 100).toFixed(F.shareDigits == null ? 1 : F.shareDigits) + '% ' + (F.shareLabel || 'of the payment'));
+                    fb = gyb + 59;
+                }
+            } else {
+                fG.append('text').attr('x', x1).attr('y', gyb + 12).attr('font-family', SANS).attr('font-size', '11px')
+                    .attr('font-weight', '700').attr('fill', P.ink).text(F.priced || ('priced ' + n + ' times: by the slide'));
+                fG.append('text').attr('x', x1).attr('y', gyb + 56)
+                    .attr('font-family', SERIF).attr('font-size', '26px').attr('font-weight', '700').attr('fill', P.ink)
+                    .text(n + ' × ' + cur + fee.toFixed(2) + ' = ' + cur + total.toFixed(2));
+                fb = gyb + 56;
+            }
+        });
+        if (F.text) fb = infraPara(fG, x1, fb + (two ? 24 : 28), cw, F.text, { size: 12.5, lh: 16 }).bottom;
+        if (F.note) infraPara(fG, x1, fb + (two ? 19 : 22), cw, F.note, { size: 11.5, italic: true, color: P.muted, lh: 14.5 });
+
+        // 2. Every sale is an integration project.
+        var M = c.mesh || {}, mG = svg.append('g').style('opacity', 0), x2 = colX(1);
+        tufteSmallCaps(mG, x2, top, String(M.label || 'Every sale is an integration project').toUpperCase(), crimsonInk);
+        var nv = Math.max(1, M.vendors || 4), nl = Math.max(1, M.labs || 4), vx = x2 + 30, lx = x2 + cw - 30;
+        function dots(y0, count, x, color) {
+            var ys = [];
+            for (var k = 0; k < count; k++) {
+                var y = y0 + k * 22;
+                mG.append('circle').attr('cx', x).attr('cy', y).attr('r', 4.5).attr('fill', P.bg).attr('stroke', color).attr('stroke-width', 1.4);
+                ys.push(y);
+            }
+            return ys;
+        }
+        function heads(y) {
+            mG.append('text').attr('x', vx).attr('y', y).attr('text-anchor', 'middle').attr('font-family', SANS)
+                .attr('font-size', '10px').attr('fill', P.muted).text(M.vendorLabel || 'products');
+            mG.append('text').attr('x', lx).attr('y', y).attr('text-anchor', 'middle').attr('font-family', SANS)
+                .attr('font-size', '10px').attr('fill', P.muted).text(M.labLabel || 'laboratories');
+        }
+        var d1 = top + 40;
+        heads(top + 24);
+        var vy = dots(d1, nv, vx, P.ink), lyy = dots(d1, nl, lx, P.ink);
+        vy.forEach(function (a) { lyy.forEach(function (b) {
+            mG.insert('line', 'circle').attr('x1', vx + 5).attr('y1', a).attr('x2', lx - 5).attr('y2', b)
+                .attr('stroke', P.crimson).attr('stroke-width', 0.7).attr('opacity', 0.75);
+        }); });
+        var c1 = d1 + (Math.max(nv, nl) - 1) * 22 + 26;
+        mG.append('text').attr('x', x2 + cw / 2).attr('y', c1).attr('text-anchor', 'middle').attr('font-family', SANS)
+            .attr('font-size', '11px').attr('font-weight', '700').attr('fill', P.ink)
+            .text(M.before || (nv + ' × ' + nl + ' = ' + (nv * nl) + ' integrations'));
+        var d2 = c1 + 34, mid = x2 + cw / 2, span = (Math.max(nv, nl) - 1) * 22;
+        var vy2 = dots(d2, nv, vx, P.ink), ly2 = dots(d2, nl, lx, P.ink);
+        mG.append('rect').attr('x', mid - 5).attr('y', d2 - 8).attr('width', 10).attr('height', span + 16).attr('fill', P.copper);
+        mG.append('text').attr('x', mid).attr('y', d2 - 15).attr('text-anchor', 'middle').attr('font-family', SANS)
+            .attr('font-size', '10px').attr('fill', P.copper).text(M.contract || 'one shared contract');
+        vy2.forEach(function (a) {
+            mG.append('line').attr('x1', vx + 5).attr('y1', a).attr('x2', mid - 6).attr('y2', a).attr('stroke', P.copper).attr('stroke-width', 1);
+        });
+        ly2.forEach(function (b) {
+            mG.append('line').attr('x1', mid + 6).attr('y1', b).attr('x2', lx - 5).attr('y2', b).attr('stroke', P.copper).attr('stroke-width', 1);
+        });
+        var c2 = d2 + span + 26;
+        mG.append('text').attr('x', x2 + cw / 2).attr('y', c2).attr('text-anchor', 'middle').attr('font-family', SANS)
+            .attr('font-size', '11px').attr('font-weight', '700').attr('fill', P.copper)
+            .text(M.after || (nv + ' + ' + nl + ' = ' + (nv + nl) + ', each written once'));
+        if (M.text) infraPara(mG, x2, c2 + 28, cw, M.text, { size: 12.5, lh: 16 });
+
+        // 3. A shared base is a market.
+        var B = c.base || {}, bG = svg.append('g').style('opacity', 0), x3 = colX(2);
+        tufteSmallCaps(bG, x3, top, String(B.label || 'A shared base is a market').toUpperCase(), P.copper);
+        function chips(y, items, stroke, bold) {
+            var x = x3, yy = y;
+            (items || []).forEach(function (it) {
+                var t = bG.append('text').attr('font-family', SANS).attr('font-size', '11px')
+                    .attr('font-weight', bold ? 700 : 400).attr('fill', P.ink).text(it);
+                var tw = 60;
+                try { tw = t.node().getComputedTextLength(); } catch (e) {}
+                var w = tw + 18;
+                if (x + w > x3 + cw && x > x3) { x = x3; yy += 29; }
+                bG.insert('rect', function () { return t.node(); }).attr('x', x).attr('y', yy).attr('width', w).attr('height', 22).attr('rx', 11)
+                    .attr('fill', P.bg).attr('stroke', stroke).attr('stroke-width', 1.1);
+                t.attr('x', x + 9).attr('y', yy + 15);
+                x += w + 7;
+            });
+            return yy + 22;
+        }
+        var SH = B.shared || {}, SO = B.sold || {};
+        bG.append('text').attr('x', x3).attr('y', top + 28).attr('font-family', SANS).attr('font-size', '10px')
+            .attr('font-weight', '700').attr('letter-spacing', '1.2px').attr('fill', textInk(P.green, P.bg, 4.6))
+            .text(String(SH.label || 'Shared: nobody’s product').toUpperCase());
+        var b1 = chips(top + 38, SH.items, P.green, false);
+        bG.append('text').attr('x', x3).attr('y', b1 + 30).attr('font-family', SANS).attr('font-size', '10px')
+            .attr('font-weight', '700').attr('letter-spacing', '1.2px').attr('fill', P.copper)
+            .text(String(SO.label || 'Sold: anybody’s product').toUpperCase());
+        var b2 = chips(b1 + 40, SO.items, P.copper, true);
+        if (B.text) infraPara(bG, x3, b2 + 28, cw, B.text, { size: 12.5, lh: 16 });
+
+        // 4. The ask.
+        var A = c.ask || {}, aG = svg.append('g').style('opacity', 0), ay = 512;
+        var al = A.lines || [];
+        if (al.length) {
+            aG.append('rect').attr('x', 80).attr('y', ay).attr('width', 3).attr('height', 22 + al.length * 22).attr('fill', P.ink);
+            tufteSmallCaps(aG, 94, ay + 12, String(A.label || 'The ask').toUpperCase(), P.ink);
+            al.forEach(function (ln, k) {
+                var t = aG.append('text').attr('x', 94).attr('y', ay + 34 + k * 22)
+                    .attr('font-family', SERIF).attr('font-size', '13.5px').attr('fill', P.ink);
+                t.append('tspan').attr('font-weight', '700').text((ln.who || '') + ' ');
+                t.append('tspan').text(ln.text || '');
+            });
+        }
+        if (c.source) aiosSource(svg, 80, H * 0.885, c.source);
+        infraStepper(container, svg, W, H, 4, function (step, immediate) {
+            infraShow(mG, step >= 1, immediate);
+            infraShow(bG, step >= 2, immediate);
+            infraShow(aG, step >= 3, immediate);
+        }, c);
+    }
+
+    registry['slide-life']             = slideLife;
+    registry['open-market']            = openMarket;
     registry['trajectory-ledger']      = trajectoryLedger;
     registry['city-of-systems']        = cityOfSystems;
     registry['pixels-not-pictures']    = pixelsNotPictures;

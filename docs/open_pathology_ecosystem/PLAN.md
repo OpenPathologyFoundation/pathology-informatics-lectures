@@ -164,3 +164,51 @@ Open items for the presenter:
 - `foundation` notes say "circling this idea since 2015"; have a dated artifact ready if asked.
 - The illustration credit on `quartet`.
 - ~~Make tessera citable~~ Done 2026-11-27: concept DOI 10.5281/zenodo.24606768 (v2.24.1: 10.5281/zenodo.24606769), tessera DCR-044/045; shown on `publish-or-perish`.
+
+## Revision of 5 December 2026 (supersedes the order and timing above)
+
+Made after an attendee's-eye review and the presenter's note on what the room must take away: digital pathology does not succeed or fail on an imaging standard but on the ecosystem that puts the image to work inside the laboratory's operations, and industry should support an open base on which it can sell. Source material for the DICOM argument: a synopsis of the presenter's working discussion, kept outside this repository.
+
+What changed:
+
+- **Two new core slides.** `slide-life` (E16): the life of one slide, the three stations an imaging standard speaks to, what a file written at scan time cannot know, 2 of 32 Connectathon implementers being laboratory systems, and Leskov's steel flea (feasibility is not benefit). `open-market` (E17): a laboratory is paid by the case and sold to by the slide (one Medicare payment for a prostate biopsy session, 12 cores or 21; at three slides per core a 20-cent per-slide fee is $7.20 or $12.60 of the same payment of about $190), every sale is an integration project (4 × 4 against 4 + 4), a shared base with products sold on it, and the ask to industry, laboratories and both.
+- **Two core slides made optional**: `city` (its one sentence now opens `quartet`) and `publish-or-perish`.
+- **`ecosystem`** now shows a column of places where products plug in (two filled: the bought model, a scanner; two open: quality control, histology) in place of the single vendor box; the link labels moved inside their boxes, where they no longer cross the frame.
+- **`contract`** runs in `compact` mode: the clause, what to require and the Monday check, in larger type and two steps. The "what a container gives you" column is still in the config; remove `compact` to restore it.
+- **`pixels`** cost panel reworded: the arithmetic compares reading a pyramid in place with writing it out as loose tiles, and no longer claims that moving a container costs a million dollars in requests. Egress and second-copy storage are named, not priced.
+- **`small-standards`**: TIFF's vendor dialects conceded; "no agent can implement it from the documentation" became "nobody, person or AI agent, can run it as a test"; the Connectathon row moved to `slide-life` and was replaced by the one FDA-cleared DICOM-native scanner (Cornish et al.).
+- **`quartet`**: "Krylov blamed the players. I do not": each animal is in tune with something.
+- **Takeaways** rewritten to five claims ending on the market, with an ask for each half of the room; **`qa`** notes carry prepared answers to the four likeliest objections.
+- **Corrections**: 1,172 → 1,176 tests on `ecosystem` and `claims-ladder`; the drift log is 53 incidents long; the page count was six weeks before the talk, not two; 1978 is McIlroy's Unix philosophy, not the pipe (1973); every NEXT pointer follows the new order; `how-this-deck-was-made` says 33 slides and 17 new figures.
+
+| # | Slide | Spoken words | Minutes at 140 wpm |
+|---|---|---|---|
+| 1–2 | `title`, `coi` | 90 | 0.6 |
+| 3 | `built-as-we-spoke` | 154 | 1.1 |
+| 4 | `trajectory` | 180 | 1.3 |
+| 5 | `quartet` | 191 | 1.4 (plus the audio) |
+| 6 | `compose` | 279 | 2.0 |
+| 7 | `slide-life` (new) | 312 | 2.2 |
+| 8 | `pixels` | 298 | 2.1 |
+| 9 | `sprawl` | 148 | 1.1 |
+| 10 | `small-standards` | 228 | 1.6 |
+| 11 | `ecosystem` | 234 | 1.7 |
+| 12 | `open-market` (new) | 310 | 2.2 |
+| 13 | `foundation` | 144 | 1.0 |
+| 14 | `construction-method` | 230 | 1.6 |
+| 15 | `contract` | 251 | 1.8 |
+| 16 | `takeaways` | 133 | 0.9 |
+| | | 3,183 | 22.7, before clicks and the quartet's audio |
+
+That leaves two to three minutes in a 25-minute slot once the clicks and the audio are counted, so one lever should be pulled before the day. Levers, in the order to pull them: play the nightingale only on `quartet` (0:30); hide `sprawl` (1:05; its fact survives in takeaway 4); hide `foundation` (1:00; `open-market` already carries the ask); skip the three-doors panel on `compose` (0:20).
+
+- **IHE's acquisition profile** (DPIA rev. 1.5, 19 Nov 2026) is granted on `slide-life` (a line under the evidence, the tissue-fold rescan in the notes and the ⓘ comment), turned into the demonstration on `contract` (caption and notes), and given a prepared answer on `qa`. The framing is the presenter's: the objection is to DICOM as a condition of entry; the profile solves acquisition, and what a rescan means at sign-out is outside it.
+
+Open items for the presenter:
+
+- **The disclosure slide is drawn from the presenter profile in the browser, not from the deck.** To show the Open Pathology Foundation line, add it as a second line of the COI field in the presenter form on the laptop used on the day.
+- **The prostate example on `open-market`.** The rule (one unit of G0416 for all specimens) was read in the CMS manual. The technical fee is given as about $190 because CAP's October 2025 table lists $190.72 and later figures $189.38; the professional fee, $167.34, is the same in both. The slide counts (36 and 63, three per core) are confirmed by the presenter. The twenty cents is illustrative and the slide says so. Hospital laboratories are paid through a different schedule than the one quoted; if asked, the point is the unit of payment, not the amount.
+- **Module maturity on `ecosystem`**: the ledger is Yale's clinical systems and the map is the public repositories. If asked whether Starling is in clinical use anywhere, the answer should be ready; a per-module status mark was not added because the statuses were not verified.
+- **The measured DICOM-against-TIFF number** is still missing; the `small-standards` notes say to give it or to say nothing about speed. The synopsis asks for the same measurement before any cloud-cost claim.
+- **MCP as the small-standard example** is kept with a caveat (an unregulated field, cited for its size). IIIF would be the closer precedent for a tile interface; its dates and adoption were not verified for this revision.
+- Type on the new figures is no smaller than elsewhere in the deck, which is small for a hotel ballroom: check captions and chips on the room's projector.

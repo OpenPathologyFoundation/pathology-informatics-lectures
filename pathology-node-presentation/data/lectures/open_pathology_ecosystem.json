@@ -324,7 +324,7 @@
       "presenter": "Peter Gershkovich, MD. MHA",
       "institution": "Yale University School of Medicine",
       "date": "13th Digital Pathology & AI Congress: Europe · London, 9 December 2026",
-      "speakerNotes": "Twenty-five minutes, so the promise is short. Three things by the end: a measure of what a sprawling standard buys and what it costs; a distinction, between exchange, orchestration and composition, that says what a laboratory needs on Monday; and six lines you can hold any vendor, consortium or standard to. The title has a metaphor in it; the first slide is the reality.\n\nNEXT → The disclosure.  [coi]"
+      "speakerNotes": "Twenty-five minutes, one claim. Digital pathology does not succeed or fail on an imaging standard. It succeeds on the ecosystem that puts the image to work inside the operations of a laboratory, and that ecosystem can now be built in the open, as a place where industry sells and laboratories can afford to buy. The title has a metaphor in it; the first slide is the reality.\n\nNEXT → The disclosure.  [coi]"
     },
     {
       "id": "coi",
@@ -333,10 +333,11 @@
       "title": "Conflict of Interest Disclosure",
       "bullets": [
         "Consultant for Applicate Technologies Inc.",
+        "Founder of the Open Pathology Foundation, the open-source project described in this talk.",
         "This presentation is intended solely for educational purposes. All content reflects the presenter's independent views and does not represent the official position of any institution or vendor."
       ],
       "fragments": false,
-      "speakerNotes": "The disclosure, as on the slide. One more sentence belongs here: I am the author of the article this talk criticizes a standard with, and the letters answering it are quoted on their own terms.\n\nNEXT → Not the metaphor first. The ledger first.  [built-as-we-spoke]"
+      "speakerNotes": "The disclosure, as on the slide, with the line that matters today: I founded the open-source project this talk invites you to join.\n\nNEXT → Not the metaphor first. The ledger first.  [built-as-we-spoke]"
     },
     {
       "id": "built-as-we-spoke",
@@ -438,7 +439,7 @@
         "source": "Gershkovich, J Pathol Inform 2025;19:100510 · Gibson et al, Am J Clin Pathol 2025;163:794 · Yale news, 23 Oct 2025 and 14 Aug 2026",
         "hint": "Click to continue"
       },
-      "speakerNotes": "The title promises a metaphor and a reality; the reality first, because this room has heard metaphors. Six things one department put into clinical use. Three were delivered within weeks and are on the record in my letter to the journal: positive controls displayed beside their immunostains; a de-identification pipeline that scales; slide sets for tumour boards and validation studies. One is a workflow result, not a build time: frozen-section quality assurance moved inside daily practice, and the time to a QA score fell from seventy days to eight, with discrepancies documented three quarters of the time instead of a third; published in AJCP. One is a model that reads the draft report against the record before release: about three months to a working tool and six more to make it something pathologists would use. And one is a bought model, Paige Prostate, installed in ten weeks on parts we already had, with exactly one new service. Click. Look at the right-hand column. HTTP, JSON, HL7 version 2, TIFF, institutional sign-on. Nothing in this ledger waited for a standards body. What it waited for, for twenty years, was the cost of building, and that is the subject of the last section. First, how we got here: what changed, and what did not.\n\nNEXT → What changed since 1945, and what did not.  [trajectory]",
+      "speakerNotes": "The reality first, because this room has heard metaphors. Six things one department put into clinical use. Three were delivered within weeks: positive controls displayed beside their immunostains; a de-identification pipeline that scales; slide sets for tumour boards and validation studies. One is a workflow result, not a build time: frozen-section quality assurance moved inside daily practice, and the time to a QA score fell from seventy days to eight; published in AJCP. One is a model that reads the draft report against the record before release: three months to a working tool, six more to make it something pathologists would use. And one is a bought model, Paige Prostate, installed in ten weeks with exactly one new service. Click. Look at the right-hand column. HTTP, JSON, HL7 version 2, TIFF, institutional sign-on. Nothing in this ledger waited for a standards body. What it waited for, for twenty years, was the cost of building.\n\nNEXT → What changed since 1945, and what did not.  [trajectory]",
       "takeaway": {
         "text": "What made the weeks possible was not a standard. It was parts that could be combined, on standards narrow enough that everybody already implements them.",
         "comment": "The first three rows are described, with the phrase “delivered within weeks”, in the author’s 2025 letter to the Journal of Pathology Informatics (19:100510). The frozen-section numbers are from Gibson et al., AJCP 2025, and are a workflow result, not an AI result. Dialogue’s timeline is from Yale School of Medicine’s news article of 23 October 2025; Paige’s ten weeks from Yale Cancer Center’s article of 14 August 2026. None of the six required a pathology-specific standard to be negotiated first."
@@ -459,12 +460,12 @@
         "textWidth": 230,
         "objectives": [
           {
-            "verb": "Measure",
-            "text": "what a sprawling standard buys and what it costs: pages, parts, conformance statements, and the level of interoperability it can actually certify."
+            "verb": "Distinguish",
+            "text": "orchestration from composability, and explain why the second is what makes the first possible."
           },
           {
-            "verb": "Distinguish",
-            "text": "exchange from orchestration from composition, and explain why the third is what makes the second possible."
+            "verb": "Locate",
+            "text": "the image in the life of a slide: what an imaging standard speaks to, and what a file written at scan time cannot know."
           },
           {
             "verb": "Read",
@@ -472,15 +473,15 @@
           },
           {
             "verb": "Ask",
-            "text": "for the interface, not the container: six lines any vendor, consortium or standard can be held to."
+            "text": "for the interface, not the container: six lines a laboratory can require and a vendor can build to once."
           }
         ],
         "footnote": "The fourth is the assignment. It fits on one page and you can write it before you read a brochure."
       },
-      "speakerNotes": "Four verbs. Measure, distinguish, read, ask. The last is the one page you leave with. Forty seconds, no more.\n\nNEXT → The metaphor, drawn.  [fur-coat]",
+      "speakerNotes": "Four verbs. Distinguish, locate, read, ask. The last is the one page you leave with. Forty seconds, no more.\n\nNEXT → What changed since 1945, and what did not.  [trajectory]",
       "takeaway": {
-        "text": "Measure the standard, distinguish the three words, read the method, ask for the interface.",
-        "comment": "The four objectives are the four sections of the talk in order. Each section ends on a slide you could use on Monday: a measurement, a distinction, a method, a one-page contract."
+        "text": "Distinguish the two words, locate the image, read the method, ask for the interface.",
+        "comment": "The four objectives follow the talk in order: composability before orchestration; the image as a few stations in the life of a slide; the construction method and its failure; and the one-page contract that a laboratory can require and a vendor can build to."
       },
       "isOptional": true
     },
@@ -504,7 +505,7 @@
           },
           {
             "year": "1978",
-            "name": "McIlroy, the Unix pipe",
+            "name": "McIlroy, the Unix philosophy",
             "text": "Small programs; the output of one is the input of another.",
             "step": 0
           },
@@ -575,7 +576,7 @@
         },
         "source": "Bush, Atlantic 1945 · Brooks, IEEE Computer 1987 · Martin 1991 · Baldwin & Clark 2000 · agilemanifesto.org · Anthropic, Nov 2024"
       },
-      "speakerNotes": "Build as you speak is not new; it is the oldest promise in software. Bush in 1945 imagined a shared record anyone could consult, with trails showing who linked what. The Unix pipe in 1978: small programs whose output becomes another’s input. Brooks in 1986 drew the line this talk depends on: accidental complexity, the labour of writing code, can be cut; essential complexity, what the system must do, cannot. And in 1991 James Martin called it rapid application development: build with the user in the room. Click. Modularity as a theory of options, in 2000; the Agile Manifesto, working software over documentation, in 2001; and in 2008 GitHub and Stack Overflow put code and answers in the open, attributed and searchable. Click. In November 2024 a small open protocol for connecting AI to tools; its main rival adopted it four months later. And the coding agents, which learned from sixty years of that public record. Click. What changed: the cost of writing code, who can build, how fast a small standard spreads. What did not: the essential complexity, verification, and the fact that medicine runs on many systems. For a domain expert, coding was always the unnatural part; envisioning how the work should go was the natural part. That is the part that remains. Click. And what made it possible: the record came first.\n\nNEXT → Why medicine needs many systems, and what that implies.  [city]",
+      "speakerNotes": "Build as you speak is not new; it is the oldest promise in software. Bush in 1945 imagined a shared record anyone could consult, with trails showing who linked what. McIlroy in 1978: small programs, the output of one the input of another. Brooks in 1986 drew the line this talk depends on: the labour of writing code, the accidental complexity, can be cut; the essential complexity, what the system must do, cannot. And in 1991 James Martin called it rapid application development: build with the user in the room. Click. Modularity as a theory of options; the Agile Manifesto; and in 2008 code and answers published in the open, attributed and searchable. Click. A small open protocol that a rival adopted in four months, and coding agents that learned from sixty years of that public record. Click. What changed: the cost of writing code, who can build, how fast a small standard spreads. What did not: the essential complexity, verification, and the fact that medicine runs on many systems. Click. And what made it possible: the record came first.\n\nNEXT → What lets many systems play together? Krylov answered that in 1811.  [quartet]",
       "takeaway": {
         "text": "Build as you speak is as old as rapid application development. What changed is the cost of writing code; what did not is the essential work — what the system must do, and the proof that it does.",
         "comment": "Fred Brooks’s 1986 distinction between accidental and essential complexity is the frame: AI coding tools cut the accidental cost of software, which rapid application development, fourth-generation languages and CASE tools each promised and did not deliver. What they learned from is the public record of code and answers that GitHub, Stack Overflow and open source accumulated after 2008. MCP is the counter-example to slow standards: published by Anthropic in November 2024, adopted by OpenAI in March 2025, and given to a Linux Foundation fund in December 2025 with more than 10,000 published servers."
@@ -587,7 +588,7 @@
       "transition": "fade",
       "badge": "framework",
       "signpost": "1 · What changed, and what did not",
-      "dockTitle": "Nobody runs a city on one program; medicine is the same",
+      "dockTitle": "Nobody runs a city on one program; medicine is the same (optional)",
       "vizType": "city-of-systems",
       "vizConfig": {
         "title": "Nobody runs a city on one program. Medicine is the same.",
@@ -638,11 +639,12 @@
         },
         "source": "Olson KD et al. Use of Ambient AI Scribes to Reduce Administrative Burden and Professional Burnout. JAMA Netw Open 2025;8(10):e2534976"
       },
-      "speakerNotes": "Imagine a city running on a single piece of software: traffic signals, water, power, transit, permits, schools, dispatch, tax. You would declare it absurd immediately, because each has its own clock, its own owner and its own way of failing. Click. Medicine is the same, and anyone who says “but we have one EHR” should count: even a single-record hospital runs hundreds of systems. Click. The best recent example is the ambient scribe. It did not replace anything; it plugged into the record through an interface, and it changed primary care. In a multicentre study led from Yale, six health systems, 263 clinicians, burnout fell from 51.9 to 38.8 percent after thirty days. It is a voluntary pre-post survey with a vendor author, so read it as a signal, not a trial; the signal is large. Click. So many systems are the shape of medicine, not its failure, and that is why we orchestrate. Which raises the only question that matters: what lets the parts play together?\n\nNEXT → Krylov answered that in 1811.  [quartet]",
+      "speakerNotes": "OPTIONAL, about seventy-five seconds; its one necessary sentence now opens the quartet. Imagine a city running on a single piece of software: traffic signals, water, power, transit, permits, schools, dispatch, tax. You would declare it absurd immediately, because each has its own clock, its own owner and its own way of failing. Click. Medicine is the same, and anyone who says “but we have one EHR” should count: even a single-record hospital runs hundreds of systems. Click. The best recent example is the ambient scribe. It did not replace anything; it plugged into the record through an interface, and it changed primary care. In a multicentre study led from Yale, six health systems, 263 clinicians, burnout fell from 51.9 to 38.8 percent after thirty days. It is a voluntary pre-post survey with a vendor author, so read it as a signal, not a trial; the signal is large. Click. So many systems are the shape of medicine, not its failure, and that is why we orchestrate. Which raises the only question that matters: what lets the parts play together?\n\nNEXT → Krylov answered that in 1811.  [quartet]",
       "takeaway": {
         "text": "Medicine runs on many systems, as a city does. The ambient scribe changed primary care by plugging into the record, not by replacing it — which is why orchestration exists, and why it depends on the parts.",
         "comment": "The study: 451 clinicians enrolled, 272 completed both surveys, 263 with direct ambulatory care analysed; burnout fell from 51.9% to 38.8% after 30 days (odds ratio 0.26), with less note-related cognitive load and about 0.9 fewer hours documenting after hours. It used one vendor’s platform across six academic and community health systems, with voluntary participation and no control group."
-      }
+      },
+      "isOptional": true
     },
     {
       "id": "quartet",
@@ -863,12 +865,12 @@
           },
           {
             "kind": "text",
-            "text": "Reseating is orchestration. Each animal here is tuned to a real historical A, and none to the others’. No seating fixes that; one shared pitch does."
+            "text": "Reseating is orchestration. Krylov blamed the players. Here each one is in tune with a real historical A, and none with the others’: no seating fixes that; one shared pitch does."
           }
         ],
         "source": "Krylov IA. «Квартет», 1811 · melody: Mozart, Eine kleine Nachtmusik, K. 525 (1787), synthesized in the browser"
       },
-      "speakerNotes": "Everyone says orchestration now; I have been saying it for years, and the word has become a promise that a clever enough conductor can make anything play together. Krylov answered that in 1811. A monkey, a donkey, a goat and a bear get hold of the notes and the instruments, and they play dreadfully. So they change seats. Facing one another: dreadful. In a row: dreadful. They ask the nightingale, and listen to what they ask: we have the notes, we have the instruments, just tell us how to sit. That is the request for orchestration. [Click the bear.] Each animal is tuned to an A that was once a real standard: the monkey to 442, which Bernstein often used in New York; the donkey to 430, a classical pitch; the goat to 466, the Chorton of German church organs in Bach’s time; the bear to 415, today’s baroque pitch. Every one of them is conformant to something. None agrees with the others. [Click the nightingale.] The same four voices, the same notes, one shared A. The tune is Mozart, Eine kleine Nachtmusik, a little night music, which seemed right for a nightingale. Her answer is the title: however you sit, you are still not musicians. Reseating is orchestration, and without a shared pitch it never sounds better. [Click the picture to zoom back out.] Check the room’s audio before the session; the slide works silently too, because the pitch tags under the picture carry the point.\n\nNEXT → The same argument in our terms.  [compose]",
+      "speakerNotes": "Medicine runs on many systems, as a city does; nobody runs a city on one program. So we orchestrate. I have used that word for years, and it amuses me which words survive: state machine sounded like politics, orchestration sounds like music, and music was adopted. If we borrow from music, let us borrow all of it. Krylov, 1811. A monkey, a donkey, a goat and a bear get hold of the notes and the instruments, and they play dreadfully. So they change seats. Facing one another: dreadful. In a row: dreadful. They ask the nightingale: we have the notes, we have the instruments, just tell us how to sit. That is the request for orchestration. [Click the bear.] Krylov blamed the players. I do not. Each animal here is tuned to an A that was once a real standard: 442, Bernstein’s New York; 430, a classical pitch; 466, the church organs of Bach’s time; 415, today’s baroque pitch. Every one of them is conformant to something. None agrees with the others. [Click the nightingale.] The same four voices, the same notes, one shared A. Reseating is orchestration, and without a shared pitch it never sounds better. [Click the picture to zoom back out.] [Check the room’s audio before the session; the slide works silently too, because the pitch tags under the picture carry the point.]\n\nNEXT → The same argument in our terms.  [compose]",
       "takeaway": {
         "text": "Krylov’s quartet had the notes and the instruments and asked only how to sit. Rearranging untuned parts is orchestration without a shared pitch, and no seating makes it sound better.",
         "comment": "Each animal is tuned to a pitch that was once a real standard: 442 Hz, which Leonard Bernstein often used with the New York Philharmonic; 430 Hz, a classical pitch; 466 Hz, the Chorton of some German church organs; and 415 Hz, today’s baroque pitch. Each is conformant to something, and none agrees with the others. The phrase is the opening of Mozart’s Eine kleine Nachtmusik (1787), synthesized in the browser. The English of the fable is a close translation of Krylov’s Russian, which is shown beneath it."
@@ -955,7 +957,7 @@
           "text": "Bernstein’s New York played at 442, baroque ensembles at 415: the ensemble must agree, the world need not. Two walkie-talkies agree a channel in seconds."
         }
       },
-      "speakerNotes": "The same argument in our terms. An orchestra plays in harmony only because its instruments share a common reference pitch. Not a key: a B-flat clarinet and a horn in F read in different keys and still play in harmony, because both tune to the same A. On the left, a conductor over parts each tuned to its own pitch: a scanner, an LIS, a viewer. The conductor can schedule them, and integration engines do exactly that, but harmony comes only through an adapter at every step, and every new step needs another. Click. On the right, the same conductor over parts that share a pitch. Each meets the same reference at its boundary, whatever it does inside; its output is a valid input to the next. Now the conductor only decides the order, including orders nobody planned; that is how a bought model went into sign-out in ten weeks. Click. So the dependency runs one way. Behavioral interoperability is the reference pitch, the parts agreeing on what happens next; it makes them composable, and composability makes orchestration possible at scale. No conductor can supply it afterwards. Click. How modern systems open their parts: one set of functions through three doors. The interface for a person, an OpenAPI contract for a program, a command line for a script or now an AI agent. Every function a user can do, a program can do. Be careful with this one: it makes a part reachable, which is the syntactic level. Two systems with perfect OpenAPI documents can still disagree on what signed out means. The doors are necessary; the shared pitch is what makes the part composable. Click. Which gives the test for a standard. A good standard works like a reference pitch: one small, exact agreement that every part implements completely. ISO 16 fixes the A above middle C at 440 hertz, and that is nearly all it says. And the right-hand band: Bernstein often tuned the New York Philharmonic to 442, and baroque ensembles tune to 415. What matters is that the ensemble agrees, not that the number is universal. If you do not play an instrument, think of two walkie-talkies. Nobody assigns the world one frequency; the two of you agree a channel in seconds, and you keep off everyone else’s. That is a nimble standard: small enough to agree on quickly, exact enough to make the parts composable, and composability is what lets you orchestrate.\n\nNEXT → What the parts are for: pixels, not pictures.  [pixels]",
+      "speakerNotes": "The same argument in our terms. An orchestra plays in harmony only because its instruments share a common reference pitch. Not a key: a B-flat clarinet and a horn in F read in different keys and still play in harmony, because both tune to the same A. On the left, a conductor over parts each tuned to its own pitch: a scanner, an LIS, a viewer. The conductor can schedule them, and integration engines do exactly that, but harmony comes only through an adapter at every step, and every new step needs another. Click. On the right, the same conductor over parts that share a pitch. Each meets the same reference at its boundary, whatever it does inside. Now the conductor only decides the order, including orders nobody planned; that is how a bought model went into sign-out in ten weeks. Click. So the dependency runs one way: behavioral interoperability, the parts agreeing on what happens next, makes them composable, and composability makes orchestration possible. No conductor can supply it afterwards. Click. Modern systems open every function through three doors: a screen for a person, an API for a program, a command line for a script or an agent. That makes a part reachable. The shared pitch is what makes it composable. Click. Which gives the test for a standard: one small, exact agreement that every part implements completely. ISO 16 fixes the A at 440 hertz, and that is nearly all it says. And it need not be global: Bernstein tuned to 442, baroque ensembles to 415, and two walkie-talkies agree a channel in seconds. Small enough to agree on quickly, exact enough to make the parts composable.\n\nNEXT → What the pitch has to be about: the operations, not the image.  [slide-life]",
       "takeaway": {
         "text": "Orchestration needs instruments that share a common reference pitch. Behavioral interoperability is that pitch: it makes parts composable, composability makes orchestration possible, and no conductor can supply it afterwards.",
         "comment": "The pitch is shared; the key need not be. Transposing instruments read in different keys and play in harmony because they tune to the same A, as composable parts can differ inside and still meet one reference at their boundaries. Modern systems open every function through more than one door: an interface for a person, an OpenAPI contract a program can call, a command line a script or an AI agent can drive. That makes a part reachable, the syntactic level; agreement on what each call means and what happens next is what makes it composable. The epigraph is McIlroy, Pinson and Tague’s 1978 Unix foreword: expect the output of every program to become the input to another, as yet unknown, program. The reference need not be universal, only shared: some orchestras tune to 442 Hz and baroque ensembles to 415, as two walkie-talkies need one agreed channel rather than one frequency for the world."
@@ -1021,7 +1023,7 @@
         "caption": "Six moves, every year. In a bundle each is a procurement. In a composable stack each is a week, because the parts share nothing but their interfaces.",
         "source": "Baldwin CY, Clark KB. Design Rules, Vol. 1: The Power of Modularity. MIT Press, 2000 · examples from the Open Pathology Foundation repositories and the ledger"
       },
-      "speakerNotes": "Composability is abstract until you list what it lets you do. Baldwin and Clark, in Design Rules, gave the list in 2000: six operators available on a modular system, and only on a modular system. Split: separate the viewer from the archive, so storage can change without a new viewer; in a bundle, a migration; composable, a tile API with a published contract. Substitute: swap one viewer for another, a consortium’s for yours or the reverse; a procurement against a week. Augment: add a coherence check at finalize, or a bought model at sign-out; a roadmap request against one new service. Exclude: drop what you do not need, and in a bundle you keep paying for it and it stays in your attack surface. Invert: lift sign-on, audit and identity out of every module into one service beneath them; one identity, one audit trail, one place to rotate a key. Port: run the same tile server or counter at another institution; a container image and a configuration file, because the interface is the standard. A laboratory makes all six moves every year whether it wants to or not. The only question is the price of each.\n\nNEXT → What one of these ecosystems looks like, as built.  [ecosystem]",
+      "speakerNotes": "Composability is abstract until you list what it lets you do. Baldwin and Clark, in Design Rules, gave the list in 2000: six operators available on a modular system, and only on a modular system. Split: separate the viewer from the archive, so storage can change without a new viewer; in a bundle, a migration; composable, a tile API with a published contract. Substitute: swap one viewer for another, a consortium’s for yours or the reverse; a procurement against a week. Augment: add a coherence check at finalize, or a bought model at sign-out; a roadmap request against one new service. Exclude: drop what you do not need, and in a bundle you keep paying for it and it stays in your attack surface. Invert: lift sign-on, audit and identity out of every module into one service beneath them; one identity, one audit trail, one place to rotate a key. Port: run the same tile server or counter at another institution; a container image and a configuration file, because the interface is the standard. A laboratory makes all six moves every year whether it wants to or not. The only question is the price of each.\n\nNEXT → What the pitch has to be about: the operations, not the image.  [slide-life]",
       "takeaway": {
         "text": "Six moves a laboratory makes every year. In a bundle each is a procurement; in a composable stack each is a week, because the parts share nothing but their interfaces.",
         "comment": "The six operators — splitting, substituting, augmenting, excluding, inverting and porting — are Baldwin and Clark’s (Design Rules, MIT Press, 2000), where they are the moves that create option value in a modular design. The pathology examples are the author’s: the substitution example refers to the open-source viewer released by the Tempus consortium in June 2026 and to Pelican; the augmentation example to Dialogue and to the Paige integration; the porting example to the Apache-licensed modules in the OpenPathologyFoundation repositories."
@@ -1029,11 +1031,85 @@
       "isOptional": true
     },
     {
+      "id": "slide-life",
+      "type": "visualization",
+      "transition": "fade",
+      "badge": "evidence",
+      "signpost": "3 · The image is not the bottleneck",
+      "dockTitle": "Grant the image standard everything: what changes on Monday?",
+      "vizType": "slide-life",
+      "vizConfig": {
+        "title": "Grant the image standard everything. What changes on Monday?",
+        "subtitle": "The life of one slide, and the part of it an imaging standard speaks to. Click.",
+        "lifeLabel": "The life of one slide",
+        "stations": [
+          "accession",
+          "gross",
+          "process",
+          "embed",
+          "cut",
+          "stain",
+          {
+            "name": "scan",
+            "image": true
+          },
+          {
+            "name": "store",
+            "image": true
+          },
+          {
+            "name": "view",
+            "image": true
+          },
+          "assign",
+          "sign out",
+          "archive"
+        ],
+        "loop": {
+          "from": 8,
+          "to": 4,
+          "label": "recut · restain · rescan"
+        },
+        "imageLabel": "What an imaging standard speaks to",
+        "opsLabel": "The other stations, and every loop back, are the laboratory’s operations: they live in the LIS and the systems around it.",
+        "unknown": {
+          "label": "What the file cannot know",
+          "lead": "A file describes the slide as of the moment it was written.",
+          "rows": [
+            "why the slide was rescanned, and whether the new scan replaces the old",
+            "whether the control for its staining run has been reviewed",
+            "that the case was reassigned, or is waiting on someone",
+            "that the patient’s name was corrected in the record",
+            "that the report was amended"
+          ]
+        },
+        "evidence": {
+          "label": "Who came to the standard’s own test",
+          "figure": "2 of 32",
+          "text": "implementers at the 2025 whole-slide imaging Connectathon were laboratory information systems. A review written in support of the standard calls worklist support “inconsistent and partial”.",
+          "note": "Performance, display quality and security were outside the test’s scope.",
+          "also": "IHE’s image-acquisition profile (Nov 2026) orders the scan, stores it, serves its frames and gives a rescan its own identifier. What the rescan means at sign-out is outside it."
+        },
+        "fable": {
+          "label": "Leskov, The Steel Flea, 1881",
+          "text": "The gunsmiths of Tula shod an English steel flea with horseshoes too small for the eye: a feat of craft. Shod, it could no longer dance.",
+          "point": "A test proves the feat. A laboratory needs the dance: feasibility is not benefit."
+        },
+        "source": "Leskov, «Левша», 1881 · Clunie et al., JPI 2026;21:100657 · Cornish et al., JPI 2026;21:100658 · IHE PaLM DPIA rev. 1.5, 2026",
+        "hint": "Click to continue"
+      },
+      "speakerNotes": "So what must the shared pitch be about? Here is the life of one slide: accessioned, grossed, processed, embedded, cut, stained; then scanned, stored, viewed; then assigned, signed out, archived. And it loops: a recut, a restain, a rescan. Click. An imaging standard speaks to these three stations. Now grant it everything. It tiles, it has pyramids, a cleared scanner writes it, and vendors can encode it, send it and display it. Suppose every scanner and every viewer conformed tomorrow. What changes in your laboratory on Monday? Click. Not much, because the hard part was never the picture. A file describes the slide as of the moment it was written. Take a slide with a tissue fold: I ask for a second scan at a different focus. IHE’s image-acquisition profile, revised three weeks ago, does this part well: it orders the scan, stores it, serves its frames, and gives the second scan its own identifier. Now sign-out. Does the second scan replace the first, or sit beside it? Why was it asked for? Two systems can exchange every identifier correctly, and one of them still hides the original. The same holds for a control still under review, a reassigned case, a corrected name, an amended report. Those are operations, and they live in the laboratory system. And at the standard’s own test in 2025, two of thirty-two implementers were laboratory systems. Click. Leskov has a story for this. The gunsmiths of Tula were shown an English steel flea that danced, and to prove their craft they shod it, with horseshoes too small for the eye. It is a genuine feat. And the flea could no longer dance. A test proves the feat; a laboratory needs the dance. Our standards have to be about the operations of histology, and they can only be written where those operations are visible: in a working ecosystem.\n\nNEXT → And the image itself: one client of the tiles.  [pixels]",
+      "takeaway": {
+        "text": "An imaging standard speaks to three stations in the life of a slide. Grant it everything and Monday is unchanged: the operations around the image are where digital pathology succeeds or fails.",
+        "comment": "Supplement 145 gave DICOM tiled, multi-resolution whole-slide images in 2010, a scanner cleared by the FDA writes them natively, and open libraries read them; none of that is in dispute. The IHE Digital Pathology Workflow – Image Acquisition profile (revision 1.5, trial implementation, 19 November 2026, written with DICOM WG-26) solves a real problem: it identifies the slide, orders the scan, stores the acquisition and lets a viewer retrieve individual frames, rendered by the server if need be, and it gives every additional scan its own identifier. It also says that the full clinical workflow needs further profiles and that modelling quality control is outside its scope. So two systems can exchange every identifier correctly and still differ on what a rescan means at sign-out: whether it replaces the first scan or stands beside it, and why it was requested. The same is true of a batch control awaiting review, a reassignment, a corrected name, an amended report. Those states belong to the laboratory information system. The 2025 Connectathon report (Clunie et al., J Pathol Inform 2026;21:100657) lists 32 implementers, of which 2 were anatomic pathology laboratory systems, and records that performance, display quality and security were outside its scope; Cornish et al. (2026;21:100658) describe worklist support as “inconsistent and partial”. The flea is from Nikolai Leskov’s tale of the left-handed smith of Tula (1881): shod as a feat of craft, it could no longer dance."
+      }
+    },
+    {
       "id": "pixels",
       "type": "visualization",
       "transition": "fade",
       "badge": "framework",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "Pixels, not pictures: the viewer is one client of the tiles",
       "vizType": "pixels-not-pictures",
       "vizConfig": {
@@ -1097,7 +1173,7 @@
           "note": "DICOM has a part or a supplement for most of these. Each is optional and declared; none is guaranteed together."
         },
         "cost": {
-          "label": "Moving costs; reading does not",
+          "label": "Reading in place is cheap",
           "bars": [
             {
               "name": "read (GET)",
@@ -1110,15 +1186,15 @@
               "unit": "$0.005 per 1,000 · 12.5×"
             }
           ],
-          "text": "A slide 100,000 pixels square is about 207,000 Deep Zoom tiles: $1.04 to write once, 8 cents to read in full. A million slides moved as loose tiles: a million dollars in writes, before anyone analyses a pixel.",
-          "note": "Keep the pyramid in one file where it is, and serve tiles by reading it."
+          "text": "A slide 100,000 pixels square is about 207,000 Deep Zoom tiles. Reading every one costs 8 cents, and most uses read a fraction. Exploding the slide into loose tiles costs $1.04 in writes, per slide, per copy.",
+          "note": "Keep the pyramid in one file where it is, and serve tiles by reading it. Every copy is one more thing to store, secure and de-identify."
         },
         "source": "Amazon S3 Standard request list prices, US East, 2026 · tile count for 254-pixel Deep Zoom tiles at all pyramid levels"
       },
-      "speakerNotes": "There is a parallel world to diagnostic pathology: researchers who want to study the images against outcomes. Watch what they have to do today. Find the cases; ask a pathologist which slides; rescan them on a research scanner; de-identify a copy; transfer it; then analyse. Every study pays for a second scan, a pathologist’s time, and a copy that leaves governance. And notice what travels: a two-gigabyte container nobody has opened, with a label image, a barcode, and an acquisition date that is the date of service. So now we need a national effort on image de-identification. Click. None of that is necessary if the image management system is split into its parts: a tile server and a viewer. Get the tiles out of the container and the de-identification problem largely disappears: the tiles carry pixels, not the label, not the barcode, not the date. Tissue morphology is not one of the HIPAA identifiers, and the NCI’s own de-identification task group says a whole-slide image is of a specimen rather than the patient; linking morphology to a person is possible in theory and very hard in practice. What is left to care about is what is on the glass itself, ink and handwriting, which is what the tissue map is for. And the metadata comes from the databases, which know far more than anything you can stick inside the file. Viewing is only one way to use the tiles in a pyramidal image. It is closer to geospatial analysis than people imagine: a map server answers anyone allowed to ask without sending the map. An algorithm does not need a picture; it needs to read pixels, and it can read them from wherever it runs. Click. What it does need is the hard part, and this is where a container standard stops helping. Region-level access needs a tissue map, which is an annotation; identity and authorization per region; an audit of every read; authenticity, so you know the pixels are the slide they claim to be; and a quality measure that means the same thing everywhere, which today everybody reinvents. DICOM has a part or a supplement for most of these; each is optional and declared, none is guaranteed together, and you still need the databases and the security around them. Click. And the economics. In cloud storage a read is cheap and a write is twelve and a half times dearer. A slide a hundred thousand pixels square is about two hundred thousand Deep Zoom tiles: a dollar to write once, eight cents to read in full. Move a million slides as loose tiles and you have spent a million dollars before anyone analyses anything. So do not move them. Keep the pyramid where it is and read it.\n\nNEXT → What the standard costs, measured.  [sprawl]",
+      "speakerNotes": "And the image itself. There is a parallel world to diagnostic pathology: researchers who want to study the images against outcomes. Watch what they do today. Find the cases; ask a pathologist which slides; rescan them on a research scanner; de-identify a copy; transfer it; then analyse. Every study pays for a second scan, a pathologist’s time, and a copy that leaves governance. And what travels is a two-gigabyte container nobody has opened, with a label image, a barcode, and an acquisition date that is a date of service. Click. None of that is necessary if image management is split into its parts: a tile server and a viewer. Tiles carry pixels: not the label, not the barcode, not the date. What is left to care about is what is on the glass itself, ink and handwriting, and that is what a tissue map is for. The metadata comes from the databases, which know far more than anything inside a file. And the viewer becomes one client among several: an algorithm does not need a picture, it needs to read pixels, the way a map server answers anyone allowed to ask without sending the map. Click. What reading by region does need is the hard part: a tissue map, identity and authorization per region, an audit of every read, authenticity, and a quality measure that means the same thing everywhere. Operations again, not format. Click. And the arithmetic. Reading every tile of a large slide in place costs about eight cents, and most uses read a fraction. Exploding that slide into loose tiles costs a dollar in writes, per slide, per copy; and every copy is one more thing to store, secure and de-identify. So do not move it. Keep the pyramid where it is and read it.\n\nNEXT → What the standard everybody recommends costs, measured.  [sprawl]",
       "takeaway": {
-        "text": "Research needs pixels, not pictures. Served as tiles, a slide carries no label, barcode or date; the metadata comes from the database. Read the tiles where they are; moving the container is the expensive and risky part.",
-        "comment": "Under the HIPAA Safe Harbor method, dates directly related to an individual, such as a date of service, are identifiers; tissue morphology is not among the eighteen. The NCI Medical Image De-Identification (MIDI) Task Group report (2023) notes that a whole-slide image is of a specimen rather than the patient, and that its identifiers sit in filenames, label images and burned-in text such as pen marks. The cost figures are list prices for S3 Standard in US East: $0.005 per 1,000 PUT requests and $0.0004 per 1,000 GET requests; egress and storage are extra. The tile count assumes 254-pixel Deep Zoom tiles at every pyramid level of a 100,000 × 100,000-pixel image. The precedent is geospatial: map tiles have been served to any authorized client, at any zoom, for two decades, without anyone shipping the map."
+        "text": "Research needs pixels, not pictures. Served as tiles, a slide carries no label, barcode or date; the metadata comes from the database. Read the tiles where they are: every copy is one more thing to store, secure and de-identify.",
+        "comment": "Under the HIPAA Safe Harbor method, dates directly related to an individual, such as a date of service, are identifiers; tissue morphology is not among the eighteen. The NCI Medical Image De-Identification (MIDI) Task Group report (2023) notes that a whole-slide image is of a specimen rather than the patient, and that its identifiers sit in filenames, label images and burned-in text such as pen marks. The cost figures are list prices for S3 Standard in US East: $0.005 per 1,000 PUT requests and $0.0004 per 1,000 GET requests; egress and storage are extra. The comparison is between reading a pyramid in place and writing it out as loose tiles; a single file moved whole costs few requests, but adds egress, a second stored copy and a second de-identification. The tile count assumes 254-pixel Deep Zoom tiles at every pyramid level of a 100,000 × 100,000-pixel image. The precedent is geospatial: map tiles have been served to any authorized client, at any zoom, for two decades, without anyone shipping the map."
       }
     },
     {
@@ -1126,7 +1202,7 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "framework",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "The fur coat, drawn: one envelope, five clocks",
       "vizType": "coupled-clocks",
       "vizConfig": {
@@ -1194,7 +1270,7 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "evidence",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "The standard, measured in pages",
       "vizType": "standard-sprawl",
       "vizConfig": {
@@ -1285,9 +1361,9 @@
         "source": "Pages counted 29 Oct 2026 from the NEMA PS3 2026d PDFs · TIFF 6.0 · RFCs 8259 and 7946 · IHE PaLM DPIA 1.4 · Clunie et al, JPI 2026",
         "hint": "Click to continue"
       },
-      "speakerNotes": "Now the cost of the standard everybody keeps recommending for this, measured, not estimated. I downloaded the current edition of the standard, 2026d, two weeks before this talk and counted the pages: twenty parts, seven thousand nine hundred and forty-four pages. Two parts alone, the object definitions and the content mapping, are two thousand pages each. Beside it, to the same scale, the standards the ledger stood on: TIFF 6.0, a hundred and twenty-one pages from 1992, underneath SVS, BigTIFF and OME-TIFF; the IHE pathology acquisition profile, seventy-eight; GeoJSON, twenty-eight; JSON, sixteen. Be fair to the stack: most of those pages serve CT, MR, ultrasound, ophthalmology, radiotherapy; pathology needs a profile of it, and the profile is where the agreement lives. Click. What the sprawl implies. Two hundred and forty-eight supplements, each adding something; pathology arrived with number 145 in 2010. No product implements the standard; each implements a subset and declares it in a conformance statement, so two conformant products interoperate where their subsets overlap and nowhere else. And at last year’s pathology Connectathon, thirteen of thirty-two participants supplied a conformance statement at all, and the report says many of those did not comply with the standard’s own requirements for the document. Pages are a crude measure of scope. They are the right measure of what two vendors must read before their products agree, and of how much a conformance statement can leave out.\n\nNEXT → What survives, and how standards spread now.  [small-standards]",
+      "speakerNotes": "Now the standard everybody recommends for the image, measured, not estimated. I downloaded the current edition, 2026d, six weeks before this talk and counted: twenty parts, seven thousand nine hundred and forty-four pages. Beside it, to the same scale, what the ledger stood on: TIFF, a hundred and twenty-one; the IHE pathology acquisition profile, seventy-eight; GeoJSON, twenty-eight; JSON, sixteen. Be fair to the stack: most of those pages serve CT, MR, ultrasound, radiotherapy; pathology needs a profile of it. Click. What the size implies. No product implements the standard; each implements a subset and declares it in a conformance statement, so two conformant products interoperate where their subsets overlap and nowhere else. And at the 2025 Connectathon, thirteen of thirty-two participants supplied that statement when asked. Pages are a crude measure of quality. They are the right measure of what two vendors must read before their products agree.\n\nNEXT → What survives, and how standards spread now.  [small-standards]",
       "takeaway": {
-        "text": "No product implements DICOM; each implements a subset and declares it. Interoperability lives in the overlap of two declarations — which is why the narrow standards are the ones everybody implements completely.",
+        "text": "No product implements DICOM; each implements a subset and declares it. Interoperability lives in the overlap of two declarations — which is why a standard has to be small enough to implement completely.",
         "comment": "The page counts were measured on 29 October 2026 from the current PDFs published at dicom.nema.org (edition 2026d; parts 9 and 13 are retired, leaving twenty). The supplement count is the number of distinct final-text supplements listed at dicomstandard.org, numbered to 258. The conformance-statement figures are from the 2025 Connectathon report (Clunie et al., J Pathol Inform 2026;21:100657), which also notes that no formal review of conformance statements was planned. Pages are a measure of scope, not of quality, and most of the standard serves other modalities."
       }
     },
@@ -1296,7 +1372,7 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "framework",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "Small containers, many orchestras",
       "vizType": "publish-meanings",
       "vizConfig": {
@@ -1309,11 +1385,11 @@
             "name": "The file system",
             "tone": "good",
             "quote": "The only vendor-neutral archive is the file system.",
-            "who": "A “vendor-neutral archive” is usually neither; a directory of TIFF files is both.",
+            "who": "A “vendor-neutral archive” is usually neither; a directory of files is both.",
             "rows": [
               {
                 "label": "The container",
-                "text": "TIFF 6.0: 121 pages, unchanged since 1992. BigTIFF and OME-TIFF extend it for whole slides."
+                "text": "TIFF 6.0: 121 pages, unchanged since 1992. BigTIFF and OME-TIFF extend it for whole slides; scanner vendors write their own dialects."
               },
               {
                 "label": "Who keeps it",
@@ -1335,7 +1411,7 @@
               },
               {
                 "label": "Out",
-                "text": "One contract: tiles over HTTP, with a quality measured the same way for every slide."
+                "text": "One contract: tiles over HTTP (Deep Zoom, IIIF), with a quality measured the same way for every slide."
               }
             ],
             "plain": true
@@ -1353,7 +1429,7 @@
               },
               {
                 "label": "Sprawling",
-                "text": "DICOM whole-slide imaging, final in 2010. At the 2025 Connectathon: 32 implementers, 2 of them laboratory systems."
+                "text": "DICOM whole-slide imaging, final in 2010. By 2026, one FDA-cleared scanner writes it natively."
               }
             ],
             "plain": true
@@ -1361,19 +1437,19 @@
         ],
         "law": {
           "label": "A declarative agreement",
-          "text": "A conformance statement declares what a product does. It does not guarantee that two products work together, and no agent can implement it from the documentation.",
+          "text": "A conformance statement declares what a product does. It does not guarantee that two products work together, and nobody, person or AI agent, can run it as a test.",
           "plain": true
         },
         "caveat": {
           "label": "The ask",
           "text": "Split the standard as the W3C split CSS into modules: small specifications, each implementable completely, each with a test suite that a person or an AI agent can run."
         },
-        "source": "TIFF 6.0 (1992) · LoC Recommended Formats Statement 2025–26 · Anthropic, Nov 2024 · Linux Foundation, Dec 2025 · Clunie et al., JPI 2026"
+        "source": "TIFF 6.0 (1992) · LoC Recommended Formats 2025–26 · Anthropic, Nov 2024 · Linux Foundation, Dec 2025 · Cornish et al., JPI 2026"
       },
-      "speakerNotes": "My argument about DICOM is not that it cannot be used. It is that it is slow, that it does not guarantee interoperability, and that it does not solve the problems modern use of pathology is raising. The only vendor-neutral system I know is the file system. The vendor-neutral archive is a term that is neither neutral nor an archive. A directory of TIFF files is both: TIFF 6.0 is a hundred and twenty-one pages, unchanged since 1992, and BigTIFF and OME-TIFF extend it for whole slides. That is why TIFF survived; the Library of Congress keeps it. Click. Like instruments that play in different orchestras, a tile server should read many formats, DICOM among them; you do not care what the scanner wrote, as long as the tiles it serves have a known quality. Ours, built on Kitware’s work and modified by us, reads them all; in our hands DICOM is by far the slowest. [Give the measured number here.] Click. And how standards spread now. MCP was published in November 2024; its main rival adopted it in four months; it had ten thousand servers within a year. DICOM whole-slide imaging has been final since 2010, and the 2025 Connectathon had thirty-two implementers, two of them laboratory systems. A conformance statement is a declarative agreement: it says what a product does, it does not guarantee two products agree, and you cannot hand it to an AI agent to produce code that works against a system. Systems are made to work first, DICOM goes on top, and success is declared. That is not how a standard works. Click. The ask: split it, as the W3C split CSS into modules. Small specifications, each implementable completely, each with a test suite. Until then, let us stop talking about DICOM and build. The exchange with its editors is all in the Journal of Pathology Informatics for anyone who wants it.\n\nNEXT → What we built instead, as it runs.  [ecosystem]",
+      "speakerNotes": "My argument about DICOM is not that it cannot be used. It is that it is slow, that it does not guarantee interoperability, and that it does not address what modern pathology is asking for. The only vendor-neutral archive I know is the file system: a directory of files outlives every product that wrote them. TIFF is a hundred and twenty-one pages, and yes, every scanner vendor writes its own dialect of it. Click. Which is why the contract that matters is not in the file. Like an instrument that plays in many orchestras, a tile server reads many scores: SVS, NDPI, OME-TIFF, DICOM among them. You stop caring what the scanner wrote, as long as the tiles it serves have a known quality. [If you have the measured number for DICOM against TIFF on our server, give it here; otherwise say nothing about speed.] Click. And how standards spread now. A small protocol in another field, with none of our regulation, went from publication to adoption by its main rival in four months. Whole-slide DICOM has been final since 2010. A conformance statement declares what a product does; it does not guarantee that two products work together, and nobody, person or agent, can run it as a test. Click. The ask: split it, as the W3C split CSS into modules. Small specifications, each implementable completely, each with a test suite. The exchange with the standard’s editors is in the Journal of Pathology Informatics for anyone who wants it.\n\nNEXT → What we built instead, as it runs.  [ecosystem]",
       "takeaway": {
         "text": "What survives is small: a file system, a 121-page container, a tile server that reads many formats and serves one contract. Small standards now spread in months; a declarative agreement has not in fifteen years.",
-        "comment": "TIFF 6.0 was published in 1992; BigTIFF (2008) lifts its 4 GB limit and OME-TIFF adds microscopy metadata. The Library of Congress lists TIFF in its Recommended Formats Statement for still images. MCP figures: Anthropic’s announcement of 25 November 2024, OpenAI’s adoption on 26 March 2025, and the Linux Foundation’s Agentic AI Foundation announcement of 9 December 2025. The W3C has developed CSS as separate modules since CSS 2.1, each advancing on its own with its own tests. The 2025–26 exchange with DICOM Working Group 26 is in the Journal of Pathology Informatics, cited on the sources slide."
+        "comment": "TIFF 6.0 was published in 1992; BigTIFF (2008) lifts its 4 GB limit and OME-TIFF adds microscopy metadata. The Library of Congress lists TIFF in its Recommended Formats Statement for still images. MCP figures: Anthropic’s announcement of 25 November 2024, OpenAI’s adoption on 26 March 2025, and the Linux Foundation’s Agentic AI Foundation announcement of 9 December 2025. The W3C has developed CSS as separate modules since CSS 2.1, each advancing on its own with its own tests. The 2025–26 exchange with DICOM Working Group 26 is in the Journal of Pathology Informatics, cited on the sources slide. MCP comes from an unregulated field and is cited for its size, not as a model for medical software. Cornish et al. (J Pathol Inform 2026;21:100658) report one FDA-cleared scanner that writes DICOM natively."
       }
     },
     {
@@ -1381,7 +1457,7 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "debate",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "A fair hearing: the 2025–26 exchange in the Journal of Pathology Informatics",
       "vizType": "debate-ledger",
       "vizConfig": {
@@ -1476,7 +1552,7 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "framework",
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "Interoperability has levels; the laboratory lives on the behavioral ones",
       "vizType": "interop-levels",
       "vizConfig": {
@@ -1566,7 +1642,7 @@
         "source": "HIMSS 2019 · Tolk & Muguira, Fall SIW 2003 · Tolk, Diallo & Turnitsa, JSCI 2007;5(5):65",
         "hint": "Click to continue"
       },
-      "speakerNotes": "The word itself. Both sides of the exchange use it, and the article I wrote argued it is binary, which was the military’s original sense. The more useful fact is that it has levels, and two ladders from outside pathology agree on the shape. HIMSS: foundational, the data arrives; structural, the format is agreed; semantic, the meaning is agreed; organizational, governance and trust. The Levels of Conceptual Interoperability Model, built for defence simulation in 2003 and refined in 2007: technical, syntactic, semantic, pragmatic, dynamic, conceptual. Click. Here is the line. A container standard, any container standard, can certify the bottom two rungs completely and the semantic rung in part, through the codes in its header. It cannot certify the ones above: pragmatic, what the receiver does with the information; dynamic, how the systems’ states change together when a slide is rescanned or a report amended; conceptual, whether the two systems share the same model of the work. Those are the levels the laboratory lives on, and they are behavioral. Click. The authors of the model said it in 2003, about a different field: meaningful interoperability at the implementation level requires composability at the conceptual level. That sentence is the hinge of this talk. It explains why the exchange about the envelope is beside the point for a laboratory, and it introduces the word the next section is about.\n\nNEXT → Composability, the word, and what it buys that orchestration does not.  [quartet]",
+      "speakerNotes": "The word itself. Both sides of the exchange use it, and the article I wrote argued it is binary, which was the military’s original sense. The more useful fact is that it has levels, and two ladders from outside pathology agree on the shape. HIMSS: foundational, the data arrives; structural, the format is agreed; semantic, the meaning is agreed; organizational, governance and trust. The Levels of Conceptual Interoperability Model, built for defence simulation in 2003 and refined in 2007: technical, syntactic, semantic, pragmatic, dynamic, conceptual. Click. Here is the line. A container standard, any container standard, can certify the bottom two rungs completely and the semantic rung in part, through the codes in its header. It cannot certify the ones above: pragmatic, what the receiver does with the information; dynamic, how the systems’ states change together when a slide is rescanned or a report amended; conceptual, whether the two systems share the same model of the work. Those are the levels the laboratory lives on, and they are behavioral. Click. The authors of the model said it in 2003, about a different field: meaningful interoperability at the implementation level requires composability at the conceptual level. That sentence is the hinge of this talk: it explains why the exchange about the envelope is beside the point for a laboratory, and why the earlier section was about composability.\n\nNEXT → What we built instead, as it runs.  [ecosystem]",
       "takeaway": {
         "text": "Interoperability has levels, and the ones a laboratory lives on are behavioral: what to do next, what changed since, whose model of the work. No file format certifies those.",
         "comment": "HIMSS defines interoperability as the ability of systems to “access, exchange, integrate and cooperatively use data in a coordinated manner” and names four levels. The LCIM (Tolk and Muguira, 2003; Tolk, Diallo and Turnitsa, 2007) names six and ties the upper ones to composability: the 2003 paper’s annex states that “meaningful interoperability on the implementation level requires composability on the conceptual level”, and its summary that “we cannot fix conceptual problems with implementation-driven solutions”. The line on the slide is the talk’s claim about what a container can certify, not a claim either body makes about DICOM."
@@ -1579,7 +1655,7 @@
       "transition": "fade",
       "badge": "ecosystem",
       "isOptional": true,
-      "signpost": "3 · Pixels, not pictures: the limits of sprawling standards",
+      "signpost": "3 · The image is not the bottleneck",
       "dockTitle": "Exchange a message, or coordinate the next step? (optional)",
       "vizType": "exchange-vs-coordinate",
       "vizConfig": {
@@ -1643,7 +1719,7 @@
         },
         "caption": "Standards that describe the container are necessary. The laboratory’s problem is the contract around it: who acts, who confirms, and what happens when nobody does."
       },
-      "speakerNotes": "OPTIONAL, for a room that wants the behavioral levels made concrete. On the left, exchange: the LIS sends a message and everybody gets a copy. On the right, a layer that holds state — what must happen next, who must acknowledge, what to do when nobody does — and the systems that have done this at Yale for years: FSLink waiting for the operating room to acknowledge a frozen-section diagnosis, POinT following an order in transit, Hedgehog holding custody open, RTSE running the reminders and detecting the rare events. The FSLink acknowledgment step is in the AJCP 2025 frozen-section paper.\n\nNEXT → Composability.  [quartet]",
+      "speakerNotes": "OPTIONAL, for a room that wants the behavioral levels made concrete. On the left, exchange: the LIS sends a message and everybody gets a copy. On the right, a layer that holds state — what must happen next, who must acknowledge, what to do when nobody does — and the systems that have done this at Yale for years: FSLink waiting for the operating room to acknowledge a frozen-section diagnosis, POinT following an order in transit, Hedgehog holding custody open, RTSE running the reminders and detecting the rare events. The FSLink acknowledgment step is in the AJCP 2025 frozen-section paper.\n\nNEXT → What we built instead, as it runs.  [ecosystem]",
       "takeaway": {
         "text": "Exchanging a message is not the same as coordinating the next step. The second is what the laboratory actually needs.",
         "comment": "A message tells the next system that something happened. Coordination tells the next person what to do about it, by when, and what happens if they do not — and keeps the record that they did. FSLink is the smallest example: a frozen-section diagnosis sent to the operating room waits for acknowledgment, and silence becomes an event rather than an absence. The acknowledgment step is described in Gibson et al., Am J Clin Pathol 2025."
@@ -1659,7 +1735,7 @@
       "vizType": "ecosystem-map",
       "vizConfig": {
         "title": "An ecosystem, as built.",
-        "subtitle": "Modules under one browser origin, a core that holds identity and workflow state, the system of record outside, a bought model outside, and a lock on every boundary. Click.",
+        "subtitle": "Modules under one browser origin, a core for identity and workflow state, the system of record outside, and places where products plug in. Click.",
         "frame": {
           "label": "One browser origin",
           "sub": "Starling · OpenPathologyFoundation"
@@ -1702,7 +1778,7 @@
             "name": "WBC ΔΣ",
             "role": "manual differential counter",
             "iface": "browser only · LIS report",
-            "hover": "A keyboard-driven counter with a medical-device-style quality system: 71 user requirements, 207 system requirements, 56 hazards, 1,172 tests, 100% traceability. OpenPathologyFoundation/tessera; mdc.openpathology.org."
+            "hover": "A keyboard-driven counter with a medical-device-style quality system: 71 user requirements, 207 system requirements, 56 hazards, 1,176 tests, 100% traceability. OpenPathologyFoundation/tessera; mdc.openpathology.org."
           },
           {
             "name": "Xenonym",
@@ -1717,11 +1793,30 @@
           "link": "HL7 v2 · gateway",
           "both": true
         },
-        "vendor": {
-          "name": "A bought model",
-          "role": "Paige Prostate, in the vendor’s cloud; adjunctive; the pathologist decides",
-          "link": "one bridge · ten weeks",
-          "both": true
+        "slots": {
+          "label": "Products plug in here",
+          "items": [
+            {
+              "name": "A bought model",
+              "role": "Paige Prostate · one bridge, ten weeks",
+              "filled": true
+            },
+            {
+              "name": "A scanner",
+              "role": "any format the tile server reads",
+              "filled": true
+            },
+            {
+              "name": "Quality control",
+              "role": "open: reads tiles, returns a result",
+              "filled": false
+            },
+            {
+              "name": "Histology",
+              "role": "open: stainers, trackers, their events",
+              "filled": false
+            }
+          ]
         },
         "locks": {
           "label": "A lock on every boundary",
@@ -1731,95 +1826,10 @@
         "source": "OpenPathologyFoundation READMEs, 29 Oct 2026 · Yale news, 23 Oct 2025 and 14 Aug 2026 · NIST SP 800-207",
         "hint": "Click to continue"
       },
-      "speakerNotes": "What we built instead, as it runs, with the names of the public repositories. The frame is one browser origin, which matters more than it sounds: one origin means one sign-on, one session, one place the browser trusts. At the bottom, the core service: institutional identity, workflow state and the worklist, an audit of every call, the annotation and event API. Click. The modules: Pelican, a tile server and viewer that reads any format and never tells the viewer which; Willet, report authoring, which plugs in through a three-point contract and runs without the platform; IBIS, search in plain words with approval before execution; Dialogue, the coherence check; the counter; Xenonym, synthetic records so that all of this can be built outside the institution. Each has a narrow interface written under its name, and each can be hovered for a sentence more. Click. The locks: institutional sign-on, TLS on every call, zero trust between modules, one audit trail, and no identifiers in the pixel container; security at each boundary, which is what the abstract promised and what the envelope cannot give you. Click. Outside, two things that stay outside. The LIS on the left: the system of record, reached through a gateway that carries HL7 version 2 orders and results; sign-out authority never leaves it. The bought model on the right: Paige Prostate, in the vendor’s cloud, reached through one bridge, built in ten weeks. And the sentence that is the test of the word ecosystem: a department can adopt one piece without adopting the platform. A product with modules fails that test. This passes it, because a consortium in June chose to open-source a viewer, and the right answer to that was not to compete with it but to be able to substitute it.\n\nNEXT → Who should govern it.  [foundation]",
+      "speakerNotes": "What we built instead, with the names of the public repositories. The frame is one browser origin, which matters more than it sounds: one sign-on, one session, one place the browser trusts. At the bottom, the core service: institutional identity, workflow state and the worklist, an audit of every call, the annotation and event API. Click. The modules: a tile server and viewer that reads any format and never tells the viewer which; report authoring; search in plain words; the coherence check; the counter; synthetic records, so that all of this can be built and tested outside the institution. Each has a narrow interface written under its name. Click. The locks: institutional sign-on, TLS on every call, zero trust between modules, one audit trail, and no identifiers in the pixel container. Security at each boundary. Click. And outside, what stays outside. On the left the LIS, the system of record; sign-out authority never leaves it. On the right, the places where products plug in. Two are filled: a bought model, Paige Prostate, through one bridge built in ten weeks; and a scanner, whatever format it writes. Two are open, and they are the point: a quality-control product or a histology product should be able to plug in here without a project. The test of the word ecosystem: a department can adopt one piece without adopting the platform. A product with modules fails that test.\n\nNEXT → Why those open slots are empty: there is no marketplace yet.  [open-market]",
       "takeaway": {
         "text": "An ecosystem is not a product with modules. It is modules with a contract: one sign-on, one audit trail, narrow interfaces, and a system of record that stays where it is.",
         "comment": "The modules named are public repositories of the Open Pathology Foundation (starling, pelican, willet, tessera) or systems described in Yale’s published news; their interfaces are quoted from their READMEs. The core-service description follows Starling’s README: an orchestrator for login, worklist and case navigation, an authentication and audit service, a tile server and a viewer under one origin, with the laboratory system of record outside it. The locks are the NIST zero-trust principle (SP 800-207) applied at module boundaries rather than at a network perimeter."
-      }
-    },
-    {
-      "id": "foundation",
-      "type": "visualization",
-      "transition": "fade",
-      "badge": "framework",
-      "signpost": "4 · An open ecosystem",
-      "dockTitle": "Open code needs open governance",
-      "vizType": "publish-meanings",
-      "vizConfig": {
-        "title": "Open code needs open governance.",
-        "subtitle": "Two precedents and a proposal. Click.",
-        "lawStep": 2,
-        "eras": [
-          {
-            "years": "1999 · 2007",
-            "name": "Open-source foundations",
-            "tone": "good",
-            "quote": "Vendors compete on support; the code belongs to everyone.",
-            "who": "The Apache Software Foundation (1999); the Linux Foundation (2007).",
-            "rows": [
-              {
-                "label": "Shared",
-                "text": "the code, the decisions and the roadmap"
-              },
-              {
-                "label": "Sold",
-                "text": "support, hosting and integration"
-              }
-            ],
-            "plain": true
-          },
-          {
-            "years": "2014",
-            "name": "OHDSI, in health research",
-            "tone": "good",
-            "quote": "Research across institutions without moving patients’ data.",
-            "who": "Observational Health Data Sciences and Informatics; the OMOP common data model.",
-            "rows": [
-              {
-                "label": "Shared",
-                "text": "a common model, open tools, and studies run where the data lives"
-              },
-              {
-                "label": "The parallel",
-                "text": "pixels can be studied the same way: read in place, under local governance"
-              }
-            ],
-            "plain": true
-          },
-          {
-            "years": "2026",
-            "name": "Open pathology",
-            "tone": "new",
-            "quote": "The aim: an independent not-for-profit, not a company and not a vendor’s consortium.",
-            "who": "openpathology.org; the parts at github.com/OpenPathologyFoundation.",
-            "rows": [
-              {
-                "label": "Shared",
-                "text": "tile server, viewer, gateway, counter and test data, with their tests"
-              },
-              {
-                "label": "Sold",
-                "text": "support, for laboratories that want it"
-              }
-            ],
-            "plain": true
-          }
-        ],
-        "law": {
-          "label": "Open code is not open governance",
-          "text": "A consortium led by a vendor publishes code. A foundation publishes the decisions as well, and no single company can close it.",
-          "plain": true
-        },
-        "caveat": {
-          "label": "The invitation",
-          "text": "Adopt the parts, build research tools on them, and help govern them. The infrastructure is not only possible; it is running."
-        },
-        "source": "apache.org/foundation · linuxfoundation.org · ohdsi.org · openpathology.org · github.com/OpenPathologyFoundation"
-      },
-      "speakerNotes": "Where this goes. There are numerous uses of digital pathology outside pathology itself, and none of them happens without common infrastructure. That makes it an ecosystem, and an ecosystem has to be open. Two precedents. Open-source foundations: Apache since 1999, the Linux Foundation since 2007; vendors compete on support, and the code and the decisions belong to everyone. Click. And in health research, OHDSI: a common data model, open tools, and studies run where the data lives, across institutions that never ship their patients’ records. Pixels can be studied the same way. Click. I have been circling this idea since 2015. What changed is that a small group can now build the components, and they are out there: openpathology.org shows some of what I built on sabbatical last year, and the parts are public on GitHub. We are working with a small group on how to stand it up: not a company, not a vendor’s consortium, an independent not-for-profit, with commercial support available for laboratories that want it. Open code is not open governance: a consortium led by a vendor publishes code; a foundation publishes the decisions too. Click. The invitation: adopt the parts, build research tools on them, and help govern them.\n\nNEXT → How it was built: the construction method, and its failure.  [construction-method]",
-      "takeaway": {
-        "text": "An ecosystem is open only if its governance is. The precedents exist — open-source foundations, and OHDSI in health research — and the parts for pathology are already public.",
-        "comment": "OHDSI (Observational Health Data Sciences and Informatics) has run network studies since 2014 in which analysis code travels to each site and only aggregate results return, on the OMOP common data model. The Open Pathology Foundation is, as of this talk, a project and a GitHub organization, not yet an incorporated not-for-profit; its public repositories include starling, pelican, willet, tessera, synthea-path and lis-atlas."
       }
     },
     {
@@ -1899,10 +1909,107 @@
           "directory"
         ]
       },
-      "speakerNotes": "OPTIONAL, the composition slide made concrete. Everything drawn was already in use: the Portal, the scheduler, the imaging systems, sign-on, audit, the network. One slot is empty. Click: the one new service, Bulldog Bridge, written with AI assistance under a medical-device software process, no model in it. Click: one biopsy’s path, numbered, ending with the pathologist deciding. Most of the ten weeks went to regulated-software discipline, not to code. If asked about failures: the LIS unreachable, an image missing, the vendor silent — logged with a reason, an administrator alerted, retried on the next cycle; no case is silently lost.\n\nNEXT → Publish or perish, three times.  [publish-or-perish]",
+      "speakerNotes": "OPTIONAL, the composition slide made concrete. Everything drawn was already in use: the Portal, the scheduler, the imaging systems, sign-on, audit, the network. One slot is empty. Click: the one new service, Bulldog Bridge, written with AI assistance under a medical-device software process, no model in it. Click: one biopsy’s path, numbered, ending with the pathologist deciding. Most of the ten weeks went to regulated-software discipline, not to code. If asked about failures: the LIS unreachable, an image missing, the vendor silent — logged with a reason, an administrator alerted, retried on the next cycle; no case is silently lost.\n\nNEXT → Why the other slots are empty: there is no marketplace yet.  [open-market]",
       "takeaway": {
         "text": "We bought the model. Everything that makes it safe to use at sign-out — selection, identity, ordering, notification, the worklist — is ours: one new service on software we already had.",
         "comment": "If anything fails — the LIS unreachable, an image missing, the vendor silent, a notification that never arrives — the case is logged with a reason, an administrator is alerted, and it is retried on the next cycle; no case is silently lost. The new service was written with AI assistance and has no model in it. Yale Cancer Center’s article of 14 August 2026 is the public account: the platform is a quality check, a bridge built by the informatics team carries the data, and metrics are still being collected."
+      }
+    },
+    {
+      "id": "open-market",
+      "type": "visualization",
+      "transition": "fade",
+      "badge": "ecosystem",
+      "signpost": "4 · An open ecosystem",
+      "dockTitle": "There is no marketplace yet: one payment, many fees",
+      "vizType": "open-market",
+      "vizConfig": {
+        "title": "There is no marketplace yet.",
+        "subtitle": "Why a small product cannot be sold to a laboratory today, and what an open base changes. Click.",
+        "fees": {
+          "label": "One payment, many fees",
+          "payment": 190,
+          "paid": "Paid once for the case: about $190, 12 cores or 21",
+          "cases": [
+            {
+              "name": "12 cores",
+              "slides": 36
+            },
+            {
+              "name": "21 cores",
+              "slides": 63
+            }
+          ],
+          "fee": 0.2,
+          "currency": "$",
+          "shareDigits": 0,
+          "shareLabel": "of the payment",
+          "text": "Nine more cores, the same payment. A per-slide charge grows by three quarters; so do scanning, storage and compute.",
+          "note": "US Medicare 2026, technical fee, one unit per biopsy session. Three slides per core; the 20 cents is illustrative."
+        },
+        "mesh": {
+          "label": "Every sale is an integration project",
+          "vendors": 4,
+          "labs": 4,
+          "vendorLabel": "products",
+          "labLabel": "laboratories",
+          "before": "4 × 4 = 16 integrations, each a project",
+          "after": "4 + 4 = 8, each written once",
+          "text": "When the integration costs more than the product earns, the product is never sold, and the laboratory never gets it.",
+          "contract": "one shared contract"
+        },
+        "base": {
+          "label": "A shared base is a market",
+          "shared": {
+            "label": "Shared: nobody’s product",
+            "items": [
+              "identity and sign-on",
+              "worklist and workflow state",
+              "tile API",
+              "audit",
+              "test data",
+              "conformance tests"
+            ]
+          },
+          "sold": {
+            "label": "Sold: anybody’s product",
+            "items": [
+              "scanners",
+              "stainers and trackers",
+              "AI models",
+              "quality control",
+              "viewers",
+              "hosting",
+              "validated builds",
+              "support"
+            ]
+          },
+          "text": "The base is what nobody can sell and everybody needs. Products compete on top of it."
+        },
+        "ask": {
+          "label": "The ask",
+          "lines": [
+            {
+              "who": "Industry:",
+              "text": "publish your interface, build to the shared one, and price by the case."
+            },
+            {
+              "who": "Laboratories:",
+              "text": "require the interface in every contract."
+            },
+            {
+              "who": "All of us:",
+              "text": "govern the base together, so that no one owns it and everyone can sell on it."
+            }
+          ]
+        },
+        "source": "CMS NCCI Policy Manual 2026, ch. 10 · CAP 2026 fee schedule impact table · slide counts: Yale · per-slide price illustrative",
+        "hint": "Click to continue"
+      },
+      "speakerNotes": "Why are those slots empty? Because there is no marketplace. Start with the money, and with one case. A prostate needle biopsy: twelve cores is the textbook, and with MRI targets we often see twenty-one. In our laboratory twenty-one cores are sixty-three slides. In the United States, Medicare pays one fee for the session, twelve cores or twenty-one: about a hundred and ninety dollars for the laboratory’s work. Your tariff is different; the shape is the same wherever payment is by the case or by the budget. Now offer that laboratory a quality-control module at twenty cents a slide. On twelve cores it takes seven dollars; on twenty-one, twelve dollars sixty, out of the same payment. Scanning, storage and compute follow the slide count too. More cores, more work, more cost, and not a cent more paid. No department can make that add up. Click. Then the integration. Today every product is integrated with every laboratory separately: four products and four laboratories are sixteen projects. When the integration costs more than the product earns, the product is never sold, and the laboratory never gets it. Put one shared contract in the middle and it is four plus four, each written once. Click. That is what an open base is for. It holds what nobody can sell and everybody needs: identity, the worklist and workflow state, a tile interface, audit, test data, conformance tests. Everything on top is somebody’s product: scanners, stainers, models, quality control, viewers, hosting, support. Linux did not end the server business; it became the place where that business is done. Click. So the ask has two halves. Industry: publish your interface, build to the shared one, and price by the case. Laboratories: require the interface in every contract. And all of us: govern the base together, so that no one owns it and everyone can sell on it.\n\nNEXT → Who should own the base: no one.  [foundation]",
+      "takeaway": {
+        "text": "There is no marketplace because laboratories are paid by the case, sold to by the slide, and every sale is its own integration project. A shared open base turns that into a market: it belongs to no one, and everyone can sell on it.",
+        "comment": "Medicare’s coding manual requires that all prostate needle biopsy specimens from one patient be reported as one unit of G0416, not as 88305 per specimen (NCCI Policy Manual 2026, chapter 10). The 2026 national amounts are about $190 for the technical component and $167.34 for the professional component, whether the session yields twelve cores or twenty-one; the College of American Pathologists’ table of October 2025 lists the technical component at $190.72, and later files at $189.38. The slide counts are Yale’s, at three slides per core. The twenty cents is an illustrative price, not a quotation from any vendor: a per-slide price scales with the number of slides a case happens to need, as do scanning, storage and compute, while the payment for the case, or a department’s annual budget, does not. The second panel is the familiar count of point-to-point integrations: with n products and m laboratories, n × m separate projects against n + m implementations of one shared interface. The precedents for a shared base with products sold on top of it are the open-source foundations on the next slide."
       }
     },
     {
@@ -1945,10 +2052,95 @@
           "accentColor": "#0e3f2c"
         }
       ],
-      "speakerNotes": "OPTIONAL, one minute, for a room that buys software. Fewer than fifteen percent of US organizations had chosen a digital pathology vendor as of February, by KLAS’s estimate: the decisions are still ahead. On one side, consolidation: Roche agreed to buy PathAI for up to a billion dollars in May; Tempus bought Paige in August 2025 for eighty-one million, mostly in stock, for a company that had raised far more — models got cheap, the workflow layer did not. On the other side, in June, Tempus open-sourced the former Paige image management system as the base of a consortium, with Yale New Haven and Memorial Sloan Kettering as founding members. Two shapes. In both, the thing to insist on is the interface, because that is what lets you substitute.\n\nNEXT → Publish or perish, three times.  [publish-or-perish]",
+      "speakerNotes": "OPTIONAL, one minute, for a room that buys software. Fewer than fifteen percent of US organizations had chosen a digital pathology vendor as of February, by KLAS’s estimate: the decisions are still ahead. On one side, consolidation: Roche agreed to buy PathAI for up to a billion dollars in May; Tempus bought Paige in August 2025 for eighty-one million, mostly in stock, for a company that had raised far more — models got cheap, the workflow layer did not. On the other side, in June, Tempus open-sourced the former Paige image management system as the base of a consortium, with Yale New Haven and Memorial Sloan Kettering as founding members. Two shapes. In both, the thing to insist on is the interface, because that is what lets you substitute.\n\nNEXT → Who should own the base: no one.  [foundation]",
       "takeaway": {
         "text": "Consolidation on one side, an open base layer on the other. Whichever shape your laboratory buys into, the interface is the standard that decides whether you can ever leave.",
         "comment": "KLAS’s estimate is reported by HIT Consultant (27 Feb 2026). The Roche–PathAI terms are from MedTech Dive and the companies’ announcement (7 May 2026; closing expected in the second half of 2026). The Tempus–Paige terms are from Tempus’s own release (22 Aug 2025). The consortium is described in Tempus’s release of 3 June 2026; its license, repository and governance terms were not public when this deck was built."
+      }
+    },
+    {
+      "id": "foundation",
+      "type": "visualization",
+      "transition": "fade",
+      "badge": "framework",
+      "signpost": "4 · An open ecosystem",
+      "dockTitle": "Open code needs open governance",
+      "vizType": "publish-meanings",
+      "vizConfig": {
+        "title": "Open code needs open governance.",
+        "subtitle": "Two precedents and a proposal. Click.",
+        "lawStep": 2,
+        "eras": [
+          {
+            "years": "1999 · 2007",
+            "name": "Open-source foundations",
+            "tone": "good",
+            "quote": "Vendors compete on products and service; the base belongs to everyone.",
+            "who": "The Apache Software Foundation (1999); the Linux Foundation (2007).",
+            "rows": [
+              {
+                "label": "Shared",
+                "text": "the code, the decisions and the roadmap"
+              },
+              {
+                "label": "Sold",
+                "text": "products, hosting, integration and support"
+              }
+            ],
+            "plain": true
+          },
+          {
+            "years": "2014",
+            "name": "OHDSI, in health research",
+            "tone": "good",
+            "quote": "Research across institutions without moving patients’ data.",
+            "who": "Observational Health Data Sciences and Informatics; the OMOP common data model.",
+            "rows": [
+              {
+                "label": "Shared",
+                "text": "a common model, open tools, and studies run where the data lives"
+              },
+              {
+                "label": "The parallel",
+                "text": "pixels can be studied the same way: read in place, under local governance"
+              }
+            ],
+            "plain": true
+          },
+          {
+            "years": "2026",
+            "name": "Open pathology",
+            "tone": "new",
+            "quote": "The aim: an independent not-for-profit, not a company and not a vendor’s consortium.",
+            "who": "openpathology.org; the parts at github.com/OpenPathologyFoundation.",
+            "rows": [
+              {
+                "label": "Shared",
+                "text": "tile server, viewer, gateway, counter and test data, with their tests"
+              },
+              {
+                "label": "Sold",
+                "text": "everything built on them, by anyone"
+              }
+            ],
+            "plain": true
+          }
+        ],
+        "law": {
+          "label": "Open code is not open governance",
+          "text": "A consortium led by a vendor publishes code. A foundation publishes the decisions as well, and no single company can close it.",
+          "plain": true
+        },
+        "caveat": {
+          "label": "The invitation",
+          "text": "Adopt the parts, sell products on them, build research tools on them, and help govern them. The parts are public, and they run."
+        },
+        "source": "apache.org/foundation · linuxfoundation.org · ohdsi.org · openpathology.org · github.com/OpenPathologyFoundation"
+      },
+      "speakerNotes": "Who should own that base? No one. Two precedents. The open-source foundations, Apache since 1999, the Linux Foundation since 2007: vendors compete on products and service, and the code and the decisions belong to everyone. Click. And in health research, OHDSI: a common data model, open tools, and studies run where the data lives, across institutions that never ship their patients’ records. Pixels can be studied the same way. Click. A small group can now build the components, and they are public: openpathology.org and the repositories on GitHub. We are working out how to stand it up properly: not a company, not a vendor’s consortium, an independent not-for-profit. Open code is not open governance: a consortium led by a vendor publishes code; a foundation publishes the decisions too. Click. The invitation: adopt the parts, sell on them, build on them, and help govern them.\n\nNEXT → How it was built: the construction method, and its failure.  [construction-method]",
+      "takeaway": {
+        "text": "An ecosystem is open only if its governance is. The precedents exist — open-source foundations, and OHDSI in health research — and the parts for pathology are already public.",
+        "comment": "OHDSI (Observational Health Data Sciences and Informatics) has run network studies since 2014 in which analysis code travels to each site and only aggregate results return, on the OMOP common data model. The Open Pathology Foundation is, as of this talk, a project and a GitHub organization, not yet an incorporated not-for-profit; its public repositories include starling, pelican, willet, tessera, synthea-path and lis-atlas."
       }
     },
     {
@@ -2005,7 +2197,7 @@
           "source": "README generated facts, v2.24.1 · OpenPathologyFoundation/tessera"
         }
       },
-      "speakerNotes": "The abstract promised the construction method, and the honest way to show it is the failure. The smallest application in the ecosystem, a manual differential counter, carries the largest quality system: seventy-one user requirements, two hundred and seven system requirements, fifty-six hazards, a design history file written to Part 820 and IEC 62304, every artifact public. At its version 2.0 baseline it reported a hundred and fifty-six tests, one hundred percent passing. Click. Zero of them executed the application. Half re-implemented the algorithms inside the test file and verified the copy; the rest checked that the source code contained certain strings. Click. Fourteen real defects sat behind that green build: export buttons wired to nothing, percentages that never summed to a hundred, user input reaching a clinical report unescaped, formula injection in the CSV export. Click. What it took: three layers that execute the shipped code, in three browsers, and two rules — no layer verifies a copy, every new test is revert-checked. Fifty-two drifts logged since, forty-two now prevented by a check that fails the build. This is the method: AI-assisted engineering produces the requirements, the hazards, the tests and the traceability as part of the work, ten to a hundred times faster per working day on our own git server. It also produces plausible wrong answers at the same speed, and tests that pass without testing anything. The discipline is the part that did not change, and it is why the ecosystem is safe to build on: the parts carry their own evidence. If challenged on the number: it is a hundred and fifty-six, measured by running the suite at the baseline commit. The project’s own records said 379 and then 191, and neither was tied to a commit; the drift log records the correction as incident 53. A wrong count about a test suite that tested nothing, found by measuring instead of copying: the story makes its own point.\n\nNEXT → What it means to publish this: publish or perish, three times.  [publish-or-perish]",
+      "speakerNotes": "The abstract promised the construction method, and the honest way to show it is the failure. The smallest application in the ecosystem, a manual differential counter, carries the largest quality system: seventy-one user requirements, two hundred and seven system requirements, fifty-six hazards, a design history file written to Part 820 and IEC 62304, every artifact public. At its version 2.0 baseline it reported a hundred and fifty-six tests, one hundred percent passing. Click. Zero of them executed the application. Half re-implemented the algorithms inside the test file and verified the copy; the rest checked that the source code contained certain strings. Click. Fourteen real defects sat behind that green build: export buttons wired to nothing, percentages that never summed to a hundred, user input reaching a clinical report unescaped. Click. What it took: three layers that execute the shipped code, in three browsers, and two rules: no layer verifies a copy, and every new test is revert-checked. This is the method. AI-assisted engineering produces the requirements, the hazards, the tests and the traceability as part of the work, far faster than before. It also produces plausible wrong answers at the same speed, and tests that pass without testing anything. The discipline is the part that did not change, and it is why the ecosystem is safe to build on and safe to sell on: the parts carry their own evidence. [If challenged on the number: a hundred and fifty-six, measured by running the suite at the baseline commit; the project’s own records had said 379 and 191, and the drift log, fifty-three incidents long, records the correction as its latest entry.]\n\nNEXT → The six lines.  [contract]",
       "takeaway": {
         "text": "A system that passes a test is not the same as a system whose tests execute it. AI-assisted engineering makes the first cheap; the discipline that makes it the second is the part that did not change.",
         "comment": "The 156 is measured: the project’s facts generator runs the suite at commit 52e2a4c, the newest on or before the v2.0 baseline date. The project’s records had said 379 (DCR-004) and 191 (an earlier technical report), neither tied to a commit; the correction is drift-log incident 53. None of those tests executed the application. The counts on the right are the README’s generated facts at v2.24.1: 1,176 tests (726 Node and 450 browser) in three layers and three browser engines, 71 user requirements, 207 system requirements, 56 hazards, 100% bidirectional traceability, and a design history file kept per 21 CFR Part 820 and IEC 62304. Every artifact is public at OpenPathologyFoundation/tessera."
@@ -2017,7 +2209,7 @@
       "transition": "fade",
       "badge": "framework",
       "signpost": "5 · Building as we speak",
-      "dockTitle": "Publish or perish, three times: 1904, the measure that became a target, and code",
+      "dockTitle": "Publish or perish, three times: 1904, the measure that became a target, and code (optional)",
       "vizType": "publish-meanings",
       "vizConfig": {
         "title": "Publish or perish, three times.",
@@ -2095,11 +2287,12 @@
         "source": "Moskovkin, Leiden Madtrics, 4 Jun 2024 · Bowman 1934 · Fortnightly Review 1939 · Strathern 1997 · Goodhart 1975",
         "hint": "Click to continue"
       },
-      "speakerNotes": "About ninety seconds, three clicks. The phrase is older than its reputation. In 1904 William Morris Davis, founding the Association of American Geographers, urged it to publish or perish, and his advice to students was: if it is worth doing, it is worth printing. Publishing was the way a society’s work reached the next person. Click. By the late 1920s it had turned: Case in sociology in 1927, the Fortnightly Review in 1939 crediting Conant with bringing it to Harvard with a vengeance, Wilson in 1942. The publication had become a count, read by a promotion committee. That is Goodhart’s law in its purest form: when a measure becomes a target, it ceases to be a good measure. Click. Open code can give the phrase back its first meaning: publish the working system, its tests and its history, under a license, so that anyone can run it, check it, fork it, and see who wrote which line. Execution and attribution are the review. Click. With one condition: code obeys the same law. The counter’s hundred and fifty-six passing tests that executed nothing were exactly a measure made a target, and stars and commit counts are the next ones. The new meaning holds only when others can run what you published. If asked about the nineteenth century: Burckhardt’s biographer says he anticipated the phrase, negatively, and his original words have not been found; there is no earlier documented use. And the condition has a second edge now. The record that taught AI to code is thinning: by the end of 2024 new questions on Stack Overflow were down about three quarters from their peak. If people stop publishing, the knowledge stops growing. The counter, tessera, has no paper. It is open source, anyone can examine what it does, and since this week it has a DOI: the archive takes a snapshot of every release, and the citation resolves to the latest. That is what a publication looks like when the thing published is code. That is the new meaning of publish or perish.\n\nNEXT → The six lines.  [contract]",
+      "speakerNotes": "OPTIONAL. About ninety seconds, three clicks. The phrase is older than its reputation. In 1904 William Morris Davis, founding the Association of American Geographers, urged it to publish or perish, and his advice to students was: if it is worth doing, it is worth printing. Publishing was the way a society’s work reached the next person. Click. By the late 1920s it had turned: Case in sociology in 1927, the Fortnightly Review in 1939 crediting Conant with bringing it to Harvard with a vengeance, Wilson in 1942. The publication had become a count, read by a promotion committee. That is Goodhart’s law in its purest form: when a measure becomes a target, it ceases to be a good measure. Click. Open code can give the phrase back its first meaning: publish the working system, its tests and its history, under a license, so that anyone can run it, check it, fork it, and see who wrote which line. Execution and attribution are the review. Click. With one condition: code obeys the same law. The counter’s hundred and fifty-six passing tests that executed nothing were exactly a measure made a target, and stars and commit counts are the next ones. The new meaning holds only when others can run what you published. If asked about the nineteenth century: Burckhardt’s biographer says he anticipated the phrase, negatively, and his original words have not been found; there is no earlier documented use. And the condition has a second edge now. The record that taught AI to code is thinning: by the end of 2024 new questions on Stack Overflow were down about three quarters from their peak. If people stop publishing, the knowledge stops growing. The counter, tessera, has no paper. It is open source, anyone can examine what it does, and since this week it has a DOI: the archive takes a snapshot of every release, and the citation resolves to the latest. That is what a publication looks like when the thing published is code. That is the new meaning of publish or perish.\n\nNEXT → The six lines.  [contract]",
       "takeaway": {
         "text": "Publish or perish began as a duty to share work and became a count. Publishing code that others can run, check and attribute gives it back its first meaning — as long as what is counted stays what can be run.",
         "comment": "William Morris Davis urged the new Association of American Geographers to “publish or perish” in 1904, as Isaiah Bowman recorded in his 1934 obituary of Davis; his advice to students was “If it’s worth doing it’s worth printing.” The negative sense appears from 1927 (Case) and is fixed by 1939–1942 (the Fortnightly Review on Conant at Harvard; Logan Wilson, The Academic Man). The history is Vladimir Moskovkin’s (Leiden Madtrics, 2024). An earlier, negative remark attributed to Jacob Burckhardt by his biographer has no located original. The phrasing of Goodhart’s law is Marilyn Strathern’s (1997), generalizing Charles Goodhart (1975). The Stack Overflow figure is DevClass’s reading of the site’s public data explorer for December 2024: new questions down 75% from the 2017 peak and 60% year on year. The counter is archived by Zenodo with a concept DOI, 10.5281/zenodo.24606768, which resolves to its latest release; each release also has its own DOI."
-      }
+      },
+      "isOptional": true
     },
     {
       "id": "effort-shift",
@@ -2207,7 +2400,7 @@
           {
             "rung": "02 · passing test",
             "claim": "The code does what a test asked",
-            "evidence": "WBC ΔΣ: 1,172 tests, 0 failures, each revert-checked. Pelican and Starling: design history files in the repositories.",
+            "evidence": "WBC ΔΣ: 1,176 tests, 0 failures, each revert-checked. Pelican and Starling: design history files in the repositories.",
             "source": "tessera README · DCR-004"
           },
           {
@@ -2267,7 +2460,7 @@
       "vizType": "interop-contract",
       "vizConfig": {
         "title": "Ask for the interface, not the container.",
-        "subtitle": "What true interoperability requires of a modern system, in six lines you can hold a vendor, a consortium or a standard to. Click.",
+        "subtitle": "What true interoperability requires of a modern system, in six lines, each with a check you can run. Click.",
         "columns": {
           "name": "The clause",
           "container": "What a container standard gives you",
@@ -2312,14 +2505,15 @@
             "check": "who can fork it tomorrow and keep their validation?"
           }
         ],
-        "caption": "Six lines. Write them before you read a conformance statement or a brochure; they fit on one page.",
+        "caption": "Six lines. Then ask for the demonstration: both scans of a folded slide, at the right scale, with the reason for the second.",
         "source": "NIST SP 800-207 · NIST SP 800-53 rev. 5 · Clunie et al, J Pathol Inform 2026;21:100657 · Tolk & Muguira 2003",
-        "hint": "Click to continue"
+        "hint": "Click to continue",
+        "compact": true
       },
-      "speakerNotes": "The one page. Six clauses, and for each: what a container standard gives you, what to require instead, and how to check it on a Monday. Click. Identity: a container copies identifiers into the file at scan time and trusts them afterwards; require stable, resolvable identifiers owned by the system of record and referenced, never duplicated into the pixels. Check: correct a name in the LIS and see whether every copy follows. Interface: one envelope and a conformance statement per product; require a narrow, versioned, published API — tiles over HTTP, metadata as JSON or FHIR, annotations as GeoJSON — described in a document a new team can read in a day. Check: can a developer who has never spoken to the vendor call it this week? Behavior: store, find, move; require state and events, what happens next, who acknowledges, when silence escalates, every step idempotent and replayable. Check: unplug the viewer for an hour. Security at each boundary: not a section inside the format and a perimeter around the server, but sign-on, TLS on every call, zero trust between modules, one audit trail, signed pixels, no identifiers in the pixel container. Check: rotate a key; which files need rewriting? None. Verification: not a Connectathon week, which by its own report recorded success or failure per transaction, self-certified, with performance and security out of scope; require executable conformance, tests you run against a live endpoint, repeated on every release, published with the counts. Check: run the suite today. Governance: an open license, published interfaces, change control, governance no single vendor owns, so that substitution is always possible. Check: who can fork it tomorrow and keep their validation? Six lines. They fit on one page, and you can write them before you read a brochure.\n\nNEXT → Five things to take with you.  [takeaways]",
+      "speakerNotes": "The one page. Six clauses, and for each: what to require, and how to check it on a Monday. Click. Identity: stable identifiers owned by the system of record and referenced, never copied into the pixels. Check: correct a name in the LIS and see whether every copy follows. Interface: a narrow, versioned, published API that a new team can read in a day. Check: can a developer who has never spoken to the vendor call it this week? Behavior: state and events, what happens next, who acknowledges, when silence escalates. Check: unplug the viewer for an hour and see what happens to the cases it was showing. Security at each boundary: sign-on, encryption on every call, one audit trail, no identifiers in the pixel container. Check: rotate a key; which files need rewriting? None. Verification: tests you run against a live endpoint, on every release, published with the counts. Check: run the suite today. Governance: an open license, and governance no single vendor owns. Check: who can fork it tomorrow and keep their validation? Six lines, and then one demonstration: open an outside slide in our viewer and show both scans of the fold, with the reason for the second. A vendor who can do that has shown interoperability; the file format is one engineering choice inside it. For a laboratory the six lines are a procurement page. For a vendor they are a product specification: meet them once, and you can sell to every laboratory that asks for them.\n\nNEXT → Five things to take with you, and one ask.  [takeaways]",
       "takeaway": {
-        "text": "Ask for the interface, not the container. Six lines — identity, interface, behavior, security at each boundary, executable verification, governance — and any vendor, consortium or standard can be held to them.",
-        "comment": "The left column is what a file-centric standard can promise by construction; the middle column is the talk’s claim about what the behavioral levels of interoperability require; the checks are tests a laboratory can run without a standards body. The verification line quotes the 2025 Connectathon report on its own scope: success or failure recorded per transaction type, viewers self-certifying, connections unencrypted and unauthenticated by design, and security, display quality and performance explicitly not tested. The zero-trust clause follows NIST SP 800-207; the overlay idea, NIST SP 800-53."
+        "text": "Ask for the interface, not the container. Six lines — identity, interface, behavior, security at each boundary, executable verification, governance — that a laboratory can require and a vendor can build to once.",
+        "comment": "Each line is the talk’s claim about what the behavioral levels of interoperability require, with a check a laboratory can run without a standards body. The verification line follows the 2025 Connectathon report on its own scope: success or failure recorded per transaction type, viewers self-certifying, connections unencrypted and unauthenticated by design, and security, display quality and performance explicitly not tested. The zero-trust clause follows NIST SP 800-207; the overlay idea, NIST SP 800-53."
       }
     },
     {
@@ -2382,7 +2576,7 @@
       "vizType": "takeaways-board",
       "vizConfig": {
         "title": "What to take with you.",
-        "subtitle": "Five claims, and one page to write before you read a brochure. Click.",
+        "subtitle": "Five claims, and one ask for each half of the room. Click.",
         "items": [
           {
             "claim": "Build as you speak is old; what is new is its price.",
@@ -2390,31 +2584,31 @@
           },
           {
             "claim": "Orchestration needs parts that share a reference pitch.",
-            "gloss": "Medicine runs on many systems, as a city does. Composability is what lets them play together: narrow interfaces, stable identity, every function a user can do open to a program."
+            "gloss": "Medicine runs on many systems, as a city does. Composability is what lets them play together, and it is a property of the parts: no conductor can supply it afterwards."
           },
           {
-            "claim": "The viewer is one client of the tiles.",
-            "gloss": "Research needs pixels, not pictures: read the tiles where they are, under one identity, audit and tissue map, with a known quality. Moving the slide is the expensive part, and it is unnecessary."
+            "claim": "The image is not the bottleneck; the operations around it are.",
+            "gloss": "Grant the imaging standard everything and Monday is unchanged. The viewer is one client of the tiles; what a laboratory needs is the state of the slide, the case and the work."
           },
           {
-            "claim": "A standard is small enough to implement completely.",
-            "gloss": "TIFF survived on 121 pages; MCP spread across rival vendors in four months. A 7,944-page declarative agreement is implemented in subsets and declared, not guaranteed. Split it, as the W3C split CSS."
+            "claim": "A standard is small enough to implement completely, and to test.",
+            "gloss": "A 7,944-page agreement is implemented in subsets and declared, not guaranteed. Split it, as the W3C split CSS, and give each part a test suite anyone can run."
           },
           {
-            "claim": "Open code needs open governance, and published code is the new publication.",
-            "gloss": "An independent not-for-profit ecosystem, built on parts anyone can run, check and cite. Ask for the six lines, and ask who can fork it."
+            "claim": "An open base is a marketplace, and it needs open governance.",
+            "gloss": "The base belongs to no one: identity, workflow state, tiles, audit, tests. Products are sold on top of it, priced by the case, through one interface instead of one project per laboratory."
           }
         ],
         "challenge": {
-          "label": "Your page",
-          "text": "Take one workflow you will buy or build in 2027. Write the six lines before you read a conformance statement or a brochure. Then ask for the interface — and ask who can fork it."
+          "label": "The ask",
+          "text": "Industry: publish your interface, build to the shared one, price by the case. Laboratories: write the six lines into every contract. All of us: govern the base together, so that everyone can sell on it and no one can close it."
         },
         "hint": "Click to continue"
       },
-      "speakerNotes": "Five things, one line of why each; the glosses arrive on the first click. One, build as you speak is old; what is new is its price, and the essential work is still ours. Two, orchestration needs parts that share a reference pitch: medicine runs on many systems, and composability is what lets them play together. Three, the viewer is one client of the tiles: research needs pixels, not pictures, read where they are. Four, a standard is small enough to implement completely; TIFF and MCP against a declarative agreement. Five, open code needs open governance, and published code is the new publication. The last click is the ask: one workflow you will buy or build next year, six lines written before the brochure, and the question who can fork it. This slide stays up for the questions.\n\nLAST → Sources are behind this slide; questions on the one after.  [sources]",
+      "speakerNotes": "Five things, one line of why each; the glosses arrive on the first click. One, build as you speak is old; what is new is its price, and the essential work is still ours. Two, orchestration needs parts that share a reference pitch, and no conductor can supply it afterwards. Three, the image is not the bottleneck; the operations around it are. Four, a standard is small enough to implement completely, and to test. Five, an open base is a marketplace, and it needs open governance. The last click is the ask, and it has two halves. Industry: publish your interface, build to the shared one, price by the case. Laboratories: write the six lines into every contract. And all of us: govern the base together. This slide stays up for the questions.\n\nLAST → Sources are behind this slide; questions on the one after.  [sources]",
       "takeaway": {
-        "text": "Build as you speak is old and now cheap; parts must share a pitch; the viewer is one client of the tiles; standards must be small; open code needs open governance.",
-        "comment": "The five claims are the five sections of the talk: the trajectory from Bush to AI coding; the city of systems and the reference pitch; pixels, not pictures; small containers against a declarative agreement; and the open ecosystem, its governance and its construction method. Every number on the board is sourced on the next slide."
+        "text": "Build as you speak is old and now cheap; parts must share a pitch; the image is not the bottleneck; standards must be small; an open base is a marketplace.",
+        "comment": "The five claims are the five sections of the talk: the trajectory from Bush to AI coding; the reference pitch; the image in the life of a slide; small standards against a declarative agreement; and the open ecosystem, its market, its governance and its construction method. Every number on the board is sourced on the next slide."
       }
     },
     {
@@ -2438,7 +2632,7 @@
           {
             "label": "Repository audit",
             "detail": "Eleven decks and 124 visualizations read for what could be reused and what the field had already seen.",
-            "count": "6 visualizations reused"
+            "count": "9 visualizations reused"
           },
           {
             "label": "Source verification",
@@ -2448,12 +2642,12 @@
           {
             "label": "Visualization specs",
             "detail": "One specification per figure: argument, data, encoding, steps, acceptance.",
-            "count": "9 new"
+            "count": "17 new"
           },
           {
             "label": "Build",
             "detail": "One JSON file and one block of D3; every word and number arriving through configuration.",
-            "count": "24 slides"
+            "count": "33 slides"
           },
           {
             "label": "Tests",
@@ -2463,10 +2657,10 @@
         ],
         "loopLabel": "a question from the room re-enters at step one",
         "build": {
-          "slides": 24,
-          "vizzes": 9,
+          "slides": 33,
+          "vizzes": 17,
           "references": "48 checked",
-          "date": "29 Oct 2026"
+          "date": "5 Dec 2026"
         },
         "caption": "The medium demonstrates the argument: the deck is a JSON document and a visualization library, version-controlled, tested, and editable during the questions."
       },
@@ -2483,7 +2677,7 @@
       "title": "Sources &amp; Further Reading",
       "subtitle": "Every number in this deck resolves to one of these. Verification status is recorded in docs/open_pathology_ecosystem/REFERENCES.md.",
       "bullets": [
-        "<style>\n.reveal .intro-slide ul.fragment-list:has(.sources-scroll){list-style:none !important;padding:0 !important;margin:0 !important;}\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll){padding:0 !important;margin:0 !important;font-size:13px !important;line-height:1.55 !important;}\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll)::before,\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll):before{content:none !important;display:none !important;}\n.sources-scroll{max-height:470px; overflow-y:auto; overflow-x:hidden; padding:18px 26px 18px 22px; background:#fdfcf8; border:1px solid #e0d9c8; border-radius:6px; text-align:left; font-family:'Inter',sans-serif; scrollbar-width:thin; scrollbar-color:#b5a98e #f0eadd;}\n.sources-scroll::-webkit-scrollbar{width:9px;}\n.sources-scroll::-webkit-scrollbar-track{background:#f0eadd;}\n.sources-scroll::-webkit-scrollbar-thumb{background:#b5a98e; border-radius:4px;}\n.sources-scroll h4{font-size:11.5px !important; font-weight:700 !important; color:#1B3A5C; text-transform:uppercase; letter-spacing:1.7px; margin:20px 0 8px 0 !important; padding-bottom:4px; border-bottom:1px solid #d6cfbf;}\n.sources-scroll h4:first-child{margin-top:0 !important;}\n.sources-scroll p{font-size:12.5px !important; font-weight:400 !important; line-height:1.55 !important; margin:0 0 8px 0 !important; padding:0 0 0 18px !important; text-indent:-18px; color:#3a3024 !important;}\n.sources-scroll a{color:#0e6e8c; text-decoration:none; border-bottom:1px dotted rgba(14,110,140,0.5);}\n.sources-scroll a:hover{background:rgba(14,110,140,0.07); border-bottom-color:#0e6e8c;}\n.sources-scroll em{font-style:italic;}\n.sources-scroll .scroll-hint{display:block; text-align:right; font-size:10.5px; color:#6b5c48; font-style:italic; margin-bottom:10px; letter-spacing:0.4px; opacity:0.78;}\n.sources-scroll .annot{color:#6b5c48; font-style:italic; font-size:12px;}\n</style><div class=\"sources-scroll\"><span class=\"scroll-hint\">↓ scroll within this list for the full bibliography</span><h4>What changed, and what did not</h4>\n  <p><a href=\"https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/\" target=\"_blank\">Bush V. As We May Think</a>. <em>The Atlantic</em>, July 1945.</p>\n  <p><a href=\"https://doi.org/10.1109/MC.1987.1663532\" target=\"_blank\">Brooks FP Jr. No Silver Bullet: Essence and Accidents of Software Engineering</a>. <em>IEEE Computer</em> 1987;20(4):10–19 (first presented at IFIP 1986). <span class=\"annot\">Accidental against essential complexity.</span></p>\n  <p>Martin J. <em>Rapid Application Development</em>. Macmillan, 1991.</p>\n  <p><a href=\"https://agilemanifesto.org/\" target=\"_blank\">Beck K, et al. Manifesto for Agile Software Development</a>. 2001.</p>\n  <p><a href=\"https://www.devclass.com/ai-ml/2025/01/08/coding-help-on-stackoverflow-dives-as-ai-assistants-rise/1625075\" target=\"_blank\">Coding help on Stack Overflow dives as AI assistants rise</a>. DevClass, 8 January 2025. <span class=\"annot\">New questions down 75% from the 2017 peak, December 2024.</span></p>\n  <p><a href=\"https://www.anthropic.com/news/model-context-protocol\" target=\"_blank\">Anthropic. Introducing the Model Context Protocol</a>. 25 November 2024. · <a href=\"https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data/\" target=\"_blank\">OpenAI adopts MCP</a>, TechCrunch, 26 March 2025. · <a href=\"https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation\" target=\"_blank\">Linux Foundation announces the Agentic AI Foundation</a>, 9 December 2025. <span class=\"annot\">More than 10,000 published MCP servers.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/41037268/\" target=\"_blank\">Olson KD, Meeker D, Troup M, et al. Use of Ambient AI Scribes to Reduce Administrative Burden and Professional Burnout</a>. <em>JAMA Netw Open</em> 2025;8(10):e2534976. <span class=\"annot\">263 clinicians, 6 health systems; burnout 51.9% → 38.8% after 30 days; pre/post, no control group.</span></p>\n  <h4>Pixels, containers and small standards</h4>\n  <p><a href=\"https://arxiv.org/abs/2303.10473\" target=\"_blank\">Clunie DA, Flanders A, Taylor A, et al. Report of the Medical Image De-Identification (MIDI) Task Group: Best Practices and Recommendations</a>. NCI, 2023. <span class=\"annot\">“Of a specimen rather than the patient”; identifiers in filenames, label images and pen marks.</span></p>\n  <p><a href=\"https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html\" target=\"_blank\">HHS. Guidance regarding methods for de-identification of protected health information (Safe Harbor)</a>. <span class=\"annot\">Dates related to an individual are identifiers; morphology is not listed.</span></p>\n  <p><a href=\"https://aws.amazon.com/s3/pricing/\" target=\"_blank\">Amazon S3 pricing</a>. <span class=\"annot\">S3 Standard, US East: $0.005 per 1,000 PUT and $0.0004 per 1,000 GET requests.</span></p>\n  <p><a href=\"https://www.loc.gov/preservation/resources/rfs/stillimg.html\" target=\"_blank\">Library of Congress. Recommended Formats Statement: still image works</a>. 2025–2026.</p>\n  <p><a href=\"https://www.w3.org/Style/CSS/current-work\" target=\"_blank\">W3C. CSS: current work and how to participate</a>. <span class=\"annot\">CSS developed as separate modules, each with its own status and tests.</span></p>\n  <h4>Open governance</h4>\n  <p><a href=\"https://www.apache.org/foundation/\" target=\"_blank\">The Apache Software Foundation</a> · <a href=\"https://www.linuxfoundation.org/\" target=\"_blank\">The Linux Foundation</a> · <a href=\"https://www.ohdsi.org/\" target=\"_blank\">OHDSI</a>.</p>\n  <h4>The exchange in the Journal of Pathology Informatics</h4>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40979690/\" target=\"_blank\">Gershkovich P. Wearing a fur coat in the summertime: should digital pathology redefine medical imaging? <em>J Pathol Inform</em> 2025;18:100450.</a> <span class=\"annot\">The article; Figure 2 is the ancestor of the coupled-clocks slide.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40933626/\" target=\"_blank\">Clunie DA. Raining on the WSI interoperability parade – incorrect assertions with respect to DICOM and fur coats in the summertime. <em>J Pathol Inform</em> 2025;19:100511.</a> <span class=\"annot\">“Plug-and-play”, conformance statements, security not embedded in the standard, annotations kept separate, the boundary not the internals.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2025.100510\" target=\"_blank\">Gershkovich P. Digital pathology standards: a response to WG-26. <em>J Pathol Inform</em> 2025;19:100510.</a> <span class=\"annot\">“Delivered within weeks”: positive controls beside immunostains, the de-identification pipeline, slide sets for validation and tumour boards; the Connectathon’s scope statement.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/41244596/\" target=\"_blank\">Yousif M, Napora B, Groth J, Philbrick K, Zerbe N, Clunie D, Balis UGJ, for DICOM Working Group 26. Maintaining and broadening DICOM adoption in digital pathology: a response to “wearing a fur coat in the summertime”. <em>J Pathol Inform</em> 2025;19:100517.</a> <span class=\"annot\">Self-contained datasets; Michigan Medicine and Endeavor Health; the endorsing members.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2025.100516\" target=\"_blank\">Pantanowitz L, Parwani A. The path forward: evolving standards for a smarter digital pathology ecosystem. <em>J Pathol Inform</em> 2025;19:100516.</a> <span class=\"annot\">The editors-in-chief on the three letters.</span></p>\n  <h4>Publish or perish, and Goodhart’s law</h4>\n  <p><a href=\"https://doi.org/10.5281/zenodo.24606768\" target=\"_blank\">Gershkovich P. WBC ΔΣ (tessera): a keyboard-driven manual differential counter</a>. Zenodo. doi:10.5281/zenodo.24606768. <span class=\"annot\">Software, archived per release; v2.24.1 is 10.5281/zenodo.24606769.</span></p>\n  <p><a href=\"https://www.leidenmadtrics.nl/articles/origin-and-evolution-of-the-publish-or-perish-phenomenon\" target=\"_blank\">Moskovkin VM. Origin and evolution of the “publish or perish” phenomenon. Leiden Madtrics (CWTS), 4 June 2024.</a> <span class=\"annot\">Davis 1904 via Bowman, Geographical Review 1934; Speight 1934; Case 1927–28; Fortnightly Review 1939; Wilson 1942; Burckhardt as reported by Kaegi 1973, original not located.</span></p>\n  <p><a href=\"https://doi.org/10.1017/S1062798700002660\" target=\"_blank\">Strathern M. ‘Improving ratings’: audit in the British University system. <em>European Review</em> 1997;5(3):305–321.</a> <span class=\"annot\">“When a measure becomes a target, it ceases to be a good measure.”</span></p>\n  <p>Goodhart CAE. Problems of monetary management: the U.K. experience. <em>Papers in Monetary Economics</em>, Reserve Bank of Australia, 1975.</p>\n  <h4>The standard, measured</h4>\n  <p><a href=\"https://www.dicomstandard.org/current\" target=\"_blank\">DICOM PS3 2026d, current edition. NEMA.</a> <span class=\"annot\">Page counts measured 29 Oct 2026 from the PDFs at dicom.nema.org/medical/dicom/current/output/pdf/ (parts 1–22; 9 and 13 retired): 7,944 pages in 20 parts.</span></p>\n  <p><a href=\"https://www.dicomstandard.org/News-dir/ftsup/index.html\" target=\"_blank\">DICOM final-text supplements.</a> <span class=\"annot\">248 distinct supplements listed, numbered to 258 (29 Oct 2026); Supplement 145 (whole slide microscopy, 2010) and 222 (bulk annotations, 2021).</span></p>\n  <p><a href=\"https://www.dicomstandard.org/using/dicomweb\" target=\"_blank\">DICOMweb: QIDO-RS, WADO-RS, STOW-RS, UPS-RS.</a></p>\n  <p><a href=\"https://download.osgeo.org/libtiff/doc/TIFF6.pdf\" target=\"_blank\">TIFF Revision 6.0. Adobe, 1992.</a> <span class=\"annot\">121 pages.</span></p>\n  <p><a href=\"https://www.rfc-editor.org/rfc/rfc8259.txt\" target=\"_blank\">Bray T. The JavaScript Object Notation (JSON) Data Interchange Format. RFC 8259, 2017.</a> <span class=\"annot\">16 pages.</span></p>\n  <p><a href=\"https://www.rfc-editor.org/rfc/rfc7946.txt\" target=\"_blank\">Butler H et al. The GeoJSON Format. RFC 7946, 2016.</a> <span class=\"annot\">28 pages.</span></p>\n  <p><a href=\"https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA_Rev1-4_TI_2026-03-06.pdf\" target=\"_blank\">IHE PaLM Technical Committee with DICOM WG-26. Digital Pathology Workflow – Image Acquisition (DPIA), Rev. 1.4, Trial Implementation, 6 March 2026.</a> <span class=\"annot\">78 pages; OML^O33 / ORL^O34 HL7 v2 messages; actors Acquisition Manager, Acquisition Modality, Image Manager/Archive, Image Display.</span></p>\n  <h4>What the standard tested, and how far it has been adopted</h4>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/42183391/\" target=\"_blank\">Clunie DA, Napora B, Groth J, et al. Report on the 2025 DICOM WSI Connectathon. <em>J Pathol Inform</em> 2026;21:100657.</a> <span class=\"annot\">32 implementers (2 AP-LIS, 9 scanners, 7 archives, 15 viewers, 8 evidence creators); virtual, four months; connections unencrypted and unauthenticated by design; only ultimate success or failure recorded; viewers self-certified; 13 of 32 conformance statements; security, display quality and ICC correctness not tested.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2026.100658\" target=\"_blank\">Cornish TC, Dayal S, Ferber D, Chiweshe J, Monroe R. The evolving role of DICOM in digital pathology. <em>J Pathol Inform</em> 2026;21:100658.</a> <span class=\"annot\">Table 2: worklist implementation “inconsistent and partial”; one FDA-cleared DICOM-native scanner to date; a 2024 European survey with 11% routine DICOM use. Four authors are Leica employees; the processing charge was paid by Leica.</span></p>\n  <p><a href=\"https://hitconsultant.net/2026/02/27/klas-report-digital-pathology-2026-ims-scanners-ai-adoption/\" target=\"_blank\">HIT Consultant. KLAS report: digital pathology 2026. 27 Feb 2026.</a> <span class=\"annot\">Fewer than 15% of US healthcare organizations have selected a digital pathology vendor.</span></p>\n  <h4>Interoperability and composability, from outside pathology</h4>\n  <p><a href=\"https://www.mscoe.org/content/uploads/2017/12/Tolk-Muguira-The-Levels-of-Conceptual-Interoperability-Models.pdf\" target=\"_blank\">Tolk A, Muguira JA. The Levels of Conceptual Interoperability Model. Fall Simulation Interoperability Workshop, Orlando, September 2003 (03F-SIW-007), with the 2004 annex.</a> <span class=\"annot\">“Meaningful interoperability on the implementation level requires composability on the conceptual level”; “we cannot fix conceptual problems with implementation-driven solutions.”</span></p>\n  <p><a href=\"https://digitalcommons.odu.edu/msve_fac_pubs/27\" target=\"_blank\">Tolk A, Diallo SY, Turnitsa CD. Applying the Levels of Conceptual Interoperability Model in support of integratability, interoperability, and composability for system-of-systems engineering. <em>J Systemics, Cybernetics and Informatics</em> 2007;5(5):65–74.</a> <span class=\"annot\">Technical, syntactic, semantic, pragmatic, dynamic, conceptual.</span></p>\n  <p><a href=\"https://www.healthcareitnews.com/news/himss-writes-new-definition-interoperability\" target=\"_blank\">HIMSS definition of interoperability and its four levels (2019), as reported by Healthcare IT News.</a> <span class=\"annot\">Foundational, structural, semantic, organizational.</span></p>\n  <p>McIlroy MD, Pinson EN, Tague BA. UNIX Time-Sharing System: Foreword. <em>Bell System Technical Journal</em> 1978;57(6):1899–1904. <span class=\"annot\">“Expect the output of every program to become the input to another, as yet unknown, program.” Quoted from secondary sources; the original issue was not fetched.</span></p>\n  <p><a href=\"https://spec.openapis.org/oas/v3.1.0\" target=\"_blank\">OpenAPI Initiative. OpenAPI Specification v3.1.0</a>. 15 February 2021. <span class=\"annot\">The machine-readable contract behind “every function a user can do, a program can do.”</span></p>\n  <p><a href=\"https://www.iso.org/standard/3601.html\" target=\"_blank\">ISO 16:1975. Acoustics — Standard tuning frequency (Standard musical pitch)</a>. <span class=\"annot\">Fixes the A in the treble stave at 440 Hz: the model of a small, exact standard every part implements completely.</span></p>\n  <p><a href=\"https://en.wikipedia.org/wiki/A440_(pitch_standard)\" target=\"_blank\">A440 (pitch standard)</a>. Wikipedia. <span class=\"annot\">Bernstein’s 442 with the New York Philharmonic; baroque pitch 415 Hz, classical 427–430 Hz, Chorton 466 Hz.</span></p>\n  <p><a href=\"https://ru.wikisource.org/wiki/Квартет_(Крылов)\" target=\"_blank\">Krylov IA. Квартет (The Quartet)</a>. 1811. Wikisource. <span class=\"annot\">“And you, my friends, however you sit, you are still not fit to be musicians.” Translation in the deck.</span></p>\n  <p><a href=\"https://mitpress.mit.edu/9780262024662/design-rules/\" target=\"_blank\">Baldwin CY, Clark KB. Design Rules, Volume 1: The Power of Modularity. MIT Press, 2000.</a> <span class=\"annot\">Modularization and the six operators: splitting, substituting, augmenting, excluding, inverting, porting.</span></p>\n  <p><a href=\"https://csrc.nist.gov/pubs/sp/800/207/final\" target=\"_blank\">Rose S, Borchert O, Mitchell S, Connelly S. Zero Trust Architecture. NIST SP 800-207, 2020.</a></p>\n  <p><a href=\"https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final\" target=\"_blank\">Joint Task Force. Security and Privacy Controls for Information Systems and Organizations. NIST SP 800-53 rev. 5.</a> <span class=\"annot\">Overlays.</span></p>\n  <h4>The ecosystem, as built</h4>\n  <p><a href=\"https://github.com/OpenPathologyFoundation\" target=\"_blank\">Open Pathology Foundation on GitHub.</a> <span class=\"annot\">“The boundary we want: tiles, not files.” Repositories starling, pelican, willet, tessera, synthea-path, lis-atlas.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/starling\" target=\"_blank\">Starling — Open Pathology Platform.</a> <span class=\"annot\">Orchestrator, authentication and audit service, tile server, viewer and session service under one origin; the LIS stays the system of record.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/pelican\" target=\"_blank\">Pelican — Pathology Explorer for Large Images.</a> <span class=\"annot\">FastAPI tile server and viewer on a fork of Kitware’s Large Image; SVS, NDPI, OME-TIFF, DICOM.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/willet\" target=\"_blank\">Willet — report authoring module.</a> <span class=\"annot\">Mount props, event bus, postMessage bridge; runs without the platform.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/tessera\" target=\"_blank\">WBC ΔΣ — manual differential counter (tessera).</a> <span class=\"annot\">README generated facts at v2.24.0: 1,172 tests, 71 URS, 207 SRS, 56 hazards, 803 verification cases, 100% traceability; DHF per 21 CFR 820 and IEC 62304.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/tessera/blob/main/QMS/DHF/DCR/DCR-004-Verification-Integrity-Remediation.md\" target=\"_blank\">DCR-004: Verification Integrity Remediation, 4 Aug 2026.</a> <span class=\"annot\">Passing tests, none executing the application; fourteen defects. The baseline count is 156, measured at commit 52e2a4c (DRIFT-LOG incident 53); DCR-004’s 379 is a dated record.</span></p>\n  <p><a href=\"https://medicine.yale.edu/news-article/yale-pathology-develops-ai-tool-that-checks-records-to-ensure-accuracy/\" target=\"_blank\">Corcoran TP. Yale Pathology develops AI tool that checks records to ensure accuracy. Yale School of Medicine, 23 Oct 2025.</a> <span class=\"annot\">Dialogue: about three months to create, about six more to make usable.</span></p>\n  <p><a href=\"https://medicine.yale.edu/cancer/news-article/yale-pathology-using-ai-platform-to-support-prostate-cancer-diagnoses/\" target=\"_blank\">Yale Cancer Center. Yale Pathology using AI platform to support prostate cancer diagnoses. 14 Aug 2026.</a> <span class=\"annot\">Paige Prostate as a quality check; a bridge built by the informatics team.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/39838842/\" target=\"_blank\">Gibson JA, Mutnick N, Gershkovich P, Sinard J. Software solution for integration of frozen section quality assurance into daily practice. <em>Am J Clin Pathol</em> 2025;163(5):794–802.</a> <span class=\"annot\">70 to 8 days; 35% to 75%; the acknowledgment step in FSLink.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/26262515/\" target=\"_blank\">Gershkovich P, Sinard JH. Customizing laboratory information systems: closing the functionality gap. <em>Adv Anat Pathol</em> 2015;22(5):323–330.</a></p>\n  <h4>The market</h4>\n  <p><a href=\"https://investors.tempus.com/news-releases/news-release-details/tempus-launches-open-source-digital-pathology-consortium-names\" target=\"_blank\">Tempus launches open-source digital pathology consortium, names Yale New Haven Health and leading cancer center as founding members. 3 June 2026.</a></p>\n  <p><a href=\"https://www.roche.com/media/releases/med-cor-2026-05-07\" target=\"_blank\">Roche. Roche to acquire PathAI. Media release, 7 May 2026.</a> <span class=\"annot\">$750M upfront; closing expected in the second half of 2026.</span></p>\n  <p><a href=\"https://www.tempus.com/news/pr/tempus-announces-the-acquisition-of-paige/\" target=\"_blank\">Tempus announces the acquisition of Paige. 22 Aug 2025.</a> <span class=\"annot\">$81.25 million, predominantly in stock.</span></p>\n  <h4>The congress</h4>\n  <p><a href=\"https://global-engage.com/wp-content/uploads/2026/06/DP-and-AI-Congress-London-2026-Agenda.pdf\" target=\"_blank\">13th Digital Pathology &amp; AI Congress: Europe — agenda. Global Engage, London, 9–10 December 2026.</a> <span class=\"annot\">Day 1, 2:50 pm, Track 1: Challenges with Implementation, Workflow, and Standardisation.</span></p>\n</div>"
+        "<style>\n.reveal .intro-slide ul.fragment-list:has(.sources-scroll){list-style:none !important;padding:0 !important;margin:0 !important;}\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll){padding:0 !important;margin:0 !important;font-size:13px !important;line-height:1.55 !important;}\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll)::before,\n.reveal .intro-slide ul.fragment-list > li:has(.sources-scroll):before{content:none !important;display:none !important;}\n.sources-scroll{max-height:470px; overflow-y:auto; overflow-x:hidden; padding:18px 26px 18px 22px; background:#fdfcf8; border:1px solid #e0d9c8; border-radius:6px; text-align:left; font-family:'Inter',sans-serif; scrollbar-width:thin; scrollbar-color:#b5a98e #f0eadd;}\n.sources-scroll::-webkit-scrollbar{width:9px;}\n.sources-scroll::-webkit-scrollbar-track{background:#f0eadd;}\n.sources-scroll::-webkit-scrollbar-thumb{background:#b5a98e; border-radius:4px;}\n.sources-scroll h4{font-size:11.5px !important; font-weight:700 !important; color:#1B3A5C; text-transform:uppercase; letter-spacing:1.7px; margin:20px 0 8px 0 !important; padding-bottom:4px; border-bottom:1px solid #d6cfbf;}\n.sources-scroll h4:first-child{margin-top:0 !important;}\n.sources-scroll p{font-size:12.5px !important; font-weight:400 !important; line-height:1.55 !important; margin:0 0 8px 0 !important; padding:0 0 0 18px !important; text-indent:-18px; color:#3a3024 !important;}\n.sources-scroll a{color:#0e6e8c; text-decoration:none; border-bottom:1px dotted rgba(14,110,140,0.5);}\n.sources-scroll a:hover{background:rgba(14,110,140,0.07); border-bottom-color:#0e6e8c;}\n.sources-scroll em{font-style:italic;}\n.sources-scroll .scroll-hint{display:block; text-align:right; font-size:10.5px; color:#6b5c48; font-style:italic; margin-bottom:10px; letter-spacing:0.4px; opacity:0.78;}\n.sources-scroll .annot{color:#6b5c48; font-style:italic; font-size:12px;}\n</style><div class=\"sources-scroll\"><span class=\"scroll-hint\">↓ scroll within this list for the full bibliography</span><h4>What changed, and what did not</h4>\n  <p><a href=\"https://www.theatlantic.com/magazine/archive/1945/07/as-we-may-think/303881/\" target=\"_blank\">Bush V. As We May Think</a>. <em>The Atlantic</em>, July 1945.</p>\n  <p><a href=\"https://doi.org/10.1109/MC.1987.1663532\" target=\"_blank\">Brooks FP Jr. No Silver Bullet: Essence and Accidents of Software Engineering</a>. <em>IEEE Computer</em> 1987;20(4):10–19 (first presented at IFIP 1986). <span class=\"annot\">Accidental against essential complexity.</span></p>\n  <p>Martin J. <em>Rapid Application Development</em>. Macmillan, 1991.</p>\n  <p><a href=\"https://agilemanifesto.org/\" target=\"_blank\">Beck K, et al. Manifesto for Agile Software Development</a>. 2001.</p>\n  <p><a href=\"https://www.devclass.com/ai-ml/2025/01/08/coding-help-on-stackoverflow-dives-as-ai-assistants-rise/1625075\" target=\"_blank\">Coding help on Stack Overflow dives as AI assistants rise</a>. DevClass, 8 January 2025. <span class=\"annot\">New questions down 75% from the 2017 peak, December 2024.</span></p>\n  <p><a href=\"https://www.anthropic.com/news/model-context-protocol\" target=\"_blank\">Anthropic. Introducing the Model Context Protocol</a>. 25 November 2024. · <a href=\"https://techcrunch.com/2025/03/26/openai-adopts-rival-anthropics-standard-for-connecting-ai-models-to-data/\" target=\"_blank\">OpenAI adopts MCP</a>, TechCrunch, 26 March 2025. · <a href=\"https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation\" target=\"_blank\">Linux Foundation announces the Agentic AI Foundation</a>, 9 December 2025. <span class=\"annot\">More than 10,000 published MCP servers.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/41037268/\" target=\"_blank\">Olson KD, Meeker D, Troup M, et al. Use of Ambient AI Scribes to Reduce Administrative Burden and Professional Burnout</a>. <em>JAMA Netw Open</em> 2025;8(10):e2534976. <span class=\"annot\">263 clinicians, 6 health systems; burnout 51.9% → 38.8% after 30 days; pre/post, no control group.</span></p>\n  <h4>Pixels, containers and small standards</h4>\n  <p><a href=\"https://arxiv.org/abs/2303.10473\" target=\"_blank\">Clunie DA, Flanders A, Taylor A, et al. Report of the Medical Image De-Identification (MIDI) Task Group: Best Practices and Recommendations</a>. NCI, 2023. <span class=\"annot\">“Of a specimen rather than the patient”; identifiers in filenames, label images and pen marks.</span></p>\n  <p><a href=\"https://www.hhs.gov/hipaa/for-professionals/special-topics/de-identification/index.html\" target=\"_blank\">HHS. Guidance regarding methods for de-identification of protected health information (Safe Harbor)</a>. <span class=\"annot\">Dates related to an individual are identifiers; morphology is not listed.</span></p>\n  <p><a href=\"https://aws.amazon.com/s3/pricing/\" target=\"_blank\">Amazon S3 pricing</a>. <span class=\"annot\">S3 Standard, US East: $0.005 per 1,000 PUT and $0.0004 per 1,000 GET requests.</span></p>\n  <p><a href=\"https://www.loc.gov/preservation/resources/rfs/stillimg.html\" target=\"_blank\">Library of Congress. Recommended Formats Statement: still image works</a>. 2025–2026.</p>\n  <p><a href=\"https://www.w3.org/Style/CSS/current-work\" target=\"_blank\">W3C. CSS: current work and how to participate</a>. <span class=\"annot\">CSS developed as separate modules, each with its own status and tests.</span></p>\n  <h4>Open governance</h4>\n  <p><a href=\"https://www.apache.org/foundation/\" target=\"_blank\">The Apache Software Foundation</a> · <a href=\"https://www.linuxfoundation.org/\" target=\"_blank\">The Linux Foundation</a> · <a href=\"https://www.ohdsi.org/\" target=\"_blank\">OHDSI</a>.</p>\n  <h4>The exchange in the Journal of Pathology Informatics</h4>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40979690/\" target=\"_blank\">Gershkovich P. Wearing a fur coat in the summertime: should digital pathology redefine medical imaging? <em>J Pathol Inform</em> 2025;18:100450.</a> <span class=\"annot\">The article; Figure 2 is the ancestor of the coupled-clocks slide.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/40933626/\" target=\"_blank\">Clunie DA. Raining on the WSI interoperability parade – incorrect assertions with respect to DICOM and fur coats in the summertime. <em>J Pathol Inform</em> 2025;19:100511.</a> <span class=\"annot\">“Plug-and-play”, conformance statements, security not embedded in the standard, annotations kept separate, the boundary not the internals.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2025.100510\" target=\"_blank\">Gershkovich P. Digital pathology standards: a response to WG-26. <em>J Pathol Inform</em> 2025;19:100510.</a> <span class=\"annot\">“Delivered within weeks”: positive controls beside immunostains, the de-identification pipeline, slide sets for validation and tumour boards; the Connectathon’s scope statement.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/41244596/\" target=\"_blank\">Yousif M, Napora B, Groth J, Philbrick K, Zerbe N, Clunie D, Balis UGJ, for DICOM Working Group 26. Maintaining and broadening DICOM adoption in digital pathology: a response to “wearing a fur coat in the summertime”. <em>J Pathol Inform</em> 2025;19:100517.</a> <span class=\"annot\">Self-contained datasets; Michigan Medicine and Endeavor Health; the endorsing members.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2025.100516\" target=\"_blank\">Pantanowitz L, Parwani A. The path forward: evolving standards for a smarter digital pathology ecosystem. <em>J Pathol Inform</em> 2025;19:100516.</a> <span class=\"annot\">The editors-in-chief on the three letters.</span></p>\n  <h4>Publish or perish, and Goodhart’s law</h4>\n  <p><a href=\"https://doi.org/10.5281/zenodo.24606768\" target=\"_blank\">Gershkovich P. WBC ΔΣ (tessera): a keyboard-driven manual differential counter</a>. Zenodo. doi:10.5281/zenodo.24606768. <span class=\"annot\">Software, archived per release; v2.24.1 is 10.5281/zenodo.24606769.</span></p>\n  <p><a href=\"https://www.leidenmadtrics.nl/articles/origin-and-evolution-of-the-publish-or-perish-phenomenon\" target=\"_blank\">Moskovkin VM. Origin and evolution of the “publish or perish” phenomenon. Leiden Madtrics (CWTS), 4 June 2024.</a> <span class=\"annot\">Davis 1904 via Bowman, Geographical Review 1934; Speight 1934; Case 1927–28; Fortnightly Review 1939; Wilson 1942; Burckhardt as reported by Kaegi 1973, original not located.</span></p>\n  <p><a href=\"https://doi.org/10.1017/S1062798700002660\" target=\"_blank\">Strathern M. ‘Improving ratings’: audit in the British University system. <em>European Review</em> 1997;5(3):305–321.</a> <span class=\"annot\">“When a measure becomes a target, it ceases to be a good measure.”</span></p>\n  <p>Goodhart CAE. Problems of monetary management: the U.K. experience. <em>Papers in Monetary Economics</em>, Reserve Bank of Australia, 1975.</p>\n  <h4>The standard, measured</h4>\n  <p><a href=\"https://www.dicomstandard.org/current\" target=\"_blank\">DICOM PS3 2026d, current edition. NEMA.</a> <span class=\"annot\">Page counts measured 29 Oct 2026 from the PDFs at dicom.nema.org/medical/dicom/current/output/pdf/ (parts 1–22; 9 and 13 retired): 7,944 pages in 20 parts.</span></p>\n  <p><a href=\"https://www.dicomstandard.org/News-dir/ftsup/index.html\" target=\"_blank\">DICOM final-text supplements.</a> <span class=\"annot\">248 distinct supplements listed, numbered to 258 (29 Oct 2026); Supplement 145 (whole slide microscopy, 2010) and 222 (bulk annotations, 2021).</span></p>\n  <p><a href=\"https://www.dicomstandard.org/using/dicomweb\" target=\"_blank\">DICOMweb: QIDO-RS, WADO-RS, STOW-RS, UPS-RS.</a></p>\n  <p><a href=\"https://download.osgeo.org/libtiff/doc/TIFF6.pdf\" target=\"_blank\">TIFF Revision 6.0. Adobe, 1992.</a> <span class=\"annot\">121 pages.</span></p>\n  <p><a href=\"https://www.rfc-editor.org/rfc/rfc8259.txt\" target=\"_blank\">Bray T. The JavaScript Object Notation (JSON) Data Interchange Format. RFC 8259, 2017.</a> <span class=\"annot\">16 pages.</span></p>\n  <p><a href=\"https://www.rfc-editor.org/rfc/rfc7946.txt\" target=\"_blank\">Butler H et al. The GeoJSON Format. RFC 7946, 2016.</a> <span class=\"annot\">28 pages.</span></p>\n  <p><a href=\"https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA_Rev1-4_TI_2026-03-06.pdf\" target=\"_blank\">IHE PaLM Technical Committee with DICOM WG-26. Digital Pathology Workflow – Image Acquisition (DPIA), Rev. 1.4, Trial Implementation, 6 March 2026.</a> <span class=\"annot\">78 pages; OML^O33 / ORL^O34 HL7 v2 messages; actors Acquisition Manager, Acquisition Modality, Image Manager/Archive, Image Display.</span></p>\n  <h4>What the standard tested, and how far it has been adopted</h4>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/42183391/\" target=\"_blank\">Clunie DA, Napora B, Groth J, et al. Report on the 2025 DICOM WSI Connectathon. <em>J Pathol Inform</em> 2026;21:100657.</a> <span class=\"annot\">32 implementers (2 AP-LIS, 9 scanners, 7 archives, 15 viewers, 8 evidence creators); virtual, four months; connections unencrypted and unauthenticated by design; only ultimate success or failure recorded; viewers self-certified; 13 of 32 conformance statements; security, display quality and ICC correctness not tested.</span></p>\n  <p><a href=\"https://doi.org/10.1016/j.jpi.2026.100658\" target=\"_blank\">Cornish TC, Dayal S, Ferber D, Chiweshe J, Monroe R. The evolving role of DICOM in digital pathology. <em>J Pathol Inform</em> 2026;21:100658.</a> <span class=\"annot\">Table 2: worklist implementation “inconsistent and partial”; one FDA-cleared DICOM-native scanner to date; a 2024 European survey with 11% routine DICOM use. Four authors are Leica employees; the processing charge was paid by Leica.</span></p>\n  <p><a href=\"https://www.ihe.net/uploadedFiles/Documents/PaLM/IHE_PaLM_Suppl_DPIA.pdf\" target=\"_blank\">IHE Pathology and Laboratory Medicine Technical Committee, with DICOM WG-26. Digital Pathology Workflow – Image Acquisition (DPIA). Technical Framework Supplement, revision 1.5, trial implementation, 19 Nov 2026.</a> <span class=\"annot\">Scope: acquisition, storage, access for visualization; a new identifier for each additional scan; quality-control modelling outside the current profile.</span></p>\n  <p><a href=\"https://hitconsultant.net/2026/02/27/klas-report-digital-pathology-2026-ims-scanners-ai-adoption/\" target=\"_blank\">HIT Consultant. KLAS report: digital pathology 2026. 27 Feb 2026.</a> <span class=\"annot\">Fewer than 15% of US healthcare organizations have selected a digital pathology vendor.</span></p>\n  <h4>Interoperability and composability, from outside pathology</h4>\n  <p><a href=\"https://www.mscoe.org/content/uploads/2017/12/Tolk-Muguira-The-Levels-of-Conceptual-Interoperability-Models.pdf\" target=\"_blank\">Tolk A, Muguira JA. The Levels of Conceptual Interoperability Model. Fall Simulation Interoperability Workshop, Orlando, September 2003 (03F-SIW-007), with the 2004 annex.</a> <span class=\"annot\">“Meaningful interoperability on the implementation level requires composability on the conceptual level”; “we cannot fix conceptual problems with implementation-driven solutions.”</span></p>\n  <p><a href=\"https://digitalcommons.odu.edu/msve_fac_pubs/27\" target=\"_blank\">Tolk A, Diallo SY, Turnitsa CD. Applying the Levels of Conceptual Interoperability Model in support of integratability, interoperability, and composability for system-of-systems engineering. <em>J Systemics, Cybernetics and Informatics</em> 2007;5(5):65–74.</a> <span class=\"annot\">Technical, syntactic, semantic, pragmatic, dynamic, conceptual.</span></p>\n  <p><a href=\"https://www.healthcareitnews.com/news/himss-writes-new-definition-interoperability\" target=\"_blank\">HIMSS definition of interoperability and its four levels (2019), as reported by Healthcare IT News.</a> <span class=\"annot\">Foundational, structural, semantic, organizational.</span></p>\n  <p>McIlroy MD, Pinson EN, Tague BA. UNIX Time-Sharing System: Foreword. <em>Bell System Technical Journal</em> 1978;57(6):1899–1904. <span class=\"annot\">“Expect the output of every program to become the input to another, as yet unknown, program.” Quoted from secondary sources; the original issue was not fetched.</span></p>\n  <p><a href=\"https://spec.openapis.org/oas/v3.1.0\" target=\"_blank\">OpenAPI Initiative. OpenAPI Specification v3.1.0</a>. 15 February 2021. <span class=\"annot\">The machine-readable contract behind “every function a user can do, a program can do.”</span></p>\n  <p><a href=\"https://www.iso.org/standard/3601.html\" target=\"_blank\">ISO 16:1975. Acoustics — Standard tuning frequency (Standard musical pitch)</a>. <span class=\"annot\">Fixes the A in the treble stave at 440 Hz: the model of a small, exact standard every part implements completely.</span></p>\n  <p><a href=\"https://en.wikipedia.org/wiki/A440_(pitch_standard)\" target=\"_blank\">A440 (pitch standard)</a>. Wikipedia. <span class=\"annot\">Bernstein’s 442 with the New York Philharmonic; baroque pitch 415 Hz, classical 427–430 Hz, Chorton 466 Hz.</span></p>\n  <p><a href=\"https://ru.wikisource.org/wiki/Квартет_(Крылов)\" target=\"_blank\">Krylov IA. Квартет (The Quartet)</a>. 1811. Wikisource. <span class=\"annot\">“And you, my friends, however you sit, you are still not fit to be musicians.” Translation in the deck.</span></p>\n  <p><a href=\"https://ru.wikisource.org/wiki/Левша_(Лесков)\" target=\"_blank\">Leskov NS. Левша (The Tale of Cross-eyed Lefty from Tula and the Steel Flea)</a>. 1881. Wikisource. <span class=\"annot\">The steel flea, shod as a feat of craft, could no longer dance. Paraphrased, not quoted.</span></p>\n  <p><a href=\"https://mitpress.mit.edu/9780262024662/design-rules/\" target=\"_blank\">Baldwin CY, Clark KB. Design Rules, Volume 1: The Power of Modularity. MIT Press, 2000.</a> <span class=\"annot\">Modularization and the six operators: splitting, substituting, augmenting, excluding, inverting, porting.</span></p>\n  <p><a href=\"https://csrc.nist.gov/pubs/sp/800/207/final\" target=\"_blank\">Rose S, Borchert O, Mitchell S, Connelly S. Zero Trust Architecture. NIST SP 800-207, 2020.</a></p>\n  <p><a href=\"https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final\" target=\"_blank\">Joint Task Force. Security and Privacy Controls for Information Systems and Organizations. NIST SP 800-53 rev. 5.</a> <span class=\"annot\">Overlays.</span></p>\n  <h4>The ecosystem, as built</h4>\n  <p><a href=\"https://github.com/OpenPathologyFoundation\" target=\"_blank\">Open Pathology Foundation on GitHub.</a> <span class=\"annot\">“The boundary we want: tiles, not files.” Repositories starling, pelican, willet, tessera, synthea-path, lis-atlas.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/starling\" target=\"_blank\">Starling — Open Pathology Platform.</a> <span class=\"annot\">Orchestrator, authentication and audit service, tile server, viewer and session service under one origin; the LIS stays the system of record.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/pelican\" target=\"_blank\">Pelican — Pathology Explorer for Large Images.</a> <span class=\"annot\">FastAPI tile server and viewer on a fork of Kitware’s Large Image; SVS, NDPI, OME-TIFF, DICOM.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/willet\" target=\"_blank\">Willet — report authoring module.</a> <span class=\"annot\">Mount props, event bus, postMessage bridge; runs without the platform.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/tessera\" target=\"_blank\">WBC ΔΣ — manual differential counter (tessera).</a> <span class=\"annot\">README generated facts at v2.24.0: 1,172 tests, 71 URS, 207 SRS, 56 hazards, 803 verification cases, 100% traceability; DHF per 21 CFR 820 and IEC 62304.</span></p>\n  <p><a href=\"https://github.com/OpenPathologyFoundation/tessera/blob/main/QMS/DHF/DCR/DCR-004-Verification-Integrity-Remediation.md\" target=\"_blank\">DCR-004: Verification Integrity Remediation, 4 Aug 2026.</a> <span class=\"annot\">Passing tests, none executing the application; fourteen defects. The baseline count is 156, measured at commit 52e2a4c (DRIFT-LOG incident 53); DCR-004’s 379 is a dated record.</span></p>\n  <p><a href=\"https://medicine.yale.edu/news-article/yale-pathology-develops-ai-tool-that-checks-records-to-ensure-accuracy/\" target=\"_blank\">Corcoran TP. Yale Pathology develops AI tool that checks records to ensure accuracy. Yale School of Medicine, 23 Oct 2025.</a> <span class=\"annot\">Dialogue: about three months to create, about six more to make usable.</span></p>\n  <p><a href=\"https://medicine.yale.edu/cancer/news-article/yale-pathology-using-ai-platform-to-support-prostate-cancer-diagnoses/\" target=\"_blank\">Yale Cancer Center. Yale Pathology using AI platform to support prostate cancer diagnoses. 14 Aug 2026.</a> <span class=\"annot\">Paige Prostate as a quality check; a bridge built by the informatics team.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/39838842/\" target=\"_blank\">Gibson JA, Mutnick N, Gershkovich P, Sinard J. Software solution for integration of frozen section quality assurance into daily practice. <em>Am J Clin Pathol</em> 2025;163(5):794–802.</a> <span class=\"annot\">70 to 8 days; 35% to 75%; the acknowledgment step in FSLink.</span></p>\n  <p><a href=\"https://pubmed.ncbi.nlm.nih.gov/26262515/\" target=\"_blank\">Gershkovich P, Sinard JH. Customizing laboratory information systems: closing the functionality gap. <em>Adv Anat Pathol</em> 2015;22(5):323–330.</a></p>\n  <h4>The market</h4>\n  <p><a href=\"https://investors.tempus.com/news-releases/news-release-details/tempus-launches-open-source-digital-pathology-consortium-names\" target=\"_blank\">Tempus launches open-source digital pathology consortium, names Yale New Haven Health and leading cancer center as founding members. 3 June 2026.</a></p>\n  <p><a href=\"https://www.roche.com/media/releases/med-cor-2026-05-07\" target=\"_blank\">Roche. Roche to acquire PathAI. Media release, 7 May 2026.</a> <span class=\"annot\">$750M upfront; closing expected in the second half of 2026.</span></p>\n  <p><a href=\"https://www.tempus.com/news/pr/tempus-announces-the-acquisition-of-paige/\" target=\"_blank\">Tempus announces the acquisition of Paige. 22 Aug 2025.</a> <span class=\"annot\">$81.25 million, predominantly in stock.</span></p>\n  <p><a href=\"https://www.cms.gov/files/document/10-chapter10-ncci-medicare-policy-manual-2026-final.pdf\" target=\"_blank\">Centers for Medicare &amp; Medicaid Services. NCCI Policy Manual for Medicare Services, 2026, chapter 10: Pathology/Laboratory Services.</a> <span class=\"annot\">All prostate needle biopsy specimens from one patient: one unit of G0416.</span></p>\n  <p><a href=\"https://www.cap.org/wp-content/uploads/documents/2026-physician-fee-impact-table.pdf\" target=\"_blank\">College of American Pathologists. Medicare Physician Fee Schedule: comparison of 2025 RVUs and final 2026 RVUs. Oct 2025.</a> <span class=\"annot\">G0416: technical $190.72, professional $167.34; later files list the technical component at $189.38.</span></p>\n  <h4>The congress</h4>\n  <p><a href=\"https://global-engage.com/wp-content/uploads/2026/06/DP-and-AI-Congress-London-2026-Agenda.pdf\" target=\"_blank\">13th Digital Pathology &amp; AI Congress: Europe — agenda. Global Engage, London, 9–10 December 2026.</a> <span class=\"annot\">Day 1, 2:50 pm, Track 1: Challenges with Implementation, Workflow, and Standardisation.</span></p>\n</div>"
       ],
       "fragments": false,
       "speakerNotes": "Not read aloud. The registry with verification status is in the repository, docs/open_pathology_ecosystem/REFERENCES.md."
@@ -2502,7 +2696,7 @@
         "label": "Scan to view",
         "caption": "lectures.openpathology.org"
       },
-      "speakerNotes": "The deck and its sources are at the QR code. Open with the question on the slide and wait. If the first question is about DICOM, answer with the agreement band: both sides concede security, annotations and workflow belong outside the envelope; the dispute is where the edge goes. If it is about cost, the three-paths slide is in the appendix. If it is about the consortium, the answer is substitution: the right response to an open viewer is to be able to swap it in."
+      "speakerNotes": "The deck and its sources are at the QR code. Open with the question on the slide and wait. Prepared answers. If the first question is that DICOM solves exchange between institutions and long-term archives: that is its strongest ground, and the answer is three things, not one: stable identifiers, context described in FHIR, and a pixel format the whole computing world reads; DICOM at the boundary is the gateway slide in the appendix. If it is that IHE already has a profile for this: grant it. My objection is to making DICOM a condition of entry, not to the engineering. The Digital Pathology Image Acquisition profile, revision 1.5, trial implementation, 19 November 2026, written with WG-26, identifies the slide, orders the scan, stores it and serves frames, rendered by the server if the viewer lacks the codec. It gives a second scan its own identifier. It also says the full clinical workflow needs other profiles, and that modelling quality control is outside its scope. What it cannot settle is what the second scan means at sign-out, or how long a batch control must stay available to pathologists on other cases; writing an acquisition scenario for every future use leaves us always catching up. So make procurement turn on a demonstration, and treat the format as one engineering choice inside it. If pressed on whether anyone foresaw an intentional second scan: the profile’s closed Issue 9 weighs an option in which a new order for the same glass slide replaces the original one, on the presumption that a second scan is never requested on purpose; its words are “currently there are no known use cases that require this”. Be exact: that is one option in an issue discussion, not the profile’s rule, and Issue 13 does allow further scans after quality control. But the tissue fold is such a use case, and any pathologist would have named it; the use cases were written at the scanner, not at sign-out. If it is ‘what is your nimble standard, and who maintains it?’: a profiled open tiled-TIFF layout, a tile interface, a defined metadata record, FHIR for context, conformance tests anyone can run, and DICOMweb as an optional gateway; maintained in the open by the foundation. If it is about cloud cost: viewing costs about one request per tile in either model; the differences that matter, service pricing, the extra tier, egress and conversion, have to be measured, and that measurement is not published yet. If it is about radiology: the format is not the quarrel; a file is a snapshot from the moment of acquisition, and a question about retention or a merged record needs a catalog joined to the EHR under any format. If it is about the consortium: substitution; the right response to an open viewer is to be able to swap it in."
     }
   ]
 }

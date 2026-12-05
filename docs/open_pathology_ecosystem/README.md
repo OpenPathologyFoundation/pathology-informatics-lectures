@@ -3,6 +3,10 @@
 **Talk:** 13th Digital Pathology & AI Congress: Europe, Novotel London West, Wednesday 9 December 2026, 2:50 pm, Track 1 (*Challenges with Implementation, Workflow, and Standardisation*); a 25-minute slot.
 **Route:** `/lecture/open_pathology_ecosystem` · **Deck:** `pathology-node-presentation/data/lectures/open_pathology_ecosystem.json` · **Built:** 29 October 2026.
 
+## Revised 5 December 2026
+
+Thirty-three slides, eighteen shown by default. Two new core slides (`slide-life`, `open-market`), `city` and `publish-or-perish` made optional, and the core notes cut from about 4,050 to 3,183 spoken words. The thesis, the running order, the timing table and the open items are in `PLAN.md` under *Revision of 5 December 2026*, which supersedes the description below. Gates on that date: static analysis 579 passed, 0 failed; both screenshot harnesses clean (overflow only on the scrolling `sources` slide), no console errors.
+
 ## What it is
 
 Twenty-four slides, sixteen shown by default and eight optional (title-slide toggle), in five sections that follow the congress abstract: the reality before the metaphor (a ledger of six things delivered in weeks); the limits of sprawling standards (the fur coat with clocks, the standard measured in pages, a fair hearing of the 2025–26 exchange, the levels of interoperability); composability, not just orchestration (the same parts in four arrangements, Baldwin and Clark's six operators, the ecosystem as built); the construction method under IEC 62304 (the counter's green build that executed nothing); and the six-line contract — *ask for the interface, not the container*.
