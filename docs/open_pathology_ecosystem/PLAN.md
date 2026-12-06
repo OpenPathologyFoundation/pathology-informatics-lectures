@@ -172,7 +172,7 @@ Made after an attendee's-eye review and the presenter's note on what the room mu
 What changed:
 
 - **Two new core slides.** `slide-life` (E16): the life of one slide, the three stations an imaging standard speaks to, what a file written at scan time cannot know, 2 of 32 Connectathon implementers being laboratory systems, and Leskov's steel flea (feasibility is not benefit). `open-market` (E17): a laboratory is paid by the case and sold to by the slide (one Medicare payment for a prostate biopsy session, 12 cores or 21; at three slides per core a 20-cent per-slide fee is $7.20 or $12.60 of the same payment of about $190), every sale is an integration project (4 × 4 against 4 + 4), a shared base with products sold on it, and the ask to industry, laboratories and both.
-- **Two core slides made optional**: `city` (its one sentence now opens `quartet`) and `publish-or-perish`.
+- **Two core slides made optional**: `city` (its one sentence now opens `quartet`) and `publish-or-perish`. On 6 December `sprawl` was made optional as well, to fit the slot; its page count is said in the `small-standards` notes and on the closing board.
 - **`ecosystem`** now shows a column of places where products plug in (two filled: the bought model, a scanner; two open: quality control, histology) in place of the single vendor box; the link labels moved inside their boxes, where they no longer cross the frame.
 - **`contract`** runs in `compact` mode: the clause, what to require and the Monday check, in larger type and two steps. The "what a container gives you" column is still in the config; remove `compact` to restore it.
 - **`pixels`** cost panel reworded: the arithmetic compares reading a pyramid in place with writing it out as loose tiles, and no longer claims that moving a container costs a million dollars in requests. Egress and second-copy storage are named, not priced.
@@ -190,15 +190,15 @@ What changed:
 | 6 | `compose` | 279 | 2.0 |
 | 7 | `slide-life` (new) | 342 | 2.4 |
 | 8 | `pixels` | 298 | 2.1 |
-| 9 | `sprawl` | 148 | 1.1 |
-| 10 | `small-standards` | 270 | 1.9 |
+| – | `sprawl` | optional since 6 Dec | – |
+| 10 | `small-standards` | 279 | 2.0 |
 | 11 | `ecosystem` | 213 | 1.5 |
 | 12 | `open-market` (new) | 323 | 2.3 |
 | 13 | `foundation` | 144 | 1.0 |
 | 14 | `construction-method` | 230 | 1.6 |
 | 15 | `contract` | 251 | 1.8 |
 | 16 | `takeaways` | 163 | 1.2 |
-| | | 3,330 | 23.8, before clicks and the quartet's audio |
+| | | 3,191 | 22.8, before clicks and the quartet's audio |
 
 That leaves two to three minutes in a 25-minute slot once the clicks and the audio are counted, so one lever should be pulled before the day. Levers, in the order to pull them: play the nightingale only on `quartet` (0:30); hide `sprawl` (1:05; its fact survives in takeaway 4); hide `foundation` (1:00; `open-market` already carries the ask); skip the three-doors panel on `compose` (0:20).
 
