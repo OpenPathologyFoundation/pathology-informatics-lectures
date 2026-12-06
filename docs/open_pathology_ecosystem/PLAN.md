@@ -183,26 +183,28 @@ What changed:
 
 | # | Slide | Spoken words | Minutes at 140 wpm |
 |---|---|---|---|
-| 1–2 | `title`, `coi` | 90 | 0.6 |
+| 1–2 | `title`, `coi` | 144 | 1.0 |
 | 3 | `built-as-we-spoke` | 154 | 1.1 |
 | 4 | `trajectory` | 180 | 1.3 |
 | 5 | `quartet` | 191 | 1.4 (plus the audio) |
 | 6 | `compose` | 279 | 2.0 |
-| 7 | `slide-life` (new) | 312 | 2.2 |
+| 7 | `slide-life` (new) | 342 | 2.4 |
 | 8 | `pixels` | 298 | 2.1 |
 | 9 | `sprawl` | 148 | 1.1 |
 | 10 | `small-standards` | 228 | 1.6 |
-| 11 | `ecosystem` | 234 | 1.7 |
-| 12 | `open-market` (new) | 310 | 2.2 |
+| 11 | `ecosystem` | 213 | 1.5 |
+| 12 | `open-market` (new) | 323 | 2.3 |
 | 13 | `foundation` | 144 | 1.0 |
 | 14 | `construction-method` | 230 | 1.6 |
 | 15 | `contract` | 251 | 1.8 |
-| 16 | `takeaways` | 133 | 0.9 |
-| | | 3,183 | 22.7, before clicks and the quartet's audio |
+| 16 | `takeaways` | 163 | 1.2 |
+| | | 3,288 | 23.5, before clicks and the quartet's audio |
 
 That leaves two to three minutes in a 25-minute slot once the clicks and the audio are counted, so one lever should be pulled before the day. Levers, in the order to pull them: play the nightingale only on `quartet` (0:30); hide `sprawl` (1:05; its fact survives in takeaway 4); hide `foundation` (1:00; `open-market` already carries the ask); skip the three-doors panel on `compose` (0:20).
 
 - **IHE's acquisition profile** (DPIA rev. 1.5, 19 Nov 2026) is granted on `slide-life` (a line under the evidence, the tissue-fold rescan in the notes and the ⓘ comment), turned into the demonstration on `contract` (caption and notes), and given a prepared answer on `qa`. The framing is the presenter's: the objection is to DICOM as a condition of entry; the profile solves acquisition, and what a rescan means at sign-out is outside it.
+
+- **Tone, set by the presenter on 7 December**: honest about what one department has built, no utopia, the close posed as a question. The opening now names hybrid mode as the most expensive state and "DICOM" as the answer offered for years; `slide-life` distinguishes tools that drive the work from dashboards that show status; `open-market` says the complaint is about the unit, not anyone's price, and addresses the buyer; `takeaways` ends on "The question"; `qa` has answers on clearance and liability, adoption, the platform vendor, and "why buy what you built in weeks". At 23.5 minutes of words, one lever must be pulled.
 
 Open items for the presenter:
 
