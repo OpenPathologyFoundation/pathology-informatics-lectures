@@ -191,14 +191,14 @@ What changed:
 | 7 | `slide-life` (new) | 342 | 2.4 |
 | 8 | `pixels` | 298 | 2.1 |
 | 9 | `sprawl` | 148 | 1.1 |
-| 10 | `small-standards` | 228 | 1.6 |
+| 10 | `small-standards` | 270 | 1.9 |
 | 11 | `ecosystem` | 213 | 1.5 |
 | 12 | `open-market` (new) | 323 | 2.3 |
 | 13 | `foundation` | 144 | 1.0 |
 | 14 | `construction-method` | 230 | 1.6 |
 | 15 | `contract` | 251 | 1.8 |
 | 16 | `takeaways` | 163 | 1.2 |
-| | | 3,288 | 23.5, before clicks and the quartet's audio |
+| | | 3,330 | 23.8, before clicks and the quartet's audio |
 
 That leaves two to three minutes in a 25-minute slot once the clicks and the audio are counted, so one lever should be pulled before the day. Levers, in the order to pull them: play the nightingale only on `quartet` (0:30); hide `sprawl` (1:05; its fact survives in takeaway 4); hide `foundation` (1:00; `open-market` already carries the ask); skip the three-doors panel on `compose` (0:20).
 
