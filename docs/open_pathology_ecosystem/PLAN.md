@@ -96,7 +96,7 @@ CTA: one workflow you will buy or build in 2027; six lines before the brochure; 
 - The standard's editors are quoted from their own letters and the Connectathon report on its own scope; nothing attributed to them is paraphrased from the author's article.
 - Page counts are dated (29 Oct 2026, edition 2026d) and the caption says pages measure scope, not quality, and that most pages serve other modalities.
 - The working group's endorsers are "more than forty"; the count from the letter's list is 44 but is not rendered as an exact figure.
-- Michigan Medicine's shared PACS is cited as the working group cites it, without a dollar figure; the Starling market-landscape document prepared for Yale Ventures is not cited and none of its licensing content appears.
+- Michigan Medicine's shared PACS is cited as the working group cites it, without a dollar figure.
 - Module names are limited to public repositories (starling, pelican, willet, tessera) and systems described in Yale's published news (Dialogue, IBIS, Xenonym, Paige integration); no private repository is named by its name.
 - "Delivered within weeks" is quoted from the author's letter; the ledger draws those bars dashed and labels them "weeks", not a number.
 - Dialogue's timeline is Yale news; its effect is not quantified. Paige's ten weeks is from the public grand-rounds deck and Yale Cancer Center news; no evaluation result is claimed.
@@ -131,7 +131,7 @@ Core as shown: title and COI (0:30) · ledger (1:30) · objectives (0:40) · fur
 2. The ledger's first three rows say "weeks" because the letter says "delivered within weeks". If you can give each a number, replace `approx: true` with `weeks: n` and a `weeksLabel`.
 3. The ecosystem map names six modules. If the stain-QA or autopsy modules have become public by December, add them; if Dialogue should not be named at a vendor congress, drop that card.
 4. Whether to show `market-turn`: it names Roche, PathAI, Tempus and Paige with public figures. At a congress with those vendors in the room it may be better said than shown.
-5. The Tempus consortium: Yale New Haven Hospital is a founding member. Decide how much of Yale's position to state; the deck says only what the press release says.
+5. The Tempus consortium: the deck says only what the press release says.
 6. The working-group letter lists 44 endorsing members by this count; the deck says "more than forty". Keep or sharpen.
 
 
@@ -204,13 +204,13 @@ That leaves two to three minutes in a 25-minute slot once the clicks and the aud
 
 - **IHE's acquisition profile** (DPIA rev. 1.5, 19 Nov 2026) is granted on `slide-life` (a line under the evidence, the tissue-fold rescan in the notes and the ⓘ comment), turned into the demonstration on `contract` (caption and notes), and given a prepared answer on `qa`. The framing is the presenter's: the objection is to DICOM as a condition of entry; the profile solves acquisition, and what a rescan means at sign-out is outside it.
 
-- **Tone, set by the presenter on 7 December**: honest about what one department has built, no utopia, the close posed as a question. The opening now names hybrid mode as the most expensive state and "DICOM" as the answer offered for years; `slide-life` distinguishes tools that drive the work from dashboards that show status; `open-market` says the complaint is about the unit, not anyone's price, and addresses the buyer; `takeaways` ends on "The question"; `qa` has answers on clearance and liability, adoption, the platform vendor, and "why buy what you built in weeks". At 23.5 minutes of words, one lever must be pulled.
+- **Tone, set by the presenter on 5 December**: honest about what one department has built, no utopia, the close posed as a question. The opening now names hybrid mode as the most expensive state and "DICOM" as the answer offered for years; `slide-life` distinguishes tools that drive the work from screens that show status; `open-market` says the complaint is about the unit, not anyone's price, and addresses the buyer; `takeaways` ends on "The question"; `qa` has answers on clearance and liability, adoption, the platform vendor, and "why buy what you built in weeks". At 23.5 minutes of words, one lever must be pulled.
 
 Open items for the presenter:
 
 - **The disclosure slide is drawn from the presenter profile in the browser, not from the deck.** To show the Open Pathology Foundation line, add it as a second line of the COI field in the presenter form on the laptop used on the day.
 - **The prostate example on `open-market`.** The rule (one unit of G0416 for all specimens) was read in the CMS manual. The technical fee is given as about $190 because CAP's October 2025 table lists $190.72 and later figures $189.38; the professional fee, $167.34, is the same in both. The slide counts (36 and 63, three per core) are confirmed by the presenter. The twenty cents is illustrative and the slide says so. Hospital laboratories are paid through a different schedule than the one quoted; if asked, the point is the unit of payment, not the amount.
-- **Module maturity on `ecosystem`**: the ledger is Yale's clinical systems and the map is the public repositories. If asked whether Starling is in clinical use anywhere, the answer should be ready; a per-module status mark was not added because the statuses were not verified.
+- **Module maturity on `ecosystem`**: the ledger is one department's clinical systems and the map is the public repositories. If asked whether Starling is in clinical use anywhere, the answer should be ready; a per-module status mark was not added because the statuses were not verified.
 - **The measured DICOM-against-TIFF number** is still missing; the `small-standards` notes say to give it or to say nothing about speed. The synopsis asks for the same measurement before any cloud-cost claim.
 - **MCP as the small-standard example** is kept with a caveat (an unregulated field, cited for its size). IIIF would be the closer precedent for a tile interface; its dates and adoption were not verified for this revision.
 - Type on the new figures is no smaller than elsewhere in the deck, which is small for a hotel ballroom: check captions and chips on the room's projector.

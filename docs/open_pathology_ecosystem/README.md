@@ -29,8 +29,8 @@ Nine new config-driven visualizations (`delivery-ledger`, `coupled-clocks`, `sta
 
 ## Open items for the presenter
 
-See `PLAN.md` §10: the room's setup and any slide-template requirement; whether to give the first three ledger rows a number; whether to show the market slide at a vendor congress; how much of Yale New Haven Hospital's consortium position to state; whether to sharpen "more than forty" to the counted 44.
+See `PLAN.md` §10: the room's setup and any slide-template requirement; whether to give the first three ledger rows a number; whether to show the market slide at a vendor congress; whether to sharpen "more than forty" to the counted 44.
 
 ## What is deliberately not in the deck
 
-No internal documents, no department counts beyond those already published in the grand-rounds deck, no private repository names, no licensing strategy, and no dollar figure for Michigan Medicine's deployment. The Starling market landscape prepared for Yale Ventures was read for context and is not cited.
+No internal documents, no unpublished figures, and no dollar figure for any other institution's deployment. Only public repositories are linked.
