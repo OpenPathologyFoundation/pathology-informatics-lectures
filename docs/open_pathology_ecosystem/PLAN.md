@@ -194,17 +194,20 @@ What changed:
 | 10 | `small-standards` | 279 | 2.0 |
 | 11 | `ecosystem` | 213 | 1.5 |
 | 12 | `open-market` (new) | 323 | 2.3 |
-| 13 | `foundation` | 144 | 1.0 |
+| 11b | `paige-prostate` (core since 6 Dec) | 144 | 1.0 |
+| – | `foundation` | optional since 6 Dec | – |
 | 14 | `construction-method` | 230 | 1.6 |
 | 15 | `contract` | 251 | 1.8 |
 | 16 | `takeaways` | 163 | 1.2 |
-| | | 3,191 | 22.8, before clicks and the quartet's audio |
+| | | 3,184 | 22.7, before clicks and the quartet's audio |
 
 That leaves two to three minutes in a 25-minute slot once the clicks and the audio are counted, so one lever should be pulled before the day. Levers, in the order to pull them: play the nightingale only on `quartet` (0:30); hide `sprawl` (1:05; its fact survives in takeaway 4); hide `foundation` (1:00; `open-market` already carries the ask); skip the three-doors panel on `compose` (0:20).
 
 - **IHE's acquisition profile** (DPIA rev. 1.5, 19 Nov 2026) is granted on `slide-life` (a line under the evidence, the tissue-fold rescan in the notes and the ⓘ comment), turned into the demonstration on `contract` (caption and notes), and given a prepared answer on `qa`. The framing is the presenter's: the objection is to DICOM as a condition of entry; the profile solves acquisition, and what a rescan means at sign-out is outside it.
 
 - **Tone, set by the presenter on 5 December**: honest about what one department has built, no utopia, the close posed as a question. The opening now names hybrid mode as the most expensive state and "DICOM" as the answer offered for years; `slide-life` distinguishes tools that drive the work from screens that show status; `open-market` says the complaint is about the unit, not anyone's price, and addresses the buyer; `takeaways` ends on "The question"; `qa` has answers on clearance and liability, adoption, the platform vendor, and "why buy what you built in weeks". At 23.5 minutes of words, one lever must be pulled.
+
+- **Swap of 6 December**: `paige-prostate` joined the main flow between `ecosystem` and `open-market`, retitled *What a bought model needs from the laboratory*, as the concrete case for the marketplace argument: the vendor brings the model, the laboratory must already have the worklist, scheduler, identity check and sign-on. `foundation` became optional in exchange; the closing question keeps the governance ask.
 
 Open items for the presenter:
 

@@ -5,7 +5,7 @@
 
 ## Revised 5 December 2026
 
-Thirty-three slides, seventeen shown by default. Two new core slides (`slide-life`, `open-market`), `city`, `publish-or-perish` and `sprawl` made optional, and the core notes cut from about 4,050 to 3,191 spoken words. The thesis, the running order, the timing table and the open items are in `PLAN.md` under *Revision of 5 December 2026*, which supersedes the description below. Gates on that date: static analysis 579 passed, 0 failed; both screenshot harnesses clean (overflow only on the scrolling `sources` slide), no console errors.
+Thirty-three slides, seventeen shown by default. Two new core slides (`slide-life`, `open-market`), `paige-prostate` moved into the main flow, `city`, `publish-or-perish`, `sprawl` and `foundation` made optional, and the core notes cut from about 4,050 to 3,184 spoken words. The thesis, the running order, the timing table and the open items are in `PLAN.md` under *Revision of 5 December 2026*, which supersedes the description below. Gates on that date: static analysis 579 passed, 0 failed; both screenshot harnesses clean (overflow only on the scrolling `sources` slide), no console errors.
 
 ## What it is
 

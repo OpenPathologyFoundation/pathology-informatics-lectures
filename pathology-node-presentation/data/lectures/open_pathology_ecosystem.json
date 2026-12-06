@@ -1827,7 +1827,7 @@
         "source": "OpenPathologyFoundation READMEs, 29 Oct 2026 · Yale news, 23 Oct 2025 and 14 Aug 2026 · NIST SP 800-207",
         "hint": "Click to continue"
       },
-      "speakerNotes": "What we built instead, with the names of the public repositories. The frame is one browser origin: one sign-on, one session. At the bottom, the core service: institutional identity, workflow state and the worklist, an audit of every call, the annotation and event API. Click. The modules: a tile server and viewer that reads any format and never tells the viewer which; report authoring; search in plain words; the coherence check; the counter; synthetic records, so that all of this can be built and tested outside the institution. Each has a narrow interface written under its name. Click. The locks: security at each boundary, one audit trail, and no identifiers in the pixel container. Click. And outside, what stays outside. On the left the LIS, the system of record; sign-out authority never leaves it. On the right, the places where products plug in. Two are filled: a bought model, Paige Prostate, through one bridge built in ten weeks; and a scanner, whatever format it writes. Two are open, and they are the point: a quality-control product or a histology product should be able to plug in here without a project. The test of the word ecosystem: a department can adopt one piece without adopting the platform. A product with modules fails that test.\n\nNEXT → Why those open slots are empty: there is no marketplace yet.  [open-market]",
+      "speakerNotes": "What we built instead, with the names of the public repositories. The frame is one browser origin: one sign-on, one session. At the bottom, the core service: institutional identity, workflow state and the worklist, an audit of every call, the annotation and event API. Click. The modules: a tile server and viewer that reads any format and never tells the viewer which; report authoring; search in plain words; the coherence check; the counter; synthetic records, so that all of this can be built and tested outside the institution. Each has a narrow interface written under its name. Click. The locks: security at each boundary, one audit trail, and no identifiers in the pixel container. Click. And outside, what stays outside. On the left the LIS, the system of record; sign-out authority never leaves it. On the right, the places where products plug in. Two are filled: a bought model, Paige Prostate, through one bridge built in ten weeks; and a scanner, whatever format it writes. Two are open, and they are the point: a quality-control product or a histology product should be able to plug in here without a project. The test of the word ecosystem: a department can adopt one piece without adopting the platform. A product with modules fails that test.\n\nNEXT → One slot, filled: what the vendor brought, and what we already had.  [paige-prostate]",
       "takeaway": {
         "text": "An ecosystem is not a product with modules. It is modules with a contract: one sign-on, one audit trail, narrow interfaces, and a system of record that stays where it is.",
         "comment": "The modules named are public repositories of the Open Pathology Foundation (starling, pelican, willet, tessera) or systems described in Yale’s published news; their interfaces are quoted from their READMEs. The core-service description follows Starling’s README: an orchestrator for login, worklist and case navigation, an authentication and audit service, a tile server and a viewer under one origin, with the laboratory system of record outside it. The locks are the NIST zero-trust principle (SP 800-207) applied at module boundaries rather than at a network perimeter."
@@ -1838,21 +1838,20 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "workflow",
-      "isOptional": true,
       "signpost": "4 · An open ecosystem",
-      "dockTitle": "The bought model, installed in ten weeks (optional)",
+      "dockTitle": "What a bought model needs from the laboratory",
       "vizType": "paige-architecture",
       "vizConfig": {
-        "title": "The bought model, installed in ten weeks: Paige Prostate",
-        "subtitle": "We bought a model that reads the slide. Ten weeks from vendor account to clinical evaluation in production: one new service, on parts already in use.",
+        "title": "What a bought model needs from the laboratory.",
+        "subtitle": "Paige Prostate, from vendor account to clinical evaluation in ten weeks: one new service, on parts already in use. Click.",
         "yaleLabel": "Yale and YNHH",
-        "vendorLabel": "Paige · vendor",
+        "vendorLabel": "The vendor",
         "boundary": "Dashed lines cross the institutional boundary.",
         "parts": {
           "portal": {
             "name": "Pathologist’s worklist",
             "role": "Pathology Portal · already in use · extended",
-            "text": "single sign-on · audit · case status · one click into Paige’s viewer"
+            "text": "single sign-on · audit · case status · one click into the vendor’s viewer"
           },
           "aion": {
             "name": "Scheduler",
@@ -1862,12 +1861,12 @@
           "bridge": {
             "name": "Vendor link, built new",
             "role": "Bulldog Bridge",
-            "text": "Registers each case with Paige, hears when a slide is read, puts the status in the Portal."
+            "text": "Registers each case with the vendor, hears when a slide is read, puts the status in the Portal."
           },
           "paige": {
             "name": "Paige Prostate",
             "role": "The model · bought",
-            "text": "FDA-authorized, adjunctive. Reads each slide in Paige’s cloud."
+            "text": "FDA-authorized, adjunctive. Reads each slide in its own cloud."
           },
           "lis": {
             "name": "LIS",
@@ -1893,8 +1892,8 @@
         },
         "path": [
           "eligible, identity checked",
-          "registered with Paige first",
-          "read in Paige’s cloud",
+          "registered with the vendor first",
+          "read in the vendor’s cloud",
           "ready in the worklist"
         ],
         "captions": [
@@ -1910,9 +1909,9 @@
           "directory"
         ]
       },
-      "speakerNotes": "OPTIONAL, the composition slide made concrete. Everything drawn was already in use: the Portal, the scheduler, the imaging systems, sign-on, audit, the network. One slot is empty. Click: the one new service, Bulldog Bridge, written with AI assistance under a medical-device software process, no model in it. Click: one biopsy’s path, numbered, ending with the pathologist deciding. Most of the ten weeks went to regulated-software discipline, not to code. If asked about failures: the LIS unreachable, an image missing, the vendor silent — logged with a reason, an administrator alerted, retried on the next cycle; no case is silently lost.\n\nNEXT → Why the other slots are empty: there is no marketplace yet.  [open-market]",
+      "speakerNotes": "One of those slots, opened up. We bought a model that reads prostate biopsies, and it was in clinical evaluation in ten weeks. Look at what the vendor brought: the box on the right, a cleared model in its own cloud. Everything on the left we already had: the worklist, the scheduler that finds eligible cases and checks their identity, the imaging systems, sign-on, audit. Click. One piece was missing, and we built it: a link that registers the case and brings the status back. Click. This is no criticism of the vendor: that part cannot be shipped, because it lives in the laboratory’s systems. The interfaces are documented; implementing them is the pain, and every laboratory does it alone. If the left side were open and shared, any laboratory could buy this model, and the vendor could sell it to all of them. [If asked about failures: the LIS unreachable, an image missing, the vendor silent: logged with a reason, an administrator alerted, retried on the next cycle; no case is silently lost.]\n\nNEXT → Why the other slots are empty: there is no marketplace yet.  [open-market]",
       "takeaway": {
-        "text": "We bought the model. Everything that makes it safe to use at sign-out — selection, identity, ordering, notification, the worklist — is ours: one new service on software we already had.",
+        "text": "The vendor brought the model. Everything that makes it usable at sign-out (selection, identity, ordering, notification, the worklist) was ours. Open those parts, and any laboratory can buy the model.",
         "comment": "If anything fails — the LIS unreachable, an image missing, the vendor silent, a notification that never arrives — the case is logged with a reason, an administrator is alerted, and it is retried on the next cycle; no case is silently lost. The new service was written with AI assistance and has no model in it. Yale Cancer Center’s article of 14 August 2026 is the public account: the platform is a quality check, a bridge built by the informatics team carries the data, and metrics are still being collected."
       }
     },
@@ -2007,10 +2006,10 @@
         "source": "CMS NCCI Policy Manual 2026, ch. 10 · CAP 2026 fee schedule impact table · three slides per core · per-slide price illustrative",
         "hint": "Click to continue"
       },
-      "speakerNotes": "Why are those slots empty? Because there is no marketplace. Start with the money, and with one case. A prostate needle biopsy: twelve cores is the textbook, and with MRI targets a session can run to twenty-one. At three slides per core, that is sixty-three slides. In the United States, Medicare pays one fee for the session, twelve cores or twenty-one: about a hundred and ninety dollars for the laboratory’s work. Your tariff is different; the shape is the same wherever payment is by the case or by the budget. Now offer that laboratory a quality-control module at twenty cents a slide. On twelve cores it takes seven dollars; on twenty-one, twelve dollars sixty, out of the same payment. Scanning, storage and compute follow the slide count too. More cores, more work, more cost, and not a cent more paid. No department can make that add up. That is not a complaint about anyone’s price; it is about the unit. Click. Then the integration. Today every product is integrated with every laboratory separately: four products and four laboratories are sixteen projects. When the integration costs more than the product earns, the product is never sold, and the laboratory never gets it. Put one shared contract in the middle and it is four plus four, each written once. Click. That is what an open base is for. It holds what nobody can sell and everybody needs; everything on top is somebody’s product. Linux did not end the server business; it became the place where that business is done. Click. So the ask. I know you build for the buyer, and the buyer is rarely the pathologist; the tender usually asks for DICOM. Industry: publish your interface, build to the shared one, and price by the case. Buyers: ask for the interface, not the format. And all of us: govern the base together, so that no one owns it and everyone can sell on it.\n\nNEXT → Who should own the base: no one.  [foundation]",
+      "speakerNotes": "Why are those slots empty? Because there is no marketplace. Start with the money, and with one case. A prostate needle biopsy: twelve cores is the textbook, and with MRI targets a session can run to twenty-one. At three slides per core, that is sixty-three slides. In the United States, Medicare pays one fee for the session, twelve cores or twenty-one: about a hundred and ninety dollars for the laboratory’s work. Your tariff is different; the shape is the same wherever payment is by the case or by the budget. Now offer that laboratory a quality-control module at twenty cents a slide. On twelve cores it takes seven dollars; on twenty-one, twelve dollars sixty, out of the same payment. Scanning, storage and compute follow the slide count too. More cores, more work, more cost, and not a cent more paid. No department can make that add up. That is not a complaint about anyone’s price; it is about the unit. Click. Then the integration. Today every product is integrated with every laboratory separately: four products and four laboratories are sixteen projects. When the integration costs more than the product earns, the product is never sold, and the laboratory never gets it. Put one shared contract in the middle and it is four plus four, each written once. Click. That is what an open base is for. It holds what nobody can sell and everybody needs; everything on top is somebody’s product. Linux did not end the server business; it became the place where that business is done. Click. So the ask. I know you build for the buyer, and the buyer is rarely the pathologist; the tender usually asks for DICOM. Industry: publish your interface, build to the shared one, and price by the case. Buyers: ask for the interface, not the format. And all of us: govern the base together, so that no one owns it and everyone can sell on it.\n\nNEXT → How it was built: the construction method, and its failure.  [construction-method]",
       "takeaway": {
         "text": "There is no marketplace because laboratories are paid by the case, sold to by the slide, and every sale is its own integration project. A shared open base turns that into a market: it belongs to no one, and everyone can sell on it.",
-        "comment": "Medicare’s coding manual requires that all prostate needle biopsy specimens from one patient be reported as one unit of G0416, not as 88305 per specimen (NCCI Policy Manual 2026, chapter 10). The 2026 national amounts are about $190 for the technical component and $167.34 for the professional component, whether the session yields twelve cores or twenty-one; the College of American Pathologists’ table of October 2025 lists the technical component at $190.72, and later files at $189.38. The slide counts assume three slides per core. The twenty cents is an illustrative price, not a quotation from any vendor: a per-slide price scales with the number of slides a case happens to need, as do scanning, storage and compute, while the payment for the case, or a department’s annual budget, does not. The second panel is the familiar count of point-to-point integrations: with n products and m laboratories, n × m separate projects against n + m implementations of one shared interface. The precedents for a shared base with products sold on top of it are the open-source foundations on the next slide."
+        "comment": "Medicare’s coding manual requires that all prostate needle biopsy specimens from one patient be reported as one unit of G0416, not as 88305 per specimen (NCCI Policy Manual 2026, chapter 10). The 2026 national amounts are about $190 for the technical component and $167.34 for the professional component, whether the session yields twelve cores or twenty-one; the College of American Pathologists’ table of October 2025 lists the technical component at $190.72, and later files at $189.38. The slide counts assume three slides per core. The twenty cents is an illustrative price, not a quotation from any vendor: a per-slide price scales with the number of slides a case happens to need, as do scanning, storage and compute, while the payment for the case, or a department’s annual budget, does not. The second panel is the familiar count of point-to-point integrations: with n products and m laboratories, n × m separate projects against n + m implementations of one shared interface. The precedents for a shared base with products sold on top of it are the open-source foundations, Apache and Linux, on the optional governance slide."
       }
     },
     {
@@ -2064,8 +2063,9 @@
       "type": "visualization",
       "transition": "fade",
       "badge": "framework",
+      "isOptional": true,
       "signpost": "4 · An open ecosystem",
-      "dockTitle": "Open code needs open governance",
+      "dockTitle": "Open code needs open governance (optional)",
       "vizType": "publish-meanings",
       "vizConfig": {
         "title": "Open code needs open governance.",
@@ -2138,7 +2138,7 @@
         },
         "source": "apache.org/foundation · linuxfoundation.org · ohdsi.org · openpathology.org · github.com/OpenPathologyFoundation"
       },
-      "speakerNotes": "Who should own that base? No one. Two precedents. The open-source foundations, Apache since 1999, the Linux Foundation since 2007: vendors compete on products and service, and the code and the decisions belong to everyone. Click. And in health research, OHDSI: a common data model, open tools, and studies run where the data lives, across institutions that never ship their patients’ records. Pixels can be studied the same way. Click. A small group can now build the components, and they are public: openpathology.org and the repositories on GitHub. We are working out how to stand it up properly: an independent not-for-profit that no single company controls. Open code is not open governance: publishing the code is the first step; a foundation publishes the decisions too. Click. The invitation: adopt the parts, sell on them, build on them, and help govern them.\n\nNEXT → How it was built: the construction method, and its failure.  [construction-method]",
+      "speakerNotes": "OPTIONAL, about a minute; the closing question carries the governance ask. Who should own that base? No one. Two precedents. The open-source foundations, Apache since 1999, the Linux Foundation since 2007: vendors compete on products and service, and the code and the decisions belong to everyone. Click. And in health research, OHDSI: a common data model, open tools, and studies run where the data lives, across institutions that never ship their patients’ records. Pixels can be studied the same way. Click. A small group can now build the components, and they are public: openpathology.org and the repositories on GitHub. We are working out how to stand it up properly: an independent not-for-profit that no single company controls. Open code is not open governance: publishing the code is the first step; a foundation publishes the decisions too. Click. The invitation: adopt the parts, sell on them, build on them, and help govern them.\n\nNEXT → How it was built: the construction method, and its failure.  [construction-method]",
       "takeaway": {
         "text": "An ecosystem is open only if its governance is. The precedents exist — open-source foundations, and OHDSI in health research — and the parts for pathology are already public.",
         "comment": "OHDSI (Observational Health Data Sciences and Informatics) has run network studies since 2014 in which analysis code travels to each site and only aggregate results return, on the OMOP common data model. The Open Pathology Foundation is, as of this talk, a project and a GitHub organization, not yet an incorporated not-for-profit; its public repositories include starling, pelican, willet, tessera, synthea-path and lis-atlas."
